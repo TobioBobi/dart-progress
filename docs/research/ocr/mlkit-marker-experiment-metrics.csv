@@ -1,0 +1,13 @@
+method,case,variant,total,correct,wrong,missing,coverage,precision
+mlkit-elements-full-marker-experiment,x01-rank,original,6,5,0,1,83.3%,100.0%
+mlkit-elements-full-marker-experiment,x01-rank,dim-blur,6,4,0,2,66.7%,100.0%
+mlkit-elements-full-marker-experiment,x01-rank,rectified-skew,6,5,0,1,83.3%,100.0%
+mlkit-elements-full-marker-experiment,x01-detail,original,8,8,0,0,100.0%,100.0%
+mlkit-elements-full-marker-experiment,x01-detail,dim-blur,8,7,0,1,87.5%,100.0%
+mlkit-elements-full-marker-experiment,x01-detail,rectified-skew,8,7,0,1,87.5%,100.0%
+mlkit-elements-full-marker-experiment,cricket-rank,original,6,5,0,1,83.3%,100.0%
+mlkit-elements-full-marker-experiment,cricket-rank,dim-blur,6,4,0,2,66.7%,100.0%
+mlkit-elements-full-marker-experiment,cricket-rank,rectified-skew,6,5,0,1,83.3%,100.0%
+mlkit-elements-full-marker-experiment,cricket-detail,original,6,6,0,0,100.0%,100.0%
+mlkit-elements-full-marker-experiment,cricket-detail,dim-blur,6,5,0,1,83.3%,100.0%
+mlkit-elements-full-marker-experiment,cricket-detail,rectified-skew,6,5,0,1,83.3%,100.0%

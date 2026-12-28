@@ -1,0 +1,8592 @@
+{
+  "lines": {
+    "x01-rank\/original": [
+      {
+        "text": "301 Double In",
+        "box": [
+          5,
+          4,
+          99,
+          18
+        ],
+        "confidence": 0.8860085010528564
+      },
+      {
+        "text": "SPI",
+        "box": [
+          10,
+          44,
+          66,
+          75
+        ],
+        "confidence": 0.7408854365348816
+      },
+      {
+        "text": "T20",
+        "box": [
+          36,
+          88,
+          67,
+          104
+        ],
+        "confidence": 0.71484375
+      },
+      {
+        "text": "T12",
+        "box": [
+          37,
+          144,
+          69,
+          162
+        ],
+        "confidence": 0.55078125
+      },
+      {
+        "text": "SPIELER 1",
+        "box": [
+          5,
+          322,
+          64,
+          332
+        ],
+        "confidence": 0.869140625
+      },
+      {
+        "text": "10(",
+        "box": [
+          24,
+          350,
+          68,
+          375
+        ],
+        "confidence": 0.66015625
+      },
+      {
+        "text": "SPIELER3",
+        "box": [
+          5,
+          393,
+          63,
+          405
+        ],
+        "confidence": 0.84375
+      },
+      {
+        "text": "119",
+        "box": [
+          24,
+          423,
+          76,
+          448
+        ],
+        "confidence": 0.8828125
+      },
+      {
+        "text": "SPIEL BEENDET!",
+        "box": [
+          257,
+          73,
+          561,
+          104
+        ],
+        "confidence": 0.8209134340286255
+      },
+      {
+        "text": "Rangliste",
+        "box": [
+          383,
+          127,
+          444,
+          151
+        ],
+        "confidence": 0.7048611044883728
+      },
+      {
+        "text": "1. SPIELER 4",
+        "box": [
+          291,
+          180,
+          530,
+          211
+        ],
+        "confidence": 0.8089843988418579
+      },
+      {
+        "text": "2. SPIELER 2",
+        "box": [
+          336,
+          222,
+          479,
+          246
+        ],
+        "confidence": 0.8597656488418579
+      },
+      {
+        "text": "3. SPIELER 1",
+        "box": [
+          371,
+          268,
+          445,
+          278
+        ],
+        "confidence": 0.83203125
+      },
+      {
+        "text": "4 SPIELERS",
+        "box": [
+          377,
+          294,
+          445,
+          308
+        ],
+        "confidence": 0.58203125
+      },
+      {
+        "text": "0",
+        "box": [
+          432,
+          423,
+          448,
+          448
+        ],
+        "confidence": 0.4140625
+      },
+      {
+        "text": "Runde: 3",
+        "box": [
+          745,
+          6,
+          812,
+          18
+        ],
+        "confidence": 0.8839285969734192
+      },
+      {
+        "text": ").3",
+        "box": [
+          750,
+          42,
+          793,
+          73
+        ],
+        "confidence": 0.65625
+      }
+    ],
+    "x01-rank\/original\/game": [
+      {
+        "text": "301 Double In",
+        "box": [
+          43,
+          24,
+          312,
+          74
+        ],
+        "confidence": 0.9009233117103577
+      }
+    ],
+    "x01-rank\/original\/round": [
+      {
+        "text": "Runde: 3",
+        "box": [
+          150,
+          22,
+          357,
+          69
+        ],
+        "confidence": 0.8638392686843872
+      }
+    ],
+    "x01-rank\/original\/rank1": [
+      {
+        "text": "1. SPIELER 4",
+        "box": [
+          223,
+          40,
+          939,
+          134
+        ],
+        "confidence": 0.836718738079071
+      }
+    ],
+    "x01-rank\/original\/rank2": [
+      {
+        "text": "2. SPIELER 2",
+        "box": [
+          386,
+          24,
+          796,
+          104
+        ],
+        "confidence": 0.82421875
+      }
+    ],
+    "x01-rank\/original\/rank3": [
+      {
+        "text": "3. SPIELER 1",
+        "box": [
+          479,
+          33,
+          685,
+          76
+        ],
+        "confidence": 0.8324218988418579
+      }
+    ],
+    "x01-rank\/original\/rank4": [
+      {
+        "text": "4 SPIELER3",
+        "box": [
+          481,
+          35,
+          683,
+          78
+        ],
+        "confidence": 0.7256944179534912
+      }
+    ],
+    "x01-rank\/dim-blur": [
+      {
+        "text": "301 Double in",
+        "box": [
+          5,
+          4,
+          100,
+          19
+        ],
+        "confidence": 0.6818181872367859
+      },
+      {
+        "text": "SPI",
+        "box": [
+          27,
+          40,
+          79,
+          78
+        ],
+        "confidence": 0.74609375
+      },
+      {
+        "text": "T12",
+        "box": [
+          36,
+          141,
+          69,
+          163
+        ],
+        "confidence": 0.4427083432674408
+      },
+      {
+        "text": "SPIELERT",
+        "box": [
+          5,
+          322,
+          66,
+          333
+        ],
+        "confidence": 0.71337890625
+      },
+      {
+        "text": "10(",
+        "box": [
+          24,
+          350,
+          68,
+          375
+        ],
+        "confidence": 0.5989583134651184
+      },
+      {
+        "text": "SPIELER3",
+        "box": [
+          5,
+          394,
+          67,
+          405
+        ],
+        "confidence": 0.5791015625
+      },
+      {
+        "text": "119",
+        "box": [
+          24,
+          423,
+          77,
+          448
+        ],
+        "confidence": 0.8919270634651184
+      },
+      {
+        "text": "SPIEL BEENDET!",
+        "box": [
+          257,
+          73,
+          561,
+          104
+        ],
+        "confidence": 0.860276460647583
+      },
+      {
+        "text": "1. SPIELER 4",
+        "box": [
+          291,
+          180,
+          529,
+          211
+        ],
+        "confidence": 0.853515625
+      },
+      {
+        "text": "2. SPIELER 2",
+        "box": [
+          335,
+          225,
+          482,
+          246
+        ],
+        "confidence": 0.854296863079071
+      },
+      {
+        "text": "49E",
+        "box": [
+          377,
+          297,
+          415,
+          310
+        ],
+        "confidence": 0.3671875
+      },
+      {
+        "text": "0",
+        "box": [
+          432,
+          422,
+          448,
+          446
+        ],
+        "confidence": 0.3828125
+      },
+      {
+        "text": "Runde: 3",
+        "box": [
+          744,
+          6,
+          814,
+          19
+        ],
+        "confidence": 0.7739955186843872
+      },
+      {
+        "text": ").3",
+        "box": [
+          750,
+          42,
+          794,
+          73
+        ],
+        "confidence": 0.6953125
+      }
+    ],
+    "x01-rank\/dim-blur\/game": [
+      {
+        "text": "301 Double in",
+        "box": [
+          48,
+          14,
+          314,
+          76
+        ],
+        "confidence": 0.6743608117103577
+      }
+    ],
+    "x01-rank\/dim-blur\/round": [
+      {
+        "text": "Runde: 3",
+        "box": [
+          147,
+          27,
+          359,
+          67
+        ],
+        "confidence": 0.8236607313156128
+      }
+    ],
+    "x01-rank\/dim-blur\/rank1": [
+      {
+        "text": "1. SPIELER 4",
+        "box": [
+          222,
+          36,
+          940,
+          138
+        ],
+        "confidence": 0.795703113079071
+      }
+    ],
+    "x01-rank\/dim-blur\/rank2": [
+      {
+        "text": "2. SPIELER 2",
+        "box": [
+          352,
+          30,
+          796,
+          97
+        ],
+        "confidence": 0.842578113079071
+      }
+    ],
+    "x01-rank\/dim-blur\/rank3": [
+      {
+        "text": "a sPIRLER1",
+        "box": [
+          492,
+          25,
+          703,
+          82
+        ],
+        "confidence": 0.3927951455116272
+      }
+    ],
+    "x01-rank\/dim-blur\/rank4": [
+      {
+        "text": "4SPELER",
+        "box": [
+          481,
+          29,
+          692,
+          82
+        ],
+        "confidence": 0.5385044813156128
+      }
+    ],
+    "x01-rank\/rectified-skew": [
+      {
+        "text": "301 Double In",
+        "box": [
+          5,
+          6,
+          101,
+          18
+        ],
+        "confidence": 0.8924005627632141
+      },
+      {
+        "text": "SPI",
+        "box": [
+          10,
+          44,
+          66,
+          75
+        ],
+        "confidence": 0.7734375
+      },
+      {
+        "text": "T20",
+        "box": [
+          36,
+          84,
+          69,
+          105
+        ],
+        "confidence": 0.7265625
+      },
+      {
+        "text": "T12",
+        "box": [
+          36,
+          144,
+          67,
+          160
+        ],
+        "confidence": 0.7161458134651184
+      },
+      {
+        "text": "SPIELER 1",
+        "box": [
+          5,
+          322,
+          64,
+          332
+        ],
+        "confidence": 0.8564453125
+      },
+      {
+        "text": "10(",
+        "box": [
+          24,
+          350,
+          68,
+          375
+        ],
+        "confidence": 0.6002604365348816
+      },
+      {
+        "text": "SPIELER 3",
+        "box": [
+          5,
+          392,
+          64,
+          405
+        ],
+        "confidence": 0.82275390625
+      },
+      {
+        "text": "119",
+        "box": [
+          24,
+          423,
+          77,
+          448
+        ],
+        "confidence": 0.8919270634651184
+      },
+      {
+        "text": "SPIEL BEENDET!",
+        "box": [
+          257,
+          73,
+          561,
+          104
+        ],
+        "confidence": 0.8596754670143127
+      },
+      {
+        "text": "Rangise",
+        "box": [
+          349,
+          122,
+          447,
+          154
+        ],
+        "confidence": 0.5167410969734192
+      },
+      {
+        "text": "1. SPIELER 4",
+        "box": [
+          291,
+          180,
+          529,
+          211
+        ],
+        "confidence": 0.8003906011581421
+      },
+      {
+        "text": "2. SPIELER 2",
+        "box": [
+          336,
+          222,
+          480,
+          246
+        ],
+        "confidence": 0.880078136920929
+      },
+      {
+        "text": "3. SPIELER1",
+        "box": [
+          379,
+          261,
+          447,
+          281
+        ],
+        "confidence": 0.825390636920929
+      },
+      {
+        "text": "4SPIELERg",
+        "box": [
+          377,
+          294,
+          444,
+          310
+        ],
+        "confidence": 0.6137152910232544
+      },
+      {
+        "text": "Runde: 3",
+        "box": [
+          745,
+          6,
+          813,
+          18
+        ],
+        "confidence": 0.85546875
+      },
+      {
+        "text": ").3",
+        "box": [
+          750,
+          42,
+          793,
+          73
+        ],
+        "confidence": 0.5963541865348816
+      }
+    ],
+    "x01-rank\/rectified-skew\/game": [
+      {
+        "text": "301 Double In",
+        "box": [
+          39,
+          20,
+          314,
+          76
+        ],
+        "confidence": 0.8661221861839294
+      }
+    ],
+    "x01-rank\/rectified-skew\/round": [
+      {
+        "text": "Runde: 3",
+        "box": [
+          148,
+          23,
+          356,
+          69
+        ],
+        "confidence": 0.87109375
+      }
+    ],
+    "x01-rank\/rectified-skew\/rank1": [
+      {
+        "text": "1. SPIELER 4",
+        "box": [
+          222,
+          38,
+          940,
+          134
+        ],
+        "confidence": 0.8238281011581421
+      }
+    ],
+    "x01-rank\/rectified-skew\/rank2": [
+      {
+        "text": "2. SPIELER 2",
+        "box": [
+          356,
+          32,
+          796,
+          92
+        ],
+        "confidence": 0.835156261920929
+      }
+    ],
+    "x01-rank\/rectified-skew\/rank3": [
+      {
+        "text": "3. SPIELER1",
+        "box": [
+          476,
+          32,
+          699,
+          80
+        ],
+        "confidence": 0.8374999761581421
+      }
+    ],
+    "x01-rank\/rectified-skew\/rank4": [
+      {
+        "text": "4SPIELER8",
+        "box": [
+          480,
+          32,
+          675,
+          79
+        ],
+        "confidence": 0.6814236044883728
+      }
+    ],
+    "x01-detail\/original": [
+      {
+        "text": "301 Double In",
+        "box": [
+          5,
+          4,
+          99,
+          18
+        ],
+        "confidence": 0.8895596861839294
+      },
+      {
+        "text": "SPIELER4",
+        "box": [
+          9,
+          44,
+          199,
+          75
+        ],
+        "confidence": 0.8193359375
+      },
+      {
+        "text": "T20",
+        "box": [
+          36,
+          88,
+          69,
+          104
+        ],
+        "confidence": 0.7903645634651184
+      },
+      {
+        "text": "T12",
+        "box": [
+          36,
+          144,
+          69,
+          160
+        ],
+        "confidence": 0.7018229365348816
+      },
+      {
+        "text": "SPIELER 1",
+        "box": [
+          5,
+          322,
+          64,
+          332
+        ],
+        "confidence": 0.86865234375
+      },
+      {
+        "text": "100",
+        "box": [
+          24,
+          350,
+          78,
+          375
+        ],
+        "confidence": 0.8919270634651184
+      },
+      {
+        "text": "SPIELER 3",
+        "box": [
+          5,
+          392,
+          61,
+          406
+        ],
+        "confidence": 0.82373046875
+      },
+      {
+        "text": "119",
+        "box": [
+          24,
+          423,
+          76,
+          448
+        ],
+        "confidence": 0.90234375
+      },
+      {
+        "text": "60",
+        "box": [
+          113,
+          88,
+          134,
+          103
+        ],
+        "confidence": 0.890625
+      },
+      {
+        "text": "36",
+        "box": [
+          113,
+          145,
+          134,
+          159
+        ],
+        "confidence": 0.900390625
+      },
+      {
+        "text": "96",
+        "box": [
+          90,
+          276,
+          135,
+          307
+        ],
+        "confidence": 0.888671875
+      },
+      {
+        "text": "PPD: 37.6",
+        "box": [
+          347,
+          39,
+          529,
+          73
+        ],
+        "confidence": 0.8740234375
+      },
+      {
+        "text": "SPIELER 2",
+        "box": [
+          414,
+          322,
+          475,
+          332
+        ],
+        "confidence": 0.85888671875
+      },
+      {
+        "text": "98",
+        "box": [
+          432,
+          351,
+          467,
+          375
+        ],
+        "confidence": 0.87109375
+      },
+      {
+        "text": "SPIELER 4",
+        "box": [
+          414,
+          395,
+          474,
+          404
+        ],
+        "confidence": 0.80322265625
+      },
+      {
+        "text": "0",
+        "box": [
+          475,
+          138,
+          557,
+          262
+        ],
+        "confidence": 0.4375
+      },
+      {
+        "text": "0",
+        "box": [
+          430,
+          422,
+          448,
+          446
+        ],
+        "confidence": 0.4296875
+      },
+      {
+        "text": "Runde: 3",
+        "box": [
+          745,
+          6,
+          812,
+          18
+        ],
+        "confidence": 0.8917410969734192
+      },
+      {
+        "text": "AVG: 100.3",
+        "box": [
+          599,
+          42,
+          793,
+          73
+        ],
+        "confidence": 0.7947048544883728
+      }
+    ],
+    "x01-detail\/original\/game": [
+      {
+        "text": "301 Double In",
+        "box": [
+          43,
+          24,
+          312,
+          74
+        ],
+        "confidence": 0.9009233117103577
+      }
+    ],
+    "x01-detail\/original\/round": [
+      {
+        "text": "Runde: 3",
+        "box": [
+          150,
+          22,
+          357,
+          69
+        ],
+        "confidence": 0.8638392686843872
+      }
+    ],
+    "x01-detail\/original\/active": [
+      {
+        "text": "SPIELER4",
+        "box": [
+          28,
+          44,
+          608,
+          140
+        ],
+        "confidence": 0.837890625
+      }
+    ],
+    "x01-detail\/original\/PPD": [
+      {
+        "text": "PPD: 37.6",
+        "box": [
+          92,
+          27,
+          615,
+          144
+        ],
+        "confidence": 0.8671875
+      }
+    ],
+    "x01-detail\/original\/AVG": [
+      {
+        "text": "AVG. 100.3",
+        "box": [
+          48,
+          40,
+          634,
+          132
+        ],
+        "confidence": 0.7838541865348816
+      }
+    ],
+    "x01-detail\/original\/player1": [
+      {
+        "text": "SPIELER1",
+        "box": [
+          24,
+          24,
+          202,
+          67
+        ],
+        "confidence": 0.80224609375
+      }
+    ],
+    "x01-detail\/original\/remaining1": [
+      {
+        "text": "100",
+        "box": [
+          82,
+          50,
+          244,
+          126
+        ],
+        "confidence": 0.8815104365348816
+      }
+    ],
+    "x01-detail\/original\/player2": [
+      {
+        "text": "SPIELER 2",
+        "box": [
+          24,
+          30,
+          208,
+          62
+        ],
+        "confidence": 0.85888671875
+      }
+    ],
+    "x01-detail\/original\/remaining2": [
+      {
+        "text": "98",
+        "box": [
+          78,
+          50,
+          186,
+          126
+        ],
+        "confidence": 0.876953125
+      }
+    ],
+    "x01-detail\/original\/player3": [
+      {
+        "text": "SPIELER 3",
+        "box": [
+          23,
+          24,
+          206,
+          58
+        ],
+        "confidence": 0.83837890625
+      }
+    ],
+    "x01-detail\/original\/remaining3": [
+      {
+        "text": "119",
+        "box": [
+          82,
+          46,
+          244,
+          122
+        ],
+        "confidence": 0.9192708134651184
+      }
+    ],
+    "x01-detail\/original\/player4": [
+      {
+        "text": "SPIELER4",
+        "box": [
+          10,
+          18,
+          210,
+          62
+        ],
+        "confidence": 0.8505859375
+      }
+    ],
+    "x01-detail\/original\/remaining4": [],
+    "x01-detail\/dim-blur": [
+      {
+        "text": "301 Double n",
+        "box": [
+          5,
+          6,
+          101,
+          19
+        ],
+        "confidence": 0.7054687738418579
+      },
+      {
+        "text": "SPIELER4",
+        "box": [
+          11,
+          44,
+          199,
+          75
+        ],
+        "confidence": 0.86328125
+      },
+      {
+        "text": "120",
+        "box": [
+          36,
+          87,
+          70,
+          106
+        ],
+        "confidence": 0.5846354365348816
+      },
+      {
+        "text": "T121",
+        "box": [
+          44,
+          140,
+          83,
+          161
+        ],
+        "confidence": 0.484375
+      },
+      {
+        "text": "SPIELER 1",
+        "box": [
+          5,
+          322,
+          64,
+          333
+        ],
+        "confidence": 0.70556640625
+      },
+      {
+        "text": "100",
+        "box": [
+          24,
+          350,
+          78,
+          375
+        ],
+        "confidence": 0.8776041865348816
+      },
+      {
+        "text": "SPIELER3",
+        "box": [
+          5,
+          394,
+          67,
+          405
+        ],
+        "confidence": 0.58203125
+      },
+      {
+        "text": "119",
+        "box": [
+          24,
+          423,
+          78,
+          448
+        ],
+        "confidence": 0.9010416865348816
+      },
+      {
+        "text": "60",
+        "box": [
+          112,
+          88,
+          135,
+          104
+        ],
+        "confidence": 0.806640625
+      },
+      {
+        "text": "36",
+        "box": [
+          113,
+          145,
+          135,
+          160
+        ],
+        "confidence": 0.931640625
+      },
+      {
+        "text": "96",
+        "box": [
+          91,
+          276,
+          136,
+          307
+        ],
+        "confidence": 0.91796875
+      },
+      {
+        "text": "PPD: 37.6",
+        "box": [
+          359,
+          37,
+          531,
+          80
+        ],
+        "confidence": 0.8583984375
+      },
+      {
+        "text": "SPIELER 2",
+        "box": [
+          419,
+          319,
+          474,
+          335
+        ],
+        "confidence": 0.71240234375
+      },
+      {
+        "text": "98",
+        "box": [
+          432,
+          350,
+          468,
+          375
+        ],
+        "confidence": 0.919921875
+      },
+      {
+        "text": "0",
+        "box": [
+          475,
+          138,
+          557,
+          262
+        ],
+        "confidence": 0.4609375
+      },
+      {
+        "text": "SPIELER 4",
+        "box": [
+          420,
+          391,
+          478,
+          406
+        ],
+        "confidence": 0.72802734375
+      },
+      {
+        "text": "0",
+        "box": [
+          432,
+          421,
+          448,
+          445
+        ],
+        "confidence": 0.38671875
+      },
+      {
+        "text": "Runde: 3",
+        "box": [
+          744,
+          6,
+          814,
+          19
+        ],
+        "confidence": 0.7745535969734192
+      },
+      {
+        "text": "AVG 100.3",
+        "box": [
+          613,
+          37,
+          793,
+          80
+        ],
+        "confidence": 0.8671875
+      }
+    ],
+    "x01-detail\/dim-blur\/game": [
+      {
+        "text": "301 Double in",
+        "box": [
+          48,
+          14,
+          314,
+          76
+        ],
+        "confidence": 0.6743608117103577
+      }
+    ],
+    "x01-detail\/dim-blur\/round": [
+      {
+        "text": "Runde: 3",
+        "box": [
+          147,
+          27,
+          359,
+          67
+        ],
+        "confidence": 0.8236607313156128
+      }
+    ],
+    "x01-detail\/dim-blur\/active": [
+      {
+        "text": "SPIELER4",
+        "box": [
+          32,
+          44,
+          608,
+          140
+        ],
+        "confidence": 0.86181640625
+      }
+    ],
+    "x01-detail\/dim-blur\/PPD": [
+      {
+        "text": "PPD: 37.6",
+        "box": [
+          96,
+          20,
+          619,
+          150
+        ],
+        "confidence": 0.8759765625
+      }
+    ],
+    "x01-detail\/dim-blur\/AVG": [
+      {
+        "text": "AVG. 100.3",
+        "box": [
+          81,
+          28,
+          646,
+          156
+        ],
+        "confidence": 0.8528645634651184
+      }
+    ],
+    "x01-detail\/dim-blur\/player1": [
+      {
+        "text": "SPIELER 1",
+        "box": [
+          24,
+          30,
+          204,
+          64
+        ],
+        "confidence": 0.7021484375
+      }
+    ],
+    "x01-detail\/dim-blur\/remaining1": [
+      {
+        "text": "100",
+        "box": [
+          80,
+          45,
+          244,
+          127
+        ],
+        "confidence": 0.8880208134651184
+      }
+    ],
+    "x01-detail\/dim-blur\/player2": [
+      {
+        "text": "SPIELER 2",
+        "box": [
+          37,
+          16,
+          213,
+          71
+        ],
+        "confidence": 0.74951171875
+      }
+    ],
+    "x01-detail\/dim-blur\/remaining2": [
+      {
+        "text": "98",
+        "box": [
+          76,
+          48,
+          188,
+          128
+        ],
+        "confidence": 0.91796875
+      }
+    ],
+    "x01-detail\/dim-blur\/player3": [
+      {
+        "text": "SPIELER3",
+        "box": [
+          23,
+          23,
+          211,
+          60
+        ],
+        "confidence": 0.56982421875
+      }
+    ],
+    "x01-detail\/dim-blur\/remaining3": [
+      {
+        "text": "119",
+        "box": [
+          80,
+          43,
+          244,
+          123
+        ],
+        "confidence": 0.9036458134651184
+      }
+    ],
+    "x01-detail\/dim-blur\/player4": [
+      {
+        "text": "SPIELER 4",
+        "box": [
+          24,
+          25,
+          210,
+          60
+        ],
+        "confidence": 0.6796875
+      }
+    ],
+    "x01-detail\/dim-blur\/remaining4": [
+      {
+        "text": "|10",
+        "box": [
+          34,
+          28,
+          128,
+          122
+        ],
+        "confidence": 0.3385416567325592
+      }
+    ],
+    "x01-detail\/rectified-skew": [
+      {
+        "text": "301 Double In",
+        "box": [
+          5,
+          6,
+          101,
+          18
+        ],
+        "confidence": 0.8845880627632141
+      },
+      {
+        "text": "SPIELER4",
+        "box": [
+          10,
+          44,
+          199,
+          75
+        ],
+        "confidence": 0.83984375
+      },
+      {
+        "text": "T20",
+        "box": [
+          36,
+          87,
+          70,
+          105
+        ],
+        "confidence": 0.82421875
+      },
+      {
+        "text": "T12",
+        "box": [
+          37,
+          144,
+          69,
+          160
+        ],
+        "confidence": 0.7135416865348816
+      },
+      {
+        "text": "SPIELER 1",
+        "box": [
+          5,
+          322,
+          64,
+          332
+        ],
+        "confidence": 0.83837890625
+      },
+      {
+        "text": "100",
+        "box": [
+          24,
+          350,
+          78,
+          375
+        ],
+        "confidence": 0.9075520634651184
+      },
+      {
+        "text": "SPIELER 3",
+        "box": [
+          5,
+          390,
+          64,
+          406
+        ],
+        "confidence": 0.8720703125
+      },
+      {
+        "text": "119",
+        "box": [
+          24,
+          423,
+          78,
+          448
+        ],
+        "confidence": 0.890625
+      },
+      {
+        "text": "60",
+        "box": [
+          113,
+          88,
+          134,
+          104
+        ],
+        "confidence": 0.900390625
+      },
+      {
+        "text": "36",
+        "box": [
+          113,
+          145,
+          135,
+          160
+        ],
+        "confidence": 0.916015625
+      },
+      {
+        "text": "96",
+        "box": [
+          90,
+          276,
+          136,
+          307
+        ],
+        "confidence": 0.865234375
+      },
+      {
+        "text": "PPD: 37.6",
+        "box": [
+          359,
+          36,
+          530,
+          77
+        ],
+        "confidence": 0.869140625
+      },
+      {
+        "text": "SPIELER 2",
+        "box": [
+          414,
+          322,
+          475,
+          332
+        ],
+        "confidence": 0.86474609375
+      },
+      {
+        "text": "98",
+        "box": [
+          432,
+          351,
+          467,
+          375
+        ],
+        "confidence": 0.87890625
+      },
+      {
+        "text": "SPIELER 4",
+        "box": [
+          414,
+          395,
+          474,
+          405
+        ],
+        "confidence": 0.83056640625
+      },
+      {
+        "text": "0",
+        "box": [
+          430,
+          422,
+          449,
+          447
+        ],
+        "confidence": 0.47265625
+      },
+      {
+        "text": "0",
+        "box": [
+          474,
+          137,
+          557,
+          260
+        ],
+        "confidence": 0.421875
+      },
+      {
+        "text": "Runde: 3",
+        "box": [
+          744,
+          5,
+          812,
+          18
+        ],
+        "confidence": 0.8582589030265808
+      },
+      {
+        "text": "AVG. 100.3",
+        "box": [
+          609,
+          39,
+          793,
+          78
+        ],
+        "confidence": 0.7721354365348816
+      }
+    ],
+    "x01-detail\/rectified-skew\/game": [
+      {
+        "text": "301 Double In",
+        "box": [
+          39,
+          20,
+          314,
+          76
+        ],
+        "confidence": 0.8661221861839294
+      }
+    ],
+    "x01-detail\/rectified-skew\/round": [
+      {
+        "text": "Runde: 3",
+        "box": [
+          148,
+          23,
+          356,
+          69
+        ],
+        "confidence": 0.87109375
+      }
+    ],
+    "x01-detail\/rectified-skew\/active": [
+      {
+        "text": "SPIELER 4",
+        "box": [
+          28,
+          44,
+          608,
+          140
+        ],
+        "confidence": 0.83154296875
+      }
+    ],
+    "x01-detail\/rectified-skew\/PPD": [
+      {
+        "text": "PPD: 37.6",
+        "box": [
+          64,
+          36,
+          618,
+          134
+        ],
+        "confidence": 0.87255859375
+      }
+    ],
+    "x01-detail\/rectified-skew\/AVG": [
+      {
+        "text": "AVG. 100.3",
+        "box": [
+          84,
+          28,
+          634,
+          152
+        ],
+        "confidence": 0.7703993320465088
+      }
+    ],
+    "x01-detail\/rectified-skew\/player1": [
+      {
+        "text": "SPIELER 1",
+        "box": [
+          24,
+          30,
+          202,
+          62
+        ],
+        "confidence": 0.82177734375
+      }
+    ],
+    "x01-detail\/rectified-skew\/remaining1": [
+      {
+        "text": "100",
+        "box": [
+          80,
+          50,
+          246,
+          126
+        ],
+        "confidence": 0.9192708134651184
+      }
+    ],
+    "x01-detail\/rectified-skew\/player2": [
+      {
+        "text": "SPIELER 2",
+        "box": [
+          24,
+          30,
+          210,
+          62
+        ],
+        "confidence": 0.87548828125
+      }
+    ],
+    "x01-detail\/rectified-skew\/remaining2": [
+      {
+        "text": "98",
+        "box": [
+          78,
+          50,
+          186,
+          126
+        ],
+        "confidence": 0.90625
+      }
+    ],
+    "x01-detail\/rectified-skew\/player3": [
+      {
+        "text": "SPIELER3",
+        "box": [
+          11,
+          17,
+          212,
+          64
+        ],
+        "confidence": 0.83544921875
+      }
+    ],
+    "x01-detail\/rectified-skew\/remaining3": [
+      {
+        "text": "119",
+        "box": [
+          80,
+          39,
+          243,
+          125
+        ],
+        "confidence": 0.89453125
+      }
+    ],
+    "x01-detail\/rectified-skew\/player4": [
+      {
+        "text": "SPIELER 4",
+        "box": [
+          12,
+          16,
+          210,
+          64
+        ],
+        "confidence": 0.85546875
+      }
+    ],
+    "x01-detail\/rectified-skew\/remaining4": [],
+    "cricket-rank\/original": [
+      {
+        "text": "Cricket (25 Runden):",
+        "box": [
+          4,
+          3,
+          148,
+          19
+        ],
+        "confidence": 0.8858506679534912
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          117,
+          67,
+          133
+        ],
+        "confidence": 0.7890625
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          156,
+          66,
+          171
+        ],
+        "confidence": 0.765625
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          254,
+          67,
+          269
+        ],
+        "confidence": 0.791015625
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          292,
+          67,
+          308
+        ],
+        "confidence": 0.80859375
+      },
+      {
+        "text": "SPIEL BEENDET!",
+        "box": [
+          257,
+          73,
+          561,
+          104
+        ],
+        "confidence": 0.8209134340286255
+      },
+      {
+        "text": "Rangliste",
+        "box": [
+          383,
+          127,
+          444,
+          151
+        ],
+        "confidence": 0.7048611044883728
+      },
+      {
+        "text": "1. SPIELER 4",
+        "box": [
+          291,
+          180,
+          530,
+          211
+        ],
+        "confidence": 0.8089843988418579
+      },
+      {
+        "text": "2. SPIELER 2",
+        "box": [
+          336,
+          222,
+          479,
+          246
+        ],
+        "confidence": 0.8597656488418579
+      },
+      {
+        "text": "3. SPIELER 1",
+        "box": [
+          371,
+          268,
+          445,
+          278
+        ],
+        "confidence": 0.83203125
+      },
+      {
+        "text": "4SPIELERS",
+        "box": [
+          377,
+          294,
+          445,
+          309
+        ],
+        "confidence": 0.6241319179534912
+      },
+      {
+        "text": "Runde: 3\/25",
+        "box": [
+          721,
+          6,
+          814,
+          19
+        ],
+        "confidence": 0.897265613079071
+      }
+    ],
+    "cricket-rank\/original\/game": [
+      {
+        "text": "Cricket (25 Runden):",
+        "box": [
+          24,
+          28,
+          458,
+          76
+        ],
+        "confidence": 0.8732638955116272
+      }
+    ],
+    "cricket-rank\/original\/round": [
+      {
+        "text": "Runde: 3\/25",
+        "box": [
+          80,
+          28,
+          358,
+          68
+        ],
+        "confidence": 0.885937511920929
+      }
+    ],
+    "cricket-rank\/original\/rank1": [
+      {
+        "text": "1. SPIELER 4",
+        "box": [
+          223,
+          40,
+          939,
+          134
+        ],
+        "confidence": 0.836718738079071
+      }
+    ],
+    "cricket-rank\/original\/rank2": [
+      {
+        "text": "2. SPIELER 2",
+        "box": [
+          386,
+          24,
+          796,
+          104
+        ],
+        "confidence": 0.82421875
+      }
+    ],
+    "cricket-rank\/original\/rank3": [
+      {
+        "text": "3. SPIELER 1",
+        "box": [
+          479,
+          33,
+          685,
+          76
+        ],
+        "confidence": 0.8324218988418579
+      }
+    ],
+    "cricket-rank\/original\/rank4": [
+      {
+        "text": "4 SPIELER3",
+        "box": [
+          481,
+          35,
+          683,
+          78
+        ],
+        "confidence": 0.7256944179534912
+      }
+    ],
+    "cricket-rank\/dim-blur": [
+      {
+        "text": "Cricket (25 Runden)",
+        "box": [
+          4,
+          5,
+          144,
+          19
+        ],
+        "confidence": 0.7327665686607361
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          117,
+          67,
+          133
+        ],
+        "confidence": 0.841796875
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          155,
+          67,
+          171
+        ],
+        "confidence": 0.8310546875
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          254,
+          67,
+          269
+        ],
+        "confidence": 0.8369140625
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          292,
+          68,
+          308
+        ],
+        "confidence": 0.8046875
+      },
+      {
+        "text": "SPIEL BEENDET!",
+        "box": [
+          257,
+          73,
+          561,
+          104
+        ],
+        "confidence": 0.860276460647583
+      },
+      {
+        "text": "1. SPIELER 4",
+        "box": [
+          291,
+          180,
+          529,
+          211
+        ],
+        "confidence": 0.853515625
+      },
+      {
+        "text": "2. SPIELER 2",
+        "box": [
+          335,
+          225,
+          482,
+          246
+        ],
+        "confidence": 0.854296863079071
+      },
+      {
+        "text": "49E",
+        "box": [
+          377,
+          297,
+          415,
+          310
+        ],
+        "confidence": 0.3671875
+      },
+      {
+        "text": "Runde: 3\/25",
+        "box": [
+          721,
+          6,
+          813,
+          19
+        ],
+        "confidence": 0.692578136920929
+      }
+    ],
+    "cricket-rank\/dim-blur\/game": [
+      {
+        "text": "Cicket (25 Runden):",
+        "box": [
+          21,
+          23,
+          454,
+          77
+        ],
+        "confidence": 0.7045036554336548
+      }
+    ],
+    "cricket-rank\/dim-blur\/round": [
+      {
+        "text": "Runde: 32s",
+        "box": [
+          76,
+          26,
+          360,
+          68
+        ],
+        "confidence": 0.6809895634651184
+      }
+    ],
+    "cricket-rank\/dim-blur\/rank1": [
+      {
+        "text": "1. SPIELER 4",
+        "box": [
+          222,
+          36,
+          940,
+          138
+        ],
+        "confidence": 0.795703113079071
+      }
+    ],
+    "cricket-rank\/dim-blur\/rank2": [
+      {
+        "text": "2. SPIELER 2",
+        "box": [
+          352,
+          30,
+          796,
+          97
+        ],
+        "confidence": 0.842578113079071
+      }
+    ],
+    "cricket-rank\/dim-blur\/rank3": [
+      {
+        "text": "a sPIRLER1",
+        "box": [
+          492,
+          25,
+          703,
+          82
+        ],
+        "confidence": 0.3927951455116272
+      }
+    ],
+    "cricket-rank\/dim-blur\/rank4": [
+      {
+        "text": "4SPELER",
+        "box": [
+          481,
+          29,
+          692,
+          82
+        ],
+        "confidence": 0.5385044813156128
+      }
+    ],
+    "cricket-rank\/rectified-skew": [
+      {
+        "text": "Cricket (25 Runden):",
+        "box": [
+          5,
+          6,
+          149,
+          21
+        ],
+        "confidence": 0.8546006679534912
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          117,
+          67,
+          133
+        ],
+        "confidence": 0.755859375
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          156,
+          67,
+          171
+        ],
+        "confidence": 0.7705078125
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          254,
+          67,
+          269
+        ],
+        "confidence": 0.7958984375
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          292,
+          67,
+          308
+        ],
+        "confidence": 0.837890625
+      },
+      {
+        "text": "SPIEL BEENDET!",
+        "box": [
+          257,
+          73,
+          561,
+          104
+        ],
+        "confidence": 0.8596754670143127
+      },
+      {
+        "text": "Rangise",
+        "box": [
+          349,
+          122,
+          447,
+          154
+        ],
+        "confidence": 0.5167410969734192
+      },
+      {
+        "text": "1. SPIELER 4",
+        "box": [
+          291,
+          180,
+          529,
+          211
+        ],
+        "confidence": 0.8003906011581421
+      },
+      {
+        "text": "2. SPIELER 2",
+        "box": [
+          336,
+          222,
+          480,
+          246
+        ],
+        "confidence": 0.880078136920929
+      },
+      {
+        "text": "3. SPIELER 1",
+        "box": [
+          371,
+          264,
+          443,
+          278
+        ],
+        "confidence": 0.8382812738418579
+      },
+      {
+        "text": "4SPIELERg",
+        "box": [
+          377,
+          294,
+          444,
+          310
+        ],
+        "confidence": 0.6137152910232544
+      },
+      {
+        "text": "Runde: 3\/25",
+        "box": [
+          721,
+          6,
+          814,
+          19
+        ],
+        "confidence": 0.880859375
+      }
+    ],
+    "cricket-rank\/rectified-skew\/game": [
+      {
+        "text": "Cricket (25 Runden):",
+        "box": [
+          24,
+          26,
+          458,
+          76
+        ],
+        "confidence": 0.8500434160232544
+      }
+    ],
+    "cricket-rank\/rectified-skew\/round": [
+      {
+        "text": "Runde: 3\/25",
+        "box": [
+          78,
+          26,
+          358,
+          68
+        ],
+        "confidence": 0.892578125
+      }
+    ],
+    "cricket-rank\/rectified-skew\/rank1": [
+      {
+        "text": "1. SPIELER 4",
+        "box": [
+          222,
+          38,
+          940,
+          134
+        ],
+        "confidence": 0.8238281011581421
+      }
+    ],
+    "cricket-rank\/rectified-skew\/rank2": [
+      {
+        "text": "2. SPIELER 2",
+        "box": [
+          356,
+          32,
+          796,
+          92
+        ],
+        "confidence": 0.835156261920929
+      }
+    ],
+    "cricket-rank\/rectified-skew\/rank3": [
+      {
+        "text": "3. SPIELER1",
+        "box": [
+          476,
+          32,
+          699,
+          80
+        ],
+        "confidence": 0.8374999761581421
+      }
+    ],
+    "cricket-rank\/rectified-skew\/rank4": [
+      {
+        "text": "4SPIELER8",
+        "box": [
+          480,
+          32,
+          675,
+          79
+        ],
+        "confidence": 0.6814236044883728
+      }
+    ],
+    "cricket-detail\/original": [
+      {
+        "text": "Cricket (25 Runden):",
+        "box": [
+          5,
+          6,
+          149,
+          22
+        ],
+        "confidence": 0.8728298544883728
+      },
+      {
+        "text": "SPIELER1",
+        "box": [
+          26,
+          117,
+          112,
+          133
+        ],
+        "confidence": 0.765625
+      },
+      {
+        "text": "SPIELER2",
+        "box": [
+          26,
+          156,
+          116,
+          171
+        ],
+        "confidence": 0.83056640625
+      },
+      {
+        "text": "SPIELER3",
+        "box": [
+          26,
+          254,
+          116,
+          269
+        ],
+        "confidence": 0.8369140625
+      },
+      {
+        "text": "ISPIELER 4",
+        "box": [
+          10,
+          285,
+          116,
+          310
+        ],
+        "confidence": 0.7478298544883728
+      },
+      {
+        "text": "T18",
+        "box": [
+          44,
+          410,
+          75,
+          424
+        ],
+        "confidence": 0.6341145634651184
+      },
+      {
+        "text": "54",
+        "box": [
+          120,
+          411,
+          141,
+          425
+        ],
+        "confidence": 0.935546875
+      },
+      {
+        "text": "20",
+        "box": [
+          197,
+          201,
+          234,
+          225
+        ],
+        "confidence": 0.927734375
+      },
+      {
+        "text": "DTDCDDD 3.00 MpR",
+        "box": [
+          394,
+          107,
+          808,
+          143
+        ],
+        "confidence": 0.5209263563156128
+      },
+      {
+        "text": "19 18 17 16 15 O)",
+        "box": [
+          272,
+          196,
+          688,
+          230
+        ],
+        "confidence": 0.8385416865348816
+      },
+      {
+        "text": "T17 51",
+        "box": [
+          308,
+          410,
+          404,
+          427
+        ],
+        "confidence": 0.668749988079071
+      },
+      {
+        "text": "D20",
+        "box": [
+          577,
+          410,
+          608,
+          426
+        ],
+        "confidence": 0.83984375
+      },
+      {
+        "text": "Runde: 3\/25",
+        "box": [
+          721,
+          6,
+          814,
+          19
+        ],
+        "confidence": 0.9039062261581421
+      },
+      {
+        "text": "40",
+        "box": [
+          652,
+          411,
+          673,
+          425
+        ],
+        "confidence": 0.921875
+      },
+      {
+        "text": "5.33 M.p.R",
+        "box": [
+          708,
+          153,
+          801,
+          174
+        ],
+        "confidence": 0.85546875
+      },
+      {
+        "text": "4.33 M.p.R",
+        "box": [
+          707,
+          251,
+          800,
+          273
+        ],
+        "confidence": 0.828125
+      },
+      {
+        "text": "7.00 M.p.R",
+        "box": [
+          701,
+          288,
+          801,
+          312
+        ],
+        "confidence": 0.7717013955116272
+      }
+    ],
+    "cricket-detail\/original\/game": [
+      {
+        "text": "Cricket (25 Runden):",
+        "box": [
+          24,
+          28,
+          456,
+          76
+        ],
+        "confidence": 0.837890625
+      }
+    ],
+    "cricket-detail\/original\/round": [
+      {
+        "text": "Runde: 3\/25",
+        "box": [
+          80,
+          28,
+          358,
+          68
+        ],
+        "confidence": 0.885937511920929
+      }
+    ],
+    "cricket-detail\/original\/player1": [
+      {
+        "text": "SPIELER1",
+        "box": [
+          40,
+          40,
+          302,
+          88
+        ],
+        "confidence": 0.81787109375
+      }
+    ],
+    "cricket-detail\/original\/MPR1": [
+      {
+        "text": "3.00 M.p.R",
+        "box": [
+          34,
+          32,
+          320,
+          101
+        ],
+        "confidence": 0.8033854365348816
+      }
+    ],
+    "cricket-detail\/original\/player2": [
+      {
+        "text": "SPIELER2",
+        "box": [
+          40,
+          42,
+          310,
+          88
+        ],
+        "confidence": 0.80712890625
+      }
+    ],
+    "cricket-detail\/original\/MPR2": [
+      {
+        "text": "5.33 M.p.R",
+        "box": [
+          36,
+          32,
+          321,
+          103
+        ],
+        "confidence": 0.8268229365348816
+      }
+    ],
+    "cricket-detail\/original\/player3": [
+      {
+        "text": "SPIELER3",
+        "box": [
+          40,
+          40,
+          310,
+          86
+        ],
+        "confidence": 0.8271484375
+      }
+    ],
+    "cricket-detail\/original\/MPR3": [
+      {
+        "text": "4.33 M.p.R",
+        "box": [
+          35,
+          35,
+          318,
+          98
+        ],
+        "confidence": 0.7921006679534912
+      }
+    ],
+    "cricket-detail\/original\/player4": [
+      {
+        "text": "SPIELER4",
+        "box": [
+          40,
+          40,
+          312,
+          88
+        ],
+        "confidence": 0.84375
+      }
+    ],
+    "cricket-detail\/original\/MPR4": [
+      {
+        "text": "|7.00 M.p.R",
+        "box": [
+          22,
+          29,
+          319,
+          106
+        ],
+        "confidence": 0.7328125238418579
+      }
+    ],
+    "cricket-detail\/dim-blur": [
+      {
+        "text": "Cricket (25 Runden)",
+        "box": [
+          4,
+          6,
+          148,
+          21
+        ],
+        "confidence": 0.7003676295280457
+      },
+      {
+        "text": "SPIELER1",
+        "box": [
+          25,
+          115,
+          116,
+          132
+        ],
+        "confidence": 0.8037109375
+      },
+      {
+        "text": "SPIELER 2",
+        "box": [
+          26,
+          152,
+          113,
+          172
+        ],
+        "confidence": 0.84814453125
+      },
+      {
+        "text": "SPIELER3",
+        "box": [
+          26,
+          250,
+          114,
+          269
+        ],
+        "confidence": 0.806640625
+      },
+      {
+        "text": "SPIELER 4",
+        "box": [
+          26,
+          289,
+          114,
+          308
+        ],
+        "confidence": 0.86767578125
+      },
+      {
+        "text": "T181 54",
+        "box": [
+          51,
+          406,
+          142,
+          428
+        ],
+        "confidence": 0.5872395634651184
+      },
+      {
+        "text": "20 19 18 17 16 15",
+        "box": [
+          197,
+          198,
+          605,
+          230
+        ],
+        "confidence": 0.9134114384651184
+      },
+      {
+        "text": "T17 51",
+        "box": [
+          310,
+          409,
+          406,
+          426
+        ],
+        "confidence": 0.625781238079071
+      },
+      {
+        "text": "D20",
+        "box": [
+          575,
+          409,
+          610,
+          426
+        ],
+        "confidence": 0.4453125
+      },
+      {
+        "text": "40",
+        "box": [
+          652,
+          409,
+          674,
+          425
+        ],
+        "confidence": 0.890625
+      },
+      {
+        "text": "Runde: 3v25",
+        "box": [
+          720,
+          6,
+          813,
+          19
+        ],
+        "confidence": 0.6167968511581421
+      },
+      {
+        "text": "3.00 Mp.R",
+        "box": [
+          708,
+          113,
+          801,
+          135
+        ],
+        "confidence": 0.78564453125
+      },
+      {
+        "text": "5.33 Mp.R",
+        "box": [
+          707,
+          152,
+          801,
+          175
+        ],
+        "confidence": 0.7373046875
+      },
+      {
+        "text": "4.33 Mp.R",
+        "box": [
+          707,
+          251,
+          801,
+          271
+        ],
+        "confidence": 0.73681640625
+      },
+      {
+        "text": "7.00 Mp.R",
+        "box": [
+          708,
+          289,
+          801,
+          311
+        ],
+        "confidence": 0.73974609375
+      }
+    ],
+    "cricket-detail\/dim-blur\/game": [
+      {
+        "text": "Cricket (25 Runden)",
+        "box": [
+          22,
+          26,
+          456,
+          76
+        ],
+        "confidence": 0.6769301295280457
+      }
+    ],
+    "cricket-detail\/dim-blur\/round": [
+      {
+        "text": "Runde: 32s",
+        "box": [
+          76,
+          26,
+          360,
+          68
+        ],
+        "confidence": 0.6809895634651184
+      }
+    ],
+    "cricket-detail\/dim-blur\/player1": [
+      {
+        "text": "SPIELER 1",
+        "box": [
+          38,
+          30,
+          303,
+          95
+        ],
+        "confidence": 0.85400390625
+      }
+    ],
+    "cricket-detail\/dim-blur\/MPR1": [
+      {
+        "text": "3.00 Mp.R",
+        "box": [
+          36,
+          38,
+          321,
+          102
+        ],
+        "confidence": 0.77880859375
+      }
+    ],
+    "cricket-detail\/dim-blur\/player2": [
+      {
+        "text": "SPIELER2",
+        "box": [
+          39,
+          39,
+          311,
+          91
+        ],
+        "confidence": 0.8369140625
+      }
+    ],
+    "cricket-detail\/dim-blur\/MPR2": [
+      {
+        "text": "5.33 Mp.R",
+        "box": [
+          64,
+          28,
+          321,
+          108
+        ],
+        "confidence": 0.72021484375
+      }
+    ],
+    "cricket-detail\/dim-blur\/player3": [
+      {
+        "text": "SPIELER 3",
+        "box": [
+          78,
+          21,
+          312,
+          97
+        ],
+        "confidence": 0.85302734375
+      }
+    ],
+    "cricket-detail\/dim-blur\/MPR3": [
+      {
+        "text": "4.33 Mp.R",
+        "box": [
+          34,
+          32,
+          318,
+          99
+        ],
+        "confidence": 0.76416015625
+      }
+    ],
+    "cricket-detail\/dim-blur\/player4": [
+      {
+        "text": "SPIELER 4",
+        "box": [
+          70,
+          24,
+          319,
+          99
+        ],
+        "confidence": 0.86083984375
+      }
+    ],
+    "cricket-detail\/dim-blur\/MPR4": [
+      {
+        "text": "7.00 Mp.R",
+        "box": [
+          63,
+          29,
+          330,
+          104
+        ],
+        "confidence": 0.76806640625
+      }
+    ],
+    "cricket-detail\/rectified-skew": [
+      {
+        "text": "Cricket (25 Runden):",
+        "box": [
+          5,
+          6,
+          149,
+          22
+        ],
+        "confidence": 0.8676215410232544
+      },
+      {
+        "text": "SPIELER 1",
+        "box": [
+          26,
+          117,
+          110,
+          133
+        ],
+        "confidence": 0.8046875
+      },
+      {
+        "text": "SPIELER 2",
+        "box": [
+          26,
+          156,
+          116,
+          171
+        ],
+        "confidence": 0.8544921875
+      },
+      {
+        "text": "SPIELER3",
+        "box": [
+          26,
+          252,
+          114,
+          270
+        ],
+        "confidence": 0.81982421875
+      },
+      {
+        "text": "iSPIELER 4",
+        "box": [
+          9,
+          287,
+          113,
+          310
+        ],
+        "confidence": 0.7612847089767456
+      },
+      {
+        "text": "T18 54",
+        "box": [
+          44,
+          410,
+          141,
+          426
+        ],
+        "confidence": 0.891406238079071
+      },
+      {
+        "text": "DDDODDIDD 300 M.pR",
+        "box": [
+          227,
+          105,
+          806,
+          142
+        ],
+        "confidence": 0.550048828125
+      },
+      {
+        "text": "20 19 18 17 16 15",
+        "box": [
+          197,
+          198,
+          605,
+          228
+        ],
+        "confidence": 0.9225260615348816
+      },
+      {
+        "text": "T17 51",
+        "box": [
+          309,
+          410,
+          405,
+          426
+        ],
+        "confidence": 0.6773437261581421
+      },
+      {
+        "text": "D20",
+        "box": [
+          577,
+          410,
+          609,
+          426
+        ],
+        "confidence": 0.8776041865348816
+      },
+      {
+        "text": "Runde: 3\/25",
+        "box": [
+          721,
+          6,
+          813,
+          19
+        ],
+        "confidence": 0.91015625
+      },
+      {
+        "text": "40",
+        "box": [
+          652,
+          411,
+          674,
+          425
+        ],
+        "confidence": 0.763671875
+      },
+      {
+        "text": "5.33 M.p.R",
+        "box": [
+          708,
+          152,
+          801,
+          174
+        ],
+        "confidence": 0.8411458134651184
+      },
+      {
+        "text": "4.33 M.p.R",
+        "box": [
+          707,
+          253,
+          800,
+          274
+        ],
+        "confidence": 0.8454861044883728
+      },
+      {
+        "text": "7.00 M.p.R",
+        "box": [
+          707,
+          288,
+          801,
+          311
+        ],
+        "confidence": 0.7981770634651184
+      }
+    ],
+    "cricket-detail\/rectified-skew\/game": [
+      {
+        "text": "Cricket (25 Runden):",
+        "box": [
+          24,
+          26,
+          456,
+          76
+        ],
+        "confidence": 0.8634982705116272
+      }
+    ],
+    "cricket-detail\/rectified-skew\/round": [
+      {
+        "text": "Runde: 3\/25",
+        "box": [
+          78,
+          26,
+          358,
+          68
+        ],
+        "confidence": 0.892578125
+      }
+    ],
+    "cricket-detail\/rectified-skew\/player1": [
+      {
+        "text": "SPIELER1",
+        "box": [
+          40,
+          40,
+          304,
+          88
+        ],
+        "confidence": 0.80078125
+      }
+    ],
+    "cricket-detail\/rectified-skew\/MPR1": [
+      {
+        "text": "3.00 M.p.R",
+        "box": [
+          36,
+          39,
+          320,
+          101
+        ],
+        "confidence": 0.7274305820465088
+      }
+    ],
+    "cricket-detail\/rectified-skew\/player2": [
+      {
+        "text": "SPIELER 2",
+        "box": [
+          66,
+          32,
+          310,
+          100
+        ],
+        "confidence": 0.8671875
+      }
+    ],
+    "cricket-detail\/rectified-skew\/MPR2": [
+      {
+        "text": "5.33 M.p.R",
+        "box": [
+          36,
+          31,
+          321,
+          104
+        ],
+        "confidence": 0.8276909589767456
+      }
+    ],
+    "cricket-detail\/rectified-skew\/player3": [
+      {
+        "text": "SPIELER 3",
+        "box": [
+          40,
+          38,
+          310,
+          86
+        ],
+        "confidence": 0.8330078125
+      }
+    ],
+    "cricket-detail\/rectified-skew\/MPR3": [
+      {
+        "text": "4.33 M.p.R",
+        "box": [
+          34,
+          36,
+          316,
+          99
+        ],
+        "confidence": 0.81640625
+      }
+    ],
+    "cricket-detail\/rectified-skew\/player4": [
+      {
+        "text": "|SPIELER4",
+        "box": [
+          16,
+          34,
+          318,
+          98
+        ],
+        "confidence": 0.7877604365348816
+      }
+    ],
+    "cricket-detail\/rectified-skew\/MPR4": [
+      {
+        "text": "7.00 M.p.R",
+        "box": [
+          36,
+          40,
+          320,
+          100
+        ],
+        "confidence": 0.7335069179534912
+      }
+    ]
+  },
+  "elements": {
+    "x01-rank\/original": [
+      {
+        "text": "301",
+        "box": [
+          5,
+          4,
+          26,
+          18
+        ],
+        "confidence": 0.91796875
+      },
+      {
+        "text": "Double",
+        "box": [
+          35,
+          4,
+          82,
+          17
+        ],
+        "confidence": 0.912109375
+      },
+      {
+        "text": "In",
+        "box": [
+          89,
+          4,
+          99,
+          17
+        ],
+        "confidence": 0.759765625
+      },
+      {
+        "text": "SPI",
+        "box": [
+          10,
+          44,
+          66,
+          75
+        ],
+        "confidence": 0.7408854365348816
+      },
+      {
+        "text": "T20",
+        "box": [
+          36,
+          88,
+          67,
+          104
+        ],
+        "confidence": 0.71484375
+      },
+      {
+        "text": "T12",
+        "box": [
+          37,
+          144,
+          69,
+          162
+        ],
+        "confidence": 0.55078125
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          5,
+          322,
+          56,
+          332
+        ],
+        "confidence": 0.8677455186843872
+      },
+      {
+        "text": "1",
+        "box": [
+          60,
+          322,
+          64,
+          332
+        ],
+        "confidence": 0.87890625
+      },
+      {
+        "text": "10(",
+        "box": [
+          24,
+          350,
+          68,
+          375
+        ],
+        "confidence": 0.66015625
+      },
+      {
+        "text": "SPIELER3",
+        "box": [
+          5,
+          393,
+          63,
+          405
+        ],
+        "confidence": 0.84375
+      },
+      {
+        "text": "119",
+        "box": [
+          24,
+          423,
+          76,
+          448
+        ],
+        "confidence": 0.8828125
+      },
+      {
+        "text": "SPIEL",
+        "box": [
+          257,
+          73,
+          365,
+          104
+        ],
+        "confidence": 0.78125
+      },
+      {
+        "text": "BEENDET!",
+        "box": [
+          377,
+          73,
+          561,
+          104
+        ],
+        "confidence": 0.845703125
+      },
+      {
+        "text": "Rangliste",
+        "box": [
+          383,
+          127,
+          444,
+          151
+        ],
+        "confidence": 0.7048611044883728
+      },
+      {
+        "text": "1.",
+        "box": [
+          291,
+          180,
+          322,
+          211
+        ],
+        "confidence": 0.765625
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          336,
+          180,
+          495,
+          211
+        ],
+        "confidence": 0.80859375
+      },
+      {
+        "text": "4",
+        "box": [
+          507,
+          180,
+          530,
+          211
+        ],
+        "confidence": 0.8984375
+      },
+      {
+        "text": "2.",
+        "box": [
+          336,
+          224,
+          353,
+          246
+        ],
+        "confidence": 0.90234375
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          363,
+          223,
+          459,
+          246
+        ],
+        "confidence": 0.8448660969734192
+      },
+      {
+        "text": "2",
+        "box": [
+          468,
+          222,
+          479,
+          243
+        ],
+        "confidence": 0.87890625
+      },
+      {
+        "text": "3.",
+        "box": [
+          371,
+          268,
+          381,
+          278
+        ],
+        "confidence": 0.859375
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          386,
+          268,
+          436,
+          278
+        ],
+        "confidence": 0.8376116156578064
+      },
+      {
+        "text": "1",
+        "box": [
+          441,
+          268,
+          445,
+          278
+        ],
+        "confidence": 0.73828125
+      },
+      {
+        "text": "4",
+        "box": [
+          377,
+          296,
+          384,
+          308
+        ],
+        "confidence": 0.91796875
+      },
+      {
+        "text": "SPIELERS",
+        "box": [
+          388,
+          294,
+          445,
+          308
+        ],
+        "confidence": 0.5400390625
+      },
+      {
+        "text": "0",
+        "box": [
+          432,
+          423,
+          448,
+          448
+        ],
+        "confidence": 0.4140625
+      },
+      {
+        "text": "Runde:",
+        "box": [
+          745,
+          6,
+          793,
+          18
+        ],
+        "confidence": 0.8938801884651184
+      },
+      {
+        "text": "3",
+        "box": [
+          806,
+          6,
+          812,
+          18
+        ],
+        "confidence": 0.82421875
+      },
+      {
+        "text": ").3",
+        "box": [
+          750,
+          42,
+          793,
+          73
+        ],
+        "confidence": 0.65625
+      }
+    ],
+    "x01-rank\/original\/game": [
+      {
+        "text": "301",
+        "box": [
+          43,
+          24,
+          112,
+          74
+        ],
+        "confidence": 0.9166666865348816
+      },
+      {
+        "text": "Double",
+        "box": [
+          116,
+          24,
+          264,
+          74
+        ],
+        "confidence": 0.9322916865348816
+      },
+      {
+        "text": "In",
+        "box": [
+          278,
+          24,
+          312,
+          74
+        ],
+        "confidence": 0.783203125
+      }
+    ],
+    "x01-rank\/original\/round": [
+      {
+        "text": "Runde:",
+        "box": [
+          150,
+          24,
+          293,
+          69
+        ],
+        "confidence": 0.857421875
+      },
+      {
+        "text": "3",
+        "box": [
+          331,
+          23,
+          357,
+          64
+        ],
+        "confidence": 0.90234375
+      }
+    ],
+    "x01-rank\/original\/rank1": [
+      {
+        "text": "1.",
+        "box": [
+          223,
+          40,
+          315,
+          134
+        ],
+        "confidence": 0.876953125
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          356,
+          40,
+          836,
+          134
+        ],
+        "confidence": 0.80859375
+      },
+      {
+        "text": "4",
+        "box": [
+          871,
+          40,
+          939,
+          134
+        ],
+        "confidence": 0.953125
+      }
+    ],
+    "x01-rank\/original\/rank2": [
+      {
+        "text": "2.",
+        "box": [
+          386,
+          24,
+          435,
+          104
+        ],
+        "confidence": 0.8828125
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          440,
+          24,
+          732,
+          104
+        ],
+        "confidence": 0.8247767686843872
+      },
+      {
+        "text": "2",
+        "box": [
+          756,
+          24,
+          796,
+          104
+        ],
+        "confidence": 0.703125
+      }
+    ],
+    "x01-rank\/original\/rank3": [
+      {
+        "text": "3.",
+        "box": [
+          479,
+          34,
+          505,
+          74
+        ],
+        "confidence": 0.888671875
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          505,
+          34,
+          659,
+          76
+        ],
+        "confidence": 0.8063616156578064
+      },
+      {
+        "text": "1",
+        "box": [
+          671,
+          36,
+          685,
+          76
+        ],
+        "confidence": 0.90234375
+      }
+    ],
+    "x01-rank\/original\/rank4": [
+      {
+        "text": "4",
+        "box": [
+          481,
+          35,
+          506,
+          78
+        ],
+        "confidence": 0.91796875
+      },
+      {
+        "text": "SPIELER3",
+        "box": [
+          514,
+          35,
+          683,
+          78
+        ],
+        "confidence": 0.70166015625
+      }
+    ],
+    "x01-rank\/dim-blur": [
+      {
+        "text": "301",
+        "box": [
+          5,
+          4,
+          29,
+          19
+        ],
+        "confidence": 0.6953125
+      },
+      {
+        "text": "Double",
+        "box": [
+          34,
+          4,
+          83,
+          18
+        ],
+        "confidence": 0.7298176884651184
+      },
+      {
+        "text": "in",
+        "box": [
+          88,
+          4,
+          100,
+          18
+        ],
+        "confidence": 0.517578125
+      },
+      {
+        "text": "SPI",
+        "box": [
+          27,
+          40,
+          79,
+          78
+        ],
+        "confidence": 0.74609375
+      },
+      {
+        "text": "T12",
+        "box": [
+          36,
+          141,
+          69,
+          163
+        ],
+        "confidence": 0.4427083432674408
+      },
+      {
+        "text": "SPIELERT",
+        "box": [
+          5,
+          322,
+          66,
+          333
+        ],
+        "confidence": 0.71337890625
+      },
+      {
+        "text": "10(",
+        "box": [
+          24,
+          350,
+          68,
+          375
+        ],
+        "confidence": 0.5989583134651184
+      },
+      {
+        "text": "SPIELER3",
+        "box": [
+          5,
+          394,
+          67,
+          405
+        ],
+        "confidence": 0.5791015625
+      },
+      {
+        "text": "119",
+        "box": [
+          24,
+          423,
+          77,
+          448
+        ],
+        "confidence": 0.8919270634651184
+      },
+      {
+        "text": "SPIEL",
+        "box": [
+          257,
+          73,
+          364,
+          104
+        ],
+        "confidence": 0.8382812738418579
+      },
+      {
+        "text": "BEENDET!",
+        "box": [
+          377,
+          73,
+          561,
+          104
+        ],
+        "confidence": 0.8740234375
+      },
+      {
+        "text": "1.",
+        "box": [
+          291,
+          180,
+          321,
+          211
+        ],
+        "confidence": 0.8515625
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          336,
+          180,
+          495,
+          211
+        ],
+        "confidence": 0.8470982313156128
+      },
+      {
+        "text": "4",
+        "box": [
+          508,
+          180,
+          529,
+          211
+        ],
+        "confidence": 0.90234375
+      },
+      {
+        "text": "2.",
+        "box": [
+          335,
+          225,
+          355,
+          246
+        ],
+        "confidence": 0.818359375
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          364,
+          225,
+          461,
+          246
+        ],
+        "confidence": 0.8604910969734192
+      },
+      {
+        "text": "2",
+        "box": [
+          470,
+          225,
+          482,
+          246
+        ],
+        "confidence": 0.8828125
+      },
+      {
+        "text": "49E",
+        "box": [
+          377,
+          297,
+          415,
+          310
+        ],
+        "confidence": 0.3671875
+      },
+      {
+        "text": "0",
+        "box": [
+          432,
+          422,
+          448,
+          446
+        ],
+        "confidence": 0.3828125
+      },
+      {
+        "text": "Runde:",
+        "box": [
+          744,
+          6,
+          794,
+          19
+        ],
+        "confidence": 0.7682291865348816
+      },
+      {
+        "text": "3",
+        "box": [
+          806,
+          6,
+          814,
+          19
+        ],
+        "confidence": 0.80859375
+      },
+      {
+        "text": ").3",
+        "box": [
+          750,
+          42,
+          794,
+          73
+        ],
+        "confidence": 0.6953125
+      }
+    ],
+    "x01-rank\/dim-blur\/game": [
+      {
+        "text": "301",
+        "box": [
+          48,
+          14,
+          119,
+          76
+        ],
+        "confidence": 0.578125
+      },
+      {
+        "text": "Double",
+        "box": [
+          114,
+          14,
+          266,
+          76
+        ],
+        "confidence": 0.7708333134651184
+      },
+      {
+        "text": "in",
+        "box": [
+          276,
+          14,
+          314,
+          76
+        ],
+        "confidence": 0.529296875
+      }
+    ],
+    "x01-rank\/dim-blur\/round": [
+      {
+        "text": "Runde:",
+        "box": [
+          147,
+          27,
+          298,
+          67
+        ],
+        "confidence": 0.8326823115348816
+      },
+      {
+        "text": "3",
+        "box": [
+          333,
+          27,
+          359,
+          67
+        ],
+        "confidence": 0.76953125
+      }
+    ],
+    "x01-rank\/dim-blur\/rank1": [
+      {
+        "text": "1.",
+        "box": [
+          222,
+          36,
+          316,
+          138
+        ],
+        "confidence": 0.60546875
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          356,
+          36,
+          838,
+          138
+        ],
+        "confidence": 0.8348214030265808
+      },
+      {
+        "text": "4",
+        "box": [
+          872,
+          36,
+          940,
+          138
+        ],
+        "confidence": 0.90234375
+      }
+    ],
+    "x01-rank\/dim-blur\/rank2": [
+      {
+        "text": "2.",
+        "box": [
+          352,
+          30,
+          415,
+          97
+        ],
+        "confidence": 0.822265625
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          442,
+          30,
+          734,
+          97
+        ],
+        "confidence": 0.8599330186843872
+      },
+      {
+        "text": "2",
+        "box": [
+          758,
+          30,
+          796,
+          97
+        ],
+        "confidence": 0.76171875
+      }
+    ],
+    "x01-rank\/dim-blur\/rank3": [
+      {
+        "text": "a",
+        "box": [
+          492,
+          30,
+          507,
+          82
+        ],
+        "confidence": 0.21484375
+      },
+      {
+        "text": "sPIRLER1",
+        "box": [
+          526,
+          24,
+          703,
+          81
+        ],
+        "confidence": 0.4150390625
+      }
+    ],
+    "x01-rank\/dim-blur\/rank4": [
+      {
+        "text": "4SPELER",
+        "box": [
+          481,
+          29,
+          692,
+          82
+        ],
+        "confidence": 0.5385044813156128
+      }
+    ],
+    "x01-rank\/rectified-skew": [
+      {
+        "text": "301",
+        "box": [
+          5,
+          6,
+          28,
+          18
+        ],
+        "confidence": 0.9049479365348816
+      },
+      {
+        "text": "Double",
+        "box": [
+          36,
+          6,
+          84,
+          18
+        ],
+        "confidence": 0.9401041865348816
+      },
+      {
+        "text": "In",
+        "box": [
+          90,
+          6,
+          101,
+          18
+        ],
+        "confidence": 0.73046875
+      },
+      {
+        "text": "SPI",
+        "box": [
+          10,
+          44,
+          66,
+          75
+        ],
+        "confidence": 0.7734375
+      },
+      {
+        "text": "T20",
+        "box": [
+          36,
+          84,
+          69,
+          105
+        ],
+        "confidence": 0.7265625
+      },
+      {
+        "text": "T12",
+        "box": [
+          36,
+          144,
+          67,
+          160
+        ],
+        "confidence": 0.7161458134651184
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          5,
+          322,
+          56,
+          332
+        ],
+        "confidence": 0.8577008843421936
+      },
+      {
+        "text": "1",
+        "box": [
+          61,
+          322,
+          64,
+          332
+        ],
+        "confidence": 0.84765625
+      },
+      {
+        "text": "10(",
+        "box": [
+          24,
+          350,
+          68,
+          375
+        ],
+        "confidence": 0.6002604365348816
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          5,
+          392,
+          53,
+          405
+        ],
+        "confidence": 0.8404017686843872
+      },
+      {
+        "text": "3",
+        "box": [
+          58,
+          392,
+          64,
+          404
+        ],
+        "confidence": 0.69921875
+      },
+      {
+        "text": "119",
+        "box": [
+          24,
+          423,
+          77,
+          448
+        ],
+        "confidence": 0.8919270634651184
+      },
+      {
+        "text": "SPIEL",
+        "box": [
+          257,
+          73,
+          365,
+          104
+        ],
+        "confidence": 0.832812488079071
+      },
+      {
+        "text": "BEENDET!",
+        "box": [
+          377,
+          73,
+          561,
+          104
+        ],
+        "confidence": 0.87646484375
+      },
+      {
+        "text": "Rangise",
+        "box": [
+          349,
+          122,
+          447,
+          154
+        ],
+        "confidence": 0.5167410969734192
+      },
+      {
+        "text": "1.",
+        "box": [
+          291,
+          180,
+          321,
+          211
+        ],
+        "confidence": 0.87890625
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          336,
+          180,
+          495,
+          211
+        ],
+        "confidence": 0.7645089030265808
+      },
+      {
+        "text": "4",
+        "box": [
+          507,
+          180,
+          529,
+          211
+        ],
+        "confidence": 0.89453125
+      },
+      {
+        "text": "2.",
+        "box": [
+          336,
+          224,
+          353,
+          246
+        ],
+        "confidence": 0.904296875
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          363,
+          223,
+          459,
+          246
+        ],
+        "confidence": 0.8755580186843872
+      },
+      {
+        "text": "2",
+        "box": [
+          468,
+          223,
+          480,
+          244
+        ],
+        "confidence": 0.86328125
+      },
+      {
+        "text": "3.",
+        "box": [
+          379,
+          262,
+          383,
+          281
+        ],
+        "confidence": 0.765625
+      },
+      {
+        "text": "SPIELER1",
+        "box": [
+          391,
+          262,
+          447,
+          281
+        ],
+        "confidence": 0.84033203125
+      },
+      {
+        "text": "4SPIELERg",
+        "box": [
+          377,
+          294,
+          444,
+          310
+        ],
+        "confidence": 0.6137152910232544
+      },
+      {
+        "text": "Runde:",
+        "box": [
+          745,
+          6,
+          793,
+          18
+        ],
+        "confidence": 0.8541666865348816
+      },
+      {
+        "text": "3",
+        "box": [
+          806,
+          6,
+          813,
+          18
+        ],
+        "confidence": 0.86328125
+      },
+      {
+        "text": ").3",
+        "box": [
+          750,
+          42,
+          793,
+          73
+        ],
+        "confidence": 0.5963541865348816
+      }
+    ],
+    "x01-rank\/rectified-skew\/game": [
+      {
+        "text": "301",
+        "box": [
+          39,
+          20,
+          115,
+          76
+        ],
+        "confidence": 0.8736979365348816
+      },
+      {
+        "text": "Double",
+        "box": [
+          116,
+          20,
+          264,
+          76
+        ],
+        "confidence": 0.9329426884651184
+      },
+      {
+        "text": "In",
+        "box": [
+          278,
+          20,
+          314,
+          76
+        ],
+        "confidence": 0.654296875
+      }
+    ],
+    "x01-rank\/rectified-skew\/round": [
+      {
+        "text": "Runde:",
+        "box": [
+          148,
+          24,
+          294,
+          69
+        ],
+        "confidence": 0.87109375
+      },
+      {
+        "text": "3",
+        "box": [
+          331,
+          24,
+          356,
+          65
+        ],
+        "confidence": 0.87109375
+      }
+    ],
+    "x01-rank\/rectified-skew\/rank1": [
+      {
+        "text": "1.",
+        "box": [
+          222,
+          38,
+          316,
+          134
+        ],
+        "confidence": 0.771484375
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          356,
+          38,
+          836,
+          134
+        ],
+        "confidence": 0.8258928656578064
+      },
+      {
+        "text": "4",
+        "box": [
+          872,
+          38,
+          940,
+          134
+        ],
+        "confidence": 0.9140625
+      }
+    ],
+    "x01-rank\/rectified-skew\/rank2": [
+      {
+        "text": "2.",
+        "box": [
+          356,
+          32,
+          416,
+          92
+        ],
+        "confidence": 0.82421875
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          444,
+          32,
+          732,
+          92
+        ],
+        "confidence": 0.8364955186843872
+      },
+      {
+        "text": "2",
+        "box": [
+          760,
+          32,
+          796,
+          92
+        ],
+        "confidence": 0.84765625
+      }
+    ],
+    "x01-rank\/rectified-skew\/rank3": [
+      {
+        "text": "3.",
+        "box": [
+          476,
+          32,
+          505,
+          80
+        ],
+        "confidence": 0.84765625
+      },
+      {
+        "text": "SPIELER1",
+        "box": [
+          521,
+          32,
+          699,
+          80
+        ],
+        "confidence": 0.8349609375
+      }
+    ],
+    "x01-rank\/rectified-skew\/rank4": [
+      {
+        "text": "4SPIELER8",
+        "box": [
+          480,
+          32,
+          675,
+          79
+        ],
+        "confidence": 0.6814236044883728
+      }
+    ],
+    "x01-detail\/original": [
+      {
+        "text": "301",
+        "box": [
+          5,
+          4,
+          26,
+          18
+        ],
+        "confidence": 0.9166666865348816
+      },
+      {
+        "text": "Double",
+        "box": [
+          35,
+          4,
+          82,
+          17
+        ],
+        "confidence": 0.9140625
+      },
+      {
+        "text": "In",
+        "box": [
+          89,
+          4,
+          99,
+          17
+        ],
+        "confidence": 0.775390625
+      },
+      {
+        "text": "SPIELER4",
+        "box": [
+          9,
+          44,
+          199,
+          75
+        ],
+        "confidence": 0.8193359375
+      },
+      {
+        "text": "T20",
+        "box": [
+          36,
+          88,
+          69,
+          104
+        ],
+        "confidence": 0.7903645634651184
+      },
+      {
+        "text": "T12",
+        "box": [
+          36,
+          144,
+          69,
+          160
+        ],
+        "confidence": 0.7018229365348816
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          5,
+          322,
+          56,
+          332
+        ],
+        "confidence": 0.8683035969734192
+      },
+      {
+        "text": "1",
+        "box": [
+          60,
+          322,
+          64,
+          332
+        ],
+        "confidence": 0.87109375
+      },
+      {
+        "text": "100",
+        "box": [
+          24,
+          350,
+          78,
+          375
+        ],
+        "confidence": 0.8919270634651184
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          5,
+          392,
+          53,
+          406
+        ],
+        "confidence": 0.8498883843421936
+      },
+      {
+        "text": "3",
+        "box": [
+          58,
+          392,
+          61,
+          404
+        ],
+        "confidence": 0.640625
+      },
+      {
+        "text": "119",
+        "box": [
+          24,
+          423,
+          76,
+          448
+        ],
+        "confidence": 0.90234375
+      },
+      {
+        "text": "60",
+        "box": [
+          113,
+          88,
+          134,
+          103
+        ],
+        "confidence": 0.890625
+      },
+      {
+        "text": "36",
+        "box": [
+          113,
+          145,
+          134,
+          159
+        ],
+        "confidence": 0.900390625
+      },
+      {
+        "text": "96",
+        "box": [
+          90,
+          276,
+          135,
+          307
+        ],
+        "confidence": 0.888671875
+      },
+      {
+        "text": "PPD:",
+        "box": [
+          347,
+          39,
+          421,
+          71
+        ],
+        "confidence": 0.828125
+      },
+      {
+        "text": "37.6",
+        "box": [
+          449,
+          40,
+          529,
+          73
+        ],
+        "confidence": 0.919921875
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          414,
+          322,
+          465,
+          332
+        ],
+        "confidence": 0.8560267686843872
+      },
+      {
+        "text": "2",
+        "box": [
+          468,
+          322,
+          475,
+          332
+        ],
+        "confidence": 0.87890625
+      },
+      {
+        "text": "98",
+        "box": [
+          432,
+          351,
+          467,
+          375
+        ],
+        "confidence": 0.87109375
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          414,
+          395,
+          464,
+          404
+        ],
+        "confidence": 0.7890625
+      },
+      {
+        "text": "4",
+        "box": [
+          469,
+          395,
+          474,
+          404
+        ],
+        "confidence": 0.90234375
+      },
+      {
+        "text": "0",
+        "box": [
+          475,
+          138,
+          557,
+          262
+        ],
+        "confidence": 0.4375
+      },
+      {
+        "text": "0",
+        "box": [
+          430,
+          422,
+          448,
+          446
+        ],
+        "confidence": 0.4296875
+      },
+      {
+        "text": "Runde:",
+        "box": [
+          745,
+          6,
+          793,
+          18
+        ],
+        "confidence": 0.8919270634651184
+      },
+      {
+        "text": "3",
+        "box": [
+          806,
+          6,
+          812,
+          18
+        ],
+        "confidence": 0.890625
+      },
+      {
+        "text": "AVG:",
+        "box": [
+          599,
+          42,
+          678,
+          73
+        ],
+        "confidence": 0.71484375
+      },
+      {
+        "text": "100.3",
+        "box": [
+          691,
+          42,
+          793,
+          73
+        ],
+        "confidence": 0.858593761920929
+      }
+    ],
+    "x01-detail\/original\/game": [
+      {
+        "text": "301",
+        "box": [
+          43,
+          24,
+          112,
+          74
+        ],
+        "confidence": 0.9166666865348816
+      },
+      {
+        "text": "Double",
+        "box": [
+          116,
+          24,
+          264,
+          74
+        ],
+        "confidence": 0.9322916865348816
+      },
+      {
+        "text": "In",
+        "box": [
+          278,
+          24,
+          312,
+          74
+        ],
+        "confidence": 0.783203125
+      }
+    ],
+    "x01-detail\/original\/round": [
+      {
+        "text": "Runde:",
+        "box": [
+          150,
+          24,
+          293,
+          69
+        ],
+        "confidence": 0.857421875
+      },
+      {
+        "text": "3",
+        "box": [
+          331,
+          23,
+          357,
+          64
+        ],
+        "confidence": 0.90234375
+      }
+    ],
+    "x01-detail\/original\/active": [
+      {
+        "text": "SPIELER4",
+        "box": [
+          28,
+          44,
+          608,
+          140
+        ],
+        "confidence": 0.837890625
+      }
+    ],
+    "x01-detail\/original\/PPD": [
+      {
+        "text": "PPD:",
+        "box": [
+          92,
+          27,
+          321,
+          142
+        ],
+        "confidence": 0.8525390625
+      },
+      {
+        "text": "37.6",
+        "box": [
+          370,
+          30,
+          615,
+          144
+        ],
+        "confidence": 0.8818359375
+      }
+    ],
+    "x01-detail\/original\/AVG": [
+      {
+        "text": "AVG.",
+        "box": [
+          48,
+          40,
+          293,
+          132
+        ],
+        "confidence": 0.7021484375
+      },
+      {
+        "text": "100.3",
+        "box": [
+          326,
+          40,
+          634,
+          132
+        ],
+        "confidence": 0.8492187261581421
+      }
+    ],
+    "x01-detail\/original\/player1": [
+      {
+        "text": "SPIELER1",
+        "box": [
+          24,
+          24,
+          202,
+          67
+        ],
+        "confidence": 0.80224609375
+      }
+    ],
+    "x01-detail\/original\/remaining1": [
+      {
+        "text": "100",
+        "box": [
+          82,
+          50,
+          244,
+          126
+        ],
+        "confidence": 0.8815104365348816
+      }
+    ],
+    "x01-detail\/original\/player2": [
+      {
+        "text": "SPIELER",
+        "box": [
+          24,
+          30,
+          178,
+          62
+        ],
+        "confidence": 0.859375
+      },
+      {
+        "text": "2",
+        "box": [
+          188,
+          30,
+          208,
+          62
+        ],
+        "confidence": 0.85546875
+      }
+    ],
+    "x01-detail\/original\/remaining2": [
+      {
+        "text": "98",
+        "box": [
+          78,
+          50,
+          186,
+          126
+        ],
+        "confidence": 0.876953125
+      }
+    ],
+    "x01-detail\/original\/player3": [
+      {
+        "text": "SPIELER",
+        "box": [
+          23,
+          24,
+          175,
+          58
+        ],
+        "confidence": 0.8348214030265808
+      },
+      {
+        "text": "3",
+        "box": [
+          186,
+          26,
+          206,
+          58
+        ],
+        "confidence": 0.86328125
+      }
+    ],
+    "x01-detail\/original\/remaining3": [
+      {
+        "text": "119",
+        "box": [
+          82,
+          46,
+          244,
+          122
+        ],
+        "confidence": 0.9192708134651184
+      }
+    ],
+    "x01-detail\/original\/player4": [
+      {
+        "text": "SPIELER4",
+        "box": [
+          10,
+          18,
+          210,
+          62
+        ],
+        "confidence": 0.8505859375
+      }
+    ],
+    "x01-detail\/original\/remaining4": [],
+    "x01-detail\/dim-blur": [
+      {
+        "text": "301",
+        "box": [
+          5,
+          6,
+          29,
+          19
+        ],
+        "confidence": 0.5924479365348816
+      },
+      {
+        "text": "Double",
+        "box": [
+          35,
+          6,
+          84,
+          19
+        ],
+        "confidence": 0.7311198115348816
+      },
+      {
+        "text": "n",
+        "box": [
+          89,
+          6,
+          101,
+          19
+        ],
+        "confidence": 0.890625
+      },
+      {
+        "text": "SPIELER4",
+        "box": [
+          11,
+          44,
+          199,
+          75
+        ],
+        "confidence": 0.86328125
+      },
+      {
+        "text": "120",
+        "box": [
+          36,
+          87,
+          70,
+          106
+        ],
+        "confidence": 0.5846354365348816
+      },
+      {
+        "text": "T121",
+        "box": [
+          44,
+          140,
+          83,
+          161
+        ],
+        "confidence": 0.484375
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          5,
+          322,
+          56,
+          333
+        ],
+        "confidence": 0.734375
+      },
+      {
+        "text": "1",
+        "box": [
+          61,
+          322,
+          64,
+          333
+        ],
+        "confidence": 0.50390625
+      },
+      {
+        "text": "100",
+        "box": [
+          24,
+          350,
+          78,
+          375
+        ],
+        "confidence": 0.8776041865348816
+      },
+      {
+        "text": "SPIELER3",
+        "box": [
+          5,
+          394,
+          67,
+          405
+        ],
+        "confidence": 0.58203125
+      },
+      {
+        "text": "119",
+        "box": [
+          24,
+          423,
+          78,
+          448
+        ],
+        "confidence": 0.9010416865348816
+      },
+      {
+        "text": "60",
+        "box": [
+          112,
+          88,
+          135,
+          104
+        ],
+        "confidence": 0.806640625
+      },
+      {
+        "text": "36",
+        "box": [
+          113,
+          145,
+          135,
+          160
+        ],
+        "confidence": 0.931640625
+      },
+      {
+        "text": "96",
+        "box": [
+          91,
+          276,
+          136,
+          307
+        ],
+        "confidence": 0.91796875
+      },
+      {
+        "text": "PPD:",
+        "box": [
+          359,
+          37,
+          429,
+          80
+        ],
+        "confidence": 0.7880859375
+      },
+      {
+        "text": "37.6",
+        "box": [
+          450,
+          37,
+          531,
+          80
+        ],
+        "confidence": 0.9287109375
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          419,
+          319,
+          467,
+          335
+        ],
+        "confidence": 0.7572544813156128
+      },
+      {
+        "text": "2",
+        "box": [
+          470,
+          319,
+          474,
+          335
+        ],
+        "confidence": 0.3984375
+      },
+      {
+        "text": "98",
+        "box": [
+          432,
+          350,
+          468,
+          375
+        ],
+        "confidence": 0.919921875
+      },
+      {
+        "text": "0",
+        "box": [
+          475,
+          138,
+          557,
+          262
+        ],
+        "confidence": 0.4609375
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          420,
+          391,
+          467,
+          406
+        ],
+        "confidence": 0.7421875
+      },
+      {
+        "text": "4",
+        "box": [
+          474,
+          391,
+          478,
+          406
+        ],
+        "confidence": 0.62890625
+      },
+      {
+        "text": "0",
+        "box": [
+          432,
+          421,
+          448,
+          445
+        ],
+        "confidence": 0.38671875
+      },
+      {
+        "text": "Runde:",
+        "box": [
+          744,
+          6,
+          794,
+          19
+        ],
+        "confidence": 0.7682291865348816
+      },
+      {
+        "text": "3",
+        "box": [
+          806,
+          6,
+          814,
+          19
+        ],
+        "confidence": 0.8125
+      },
+      {
+        "text": "AVG",
+        "box": [
+          613,
+          37,
+          691,
+          80
+        ],
+        "confidence": 0.8515625
+      },
+      {
+        "text": "100.3",
+        "box": [
+          691,
+          37,
+          793,
+          80
+        ],
+        "confidence": 0.8765624761581421
+      }
+    ],
+    "x01-detail\/dim-blur\/game": [
+      {
+        "text": "301",
+        "box": [
+          48,
+          14,
+          119,
+          76
+        ],
+        "confidence": 0.578125
+      },
+      {
+        "text": "Double",
+        "box": [
+          114,
+          14,
+          266,
+          76
+        ],
+        "confidence": 0.7708333134651184
+      },
+      {
+        "text": "in",
+        "box": [
+          276,
+          14,
+          314,
+          76
+        ],
+        "confidence": 0.529296875
+      }
+    ],
+    "x01-detail\/dim-blur\/round": [
+      {
+        "text": "Runde:",
+        "box": [
+          147,
+          27,
+          298,
+          67
+        ],
+        "confidence": 0.8326823115348816
+      },
+      {
+        "text": "3",
+        "box": [
+          333,
+          27,
+          359,
+          67
+        ],
+        "confidence": 0.76953125
+      }
+    ],
+    "x01-detail\/dim-blur\/active": [
+      {
+        "text": "SPIELER4",
+        "box": [
+          32,
+          44,
+          608,
+          140
+        ],
+        "confidence": 0.86181640625
+      }
+    ],
+    "x01-detail\/dim-blur\/PPD": [
+      {
+        "text": "PPD:",
+        "box": [
+          96,
+          20,
+          324,
+          145
+        ],
+        "confidence": 0.8291015625
+      },
+      {
+        "text": "37.6",
+        "box": [
+          369,
+          25,
+          619,
+          150
+        ],
+        "confidence": 0.9228515625
+      }
+    ],
+    "x01-detail\/dim-blur\/AVG": [
+      {
+        "text": "AVG.",
+        "box": [
+          81,
+          28,
+          317,
+          156
+        ],
+        "confidence": 0.7626953125
+      },
+      {
+        "text": "100.3",
+        "box": [
+          354,
+          28,
+          646,
+          156
+        ],
+        "confidence": 0.925000011920929
+      }
+    ],
+    "x01-detail\/dim-blur\/player1": [
+      {
+        "text": "SPIELER",
+        "box": [
+          24,
+          30,
+          180,
+          64
+        ],
+        "confidence": 0.7488839030265808
+      },
+      {
+        "text": "1",
+        "box": [
+          190,
+          30,
+          204,
+          64
+        ],
+        "confidence": 0.375
+      }
+    ],
+    "x01-detail\/dim-blur\/remaining1": [
+      {
+        "text": "100",
+        "box": [
+          80,
+          45,
+          244,
+          127
+        ],
+        "confidence": 0.8880208134651184
+      }
+    ],
+    "x01-detail\/dim-blur\/player2": [
+      {
+        "text": "SPIELER",
+        "box": [
+          37,
+          16,
+          189,
+          71
+        ],
+        "confidence": 0.7449776530265808
+      },
+      {
+        "text": "2",
+        "box": [
+          199,
+          16,
+          213,
+          68
+        ],
+        "confidence": 0.78125
+      }
+    ],
+    "x01-detail\/dim-blur\/remaining2": [
+      {
+        "text": "98",
+        "box": [
+          76,
+          48,
+          188,
+          128
+        ],
+        "confidence": 0.91796875
+      }
+    ],
+    "x01-detail\/dim-blur\/player3": [
+      {
+        "text": "SPIELER3",
+        "box": [
+          23,
+          23,
+          211,
+          60
+        ],
+        "confidence": 0.56982421875
+      }
+    ],
+    "x01-detail\/dim-blur\/remaining3": [
+      {
+        "text": "119",
+        "box": [
+          80,
+          43,
+          244,
+          123
+        ],
+        "confidence": 0.9036458134651184
+      }
+    ],
+    "x01-detail\/dim-blur\/player4": [
+      {
+        "text": "SPIELER",
+        "box": [
+          24,
+          25,
+          177,
+          60
+        ],
+        "confidence": 0.6735491156578064
+      },
+      {
+        "text": "4",
+        "box": [
+          188,
+          25,
+          210,
+          60
+        ],
+        "confidence": 0.72265625
+      }
+    ],
+    "x01-detail\/dim-blur\/remaining4": [
+      {
+        "text": "|10",
+        "box": [
+          34,
+          28,
+          128,
+          122
+        ],
+        "confidence": 0.3385416567325592
+      }
+    ],
+    "x01-detail\/rectified-skew": [
+      {
+        "text": "301",
+        "box": [
+          5,
+          6,
+          28,
+          18
+        ],
+        "confidence": 0.9140625
+      },
+      {
+        "text": "Double",
+        "box": [
+          36,
+          6,
+          84,
+          18
+        ],
+        "confidence": 0.9205729365348816
+      },
+      {
+        "text": "In",
+        "box": [
+          90,
+          6,
+          101,
+          18
+        ],
+        "confidence": 0.732421875
+      },
+      {
+        "text": "SPIELER4",
+        "box": [
+          10,
+          44,
+          199,
+          75
+        ],
+        "confidence": 0.83984375
+      },
+      {
+        "text": "T20",
+        "box": [
+          36,
+          87,
+          70,
+          105
+        ],
+        "confidence": 0.82421875
+      },
+      {
+        "text": "T12",
+        "box": [
+          37,
+          144,
+          69,
+          160
+        ],
+        "confidence": 0.7135416865348816
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          5,
+          322,
+          55,
+          332
+        ],
+        "confidence": 0.8376116156578064
+      },
+      {
+        "text": "1",
+        "box": [
+          61,
+          322,
+          64,
+          332
+        ],
+        "confidence": 0.84375
+      },
+      {
+        "text": "100",
+        "box": [
+          24,
+          350,
+          78,
+          375
+        ],
+        "confidence": 0.9075520634651184
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          5,
+          390,
+          55,
+          406
+        ],
+        "confidence": 0.8783482313156128
+      },
+      {
+        "text": "3",
+        "box": [
+          58,
+          390,
+          64,
+          403
+        ],
+        "confidence": 0.828125
+      },
+      {
+        "text": "119",
+        "box": [
+          24,
+          423,
+          78,
+          448
+        ],
+        "confidence": 0.890625
+      },
+      {
+        "text": "60",
+        "box": [
+          113,
+          88,
+          134,
+          104
+        ],
+        "confidence": 0.900390625
+      },
+      {
+        "text": "36",
+        "box": [
+          113,
+          145,
+          135,
+          160
+        ],
+        "confidence": 0.916015625
+      },
+      {
+        "text": "96",
+        "box": [
+          90,
+          276,
+          136,
+          307
+        ],
+        "confidence": 0.865234375
+      },
+      {
+        "text": "PPD:",
+        "box": [
+          359,
+          36,
+          431,
+          76
+        ],
+        "confidence": 0.84375
+      },
+      {
+        "text": "37.6",
+        "box": [
+          449,
+          38,
+          530,
+          77
+        ],
+        "confidence": 0.89453125
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          414,
+          322,
+          464,
+          332
+        ],
+        "confidence": 0.875
+      },
+      {
+        "text": "2",
+        "box": [
+          468,
+          322,
+          475,
+          332
+        ],
+        "confidence": 0.79296875
+      },
+      {
+        "text": "98",
+        "box": [
+          432,
+          351,
+          467,
+          375
+        ],
+        "confidence": 0.87890625
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          414,
+          395,
+          464,
+          405
+        ],
+        "confidence": 0.8191964030265808
+      },
+      {
+        "text": "4",
+        "box": [
+          469,
+          395,
+          474,
+          405
+        ],
+        "confidence": 0.91015625
+      },
+      {
+        "text": "0",
+        "box": [
+          430,
+          422,
+          449,
+          447
+        ],
+        "confidence": 0.47265625
+      },
+      {
+        "text": "0",
+        "box": [
+          474,
+          137,
+          557,
+          260
+        ],
+        "confidence": 0.421875
+      },
+      {
+        "text": "Runde:",
+        "box": [
+          744,
+          5,
+          792,
+          17
+        ],
+        "confidence": 0.853515625
+      },
+      {
+        "text": "3",
+        "box": [
+          805,
+          6,
+          812,
+          17
+        ],
+        "confidence": 0.88671875
+      },
+      {
+        "text": "AVG.",
+        "box": [
+          609,
+          39,
+          688,
+          78
+        ],
+        "confidence": 0.6875
+      },
+      {
+        "text": "100.3",
+        "box": [
+          691,
+          39,
+          793,
+          78
+        ],
+        "confidence": 0.83984375
+      }
+    ],
+    "x01-detail\/rectified-skew\/game": [
+      {
+        "text": "301",
+        "box": [
+          39,
+          20,
+          115,
+          76
+        ],
+        "confidence": 0.8736979365348816
+      },
+      {
+        "text": "Double",
+        "box": [
+          116,
+          20,
+          264,
+          76
+        ],
+        "confidence": 0.9329426884651184
+      },
+      {
+        "text": "In",
+        "box": [
+          278,
+          20,
+          314,
+          76
+        ],
+        "confidence": 0.654296875
+      }
+    ],
+    "x01-detail\/rectified-skew\/round": [
+      {
+        "text": "Runde:",
+        "box": [
+          148,
+          24,
+          294,
+          69
+        ],
+        "confidence": 0.87109375
+      },
+      {
+        "text": "3",
+        "box": [
+          331,
+          24,
+          356,
+          65
+        ],
+        "confidence": 0.87109375
+      }
+    ],
+    "x01-detail\/rectified-skew\/active": [
+      {
+        "text": "SPIELER",
+        "box": [
+          28,
+          44,
+          504,
+          140
+        ],
+        "confidence": 0.8214285969734192
+      },
+      {
+        "text": "4",
+        "box": [
+          540,
+          44,
+          608,
+          140
+        ],
+        "confidence": 0.90234375
+      }
+    ],
+    "x01-detail\/rectified-skew\/PPD": [
+      {
+        "text": "PPD:",
+        "box": [
+          64,
+          36,
+          290,
+          134
+        ],
+        "confidence": 0.8408203125
+      },
+      {
+        "text": "37.6",
+        "box": [
+          370,
+          36,
+          618,
+          134
+        ],
+        "confidence": 0.904296875
+      }
+    ],
+    "x01-detail\/rectified-skew\/AVG": [
+      {
+        "text": "AVG.",
+        "box": [
+          84,
+          28,
+          316,
+          152
+        ],
+        "confidence": 0.7431640625
+      },
+      {
+        "text": "100.3",
+        "box": [
+          326,
+          28,
+          634,
+          152
+        ],
+        "confidence": 0.792187511920929
+      }
+    ],
+    "x01-detail\/rectified-skew\/player1": [
+      {
+        "text": "SPIELER",
+        "box": [
+          24,
+          30,
+          178,
+          62
+        ],
+        "confidence": 0.8498883843421936
+      },
+      {
+        "text": "1",
+        "box": [
+          190,
+          30,
+          202,
+          62
+        ],
+        "confidence": 0.625
+      }
+    ],
+    "x01-detail\/rectified-skew\/remaining1": [
+      {
+        "text": "100",
+        "box": [
+          80,
+          50,
+          246,
+          126
+        ],
+        "confidence": 0.9192708134651184
+      }
+    ],
+    "x01-detail\/rectified-skew\/player2": [
+      {
+        "text": "SPIELER",
+        "box": [
+          24,
+          30,
+          178,
+          62
+        ],
+        "confidence": 0.8783482313156128
+      },
+      {
+        "text": "2",
+        "box": [
+          186,
+          30,
+          210,
+          62
+        ],
+        "confidence": 0.85546875
+      }
+    ],
+    "x01-detail\/rectified-skew\/remaining2": [
+      {
+        "text": "98",
+        "box": [
+          78,
+          50,
+          186,
+          126
+        ],
+        "confidence": 0.90625
+      }
+    ],
+    "x01-detail\/rectified-skew\/player3": [
+      {
+        "text": "SPIELER3",
+        "box": [
+          11,
+          17,
+          212,
+          64
+        ],
+        "confidence": 0.83544921875
+      }
+    ],
+    "x01-detail\/rectified-skew\/remaining3": [
+      {
+        "text": "119",
+        "box": [
+          80,
+          39,
+          243,
+          125
+        ],
+        "confidence": 0.89453125
+      }
+    ],
+    "x01-detail\/rectified-skew\/player4": [
+      {
+        "text": "SPIELER",
+        "box": [
+          12,
+          16,
+          176,
+          64
+        ],
+        "confidence": 0.83984375
+      },
+      {
+        "text": "4",
+        "box": [
+          188,
+          16,
+          210,
+          64
+        ],
+        "confidence": 0.96484375
+      }
+    ],
+    "x01-detail\/rectified-skew\/remaining4": [],
+    "cricket-rank\/original": [
+      {
+        "text": "Cricket",
+        "box": [
+          4,
+          3,
+          53,
+          18
+        ],
+        "confidence": 0.9045758843421936
+      },
+      {
+        "text": "(25",
+        "box": [
+          58,
+          4,
+          80,
+          18
+        ],
+        "confidence": 0.9322916865348816
+      },
+      {
+        "text": "Runden):",
+        "box": [
+          85,
+          4,
+          148,
+          19
+        ],
+        "confidence": 0.85205078125
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          117,
+          67,
+          133
+        ],
+        "confidence": 0.7890625
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          156,
+          66,
+          171
+        ],
+        "confidence": 0.765625
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          254,
+          67,
+          269
+        ],
+        "confidence": 0.791015625
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          292,
+          67,
+          308
+        ],
+        "confidence": 0.80859375
+      },
+      {
+        "text": "SPIEL",
+        "box": [
+          257,
+          73,
+          365,
+          104
+        ],
+        "confidence": 0.78125
+      },
+      {
+        "text": "BEENDET!",
+        "box": [
+          377,
+          73,
+          561,
+          104
+        ],
+        "confidence": 0.845703125
+      },
+      {
+        "text": "Rangliste",
+        "box": [
+          383,
+          127,
+          444,
+          151
+        ],
+        "confidence": 0.7048611044883728
+      },
+      {
+        "text": "1.",
+        "box": [
+          291,
+          180,
+          322,
+          211
+        ],
+        "confidence": 0.765625
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          336,
+          180,
+          495,
+          211
+        ],
+        "confidence": 0.80859375
+      },
+      {
+        "text": "4",
+        "box": [
+          507,
+          180,
+          530,
+          211
+        ],
+        "confidence": 0.8984375
+      },
+      {
+        "text": "2.",
+        "box": [
+          336,
+          224,
+          353,
+          246
+        ],
+        "confidence": 0.90234375
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          363,
+          223,
+          459,
+          246
+        ],
+        "confidence": 0.8448660969734192
+      },
+      {
+        "text": "2",
+        "box": [
+          468,
+          222,
+          479,
+          243
+        ],
+        "confidence": 0.87890625
+      },
+      {
+        "text": "3.",
+        "box": [
+          371,
+          268,
+          381,
+          278
+        ],
+        "confidence": 0.859375
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          386,
+          268,
+          436,
+          278
+        ],
+        "confidence": 0.8376116156578064
+      },
+      {
+        "text": "1",
+        "box": [
+          441,
+          268,
+          445,
+          278
+        ],
+        "confidence": 0.73828125
+      },
+      {
+        "text": "4SPIELERS",
+        "box": [
+          377,
+          294,
+          445,
+          309
+        ],
+        "confidence": 0.6241319179534912
+      },
+      {
+        "text": "Runde:",
+        "box": [
+          721,
+          6,
+          770,
+          19
+        ],
+        "confidence": 0.88671875
+      },
+      {
+        "text": "3\/25",
+        "box": [
+          782,
+          6,
+          814,
+          19
+        ],
+        "confidence": 0.9130859375
+      }
+    ],
+    "cricket-rank\/original\/game": [
+      {
+        "text": "Cricket",
+        "box": [
+          24,
+          28,
+          172,
+          76
+        ],
+        "confidence": 0.8900669813156128
+      },
+      {
+        "text": "(25",
+        "box": [
+          186,
+          28,
+          254,
+          76
+        ],
+        "confidence": 0.86328125
+      },
+      {
+        "text": "Runden):",
+        "box": [
+          268,
+          28,
+          458,
+          76
+        ],
+        "confidence": 0.8623046875
+      }
+    ],
+    "cricket-rank\/original\/round": [
+      {
+        "text": "Runde:",
+        "box": [
+          80,
+          28,
+          226,
+          68
+        ],
+        "confidence": 0.8665364384651184
+      },
+      {
+        "text": "3\/25",
+        "box": [
+          262,
+          28,
+          358,
+          68
+        ],
+        "confidence": 0.9150390625
+      }
+    ],
+    "cricket-rank\/original\/rank1": [
+      {
+        "text": "1.",
+        "box": [
+          223,
+          40,
+          315,
+          134
+        ],
+        "confidence": 0.876953125
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          356,
+          40,
+          836,
+          134
+        ],
+        "confidence": 0.80859375
+      },
+      {
+        "text": "4",
+        "box": [
+          871,
+          40,
+          939,
+          134
+        ],
+        "confidence": 0.953125
+      }
+    ],
+    "cricket-rank\/original\/rank2": [
+      {
+        "text": "2.",
+        "box": [
+          386,
+          24,
+          435,
+          104
+        ],
+        "confidence": 0.8828125
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          440,
+          24,
+          732,
+          104
+        ],
+        "confidence": 0.8247767686843872
+      },
+      {
+        "text": "2",
+        "box": [
+          756,
+          24,
+          796,
+          104
+        ],
+        "confidence": 0.703125
+      }
+    ],
+    "cricket-rank\/original\/rank3": [
+      {
+        "text": "3.",
+        "box": [
+          479,
+          34,
+          505,
+          74
+        ],
+        "confidence": 0.888671875
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          505,
+          34,
+          659,
+          76
+        ],
+        "confidence": 0.8063616156578064
+      },
+      {
+        "text": "1",
+        "box": [
+          671,
+          36,
+          685,
+          76
+        ],
+        "confidence": 0.90234375
+      }
+    ],
+    "cricket-rank\/original\/rank4": [
+      {
+        "text": "4",
+        "box": [
+          481,
+          35,
+          506,
+          78
+        ],
+        "confidence": 0.91796875
+      },
+      {
+        "text": "SPIELER3",
+        "box": [
+          514,
+          35,
+          683,
+          78
+        ],
+        "confidence": 0.70166015625
+      }
+    ],
+    "cricket-rank\/dim-blur": [
+      {
+        "text": "Cricket",
+        "box": [
+          4,
+          5,
+          53,
+          18
+        ],
+        "confidence": 0.7795758843421936
+      },
+      {
+        "text": "(25",
+        "box": [
+          58,
+          6,
+          81,
+          18
+        ],
+        "confidence": 0.58984375
+      },
+      {
+        "text": "Runden)",
+        "box": [
+          85,
+          6,
+          144,
+          19
+        ],
+        "confidence": 0.7472098469734192
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          117,
+          67,
+          133
+        ],
+        "confidence": 0.841796875
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          155,
+          67,
+          171
+        ],
+        "confidence": 0.8310546875
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          254,
+          67,
+          269
+        ],
+        "confidence": 0.8369140625
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          292,
+          68,
+          308
+        ],
+        "confidence": 0.8046875
+      },
+      {
+        "text": "SPIEL",
+        "box": [
+          257,
+          73,
+          364,
+          104
+        ],
+        "confidence": 0.8382812738418579
+      },
+      {
+        "text": "BEENDET!",
+        "box": [
+          377,
+          73,
+          561,
+          104
+        ],
+        "confidence": 0.8740234375
+      },
+      {
+        "text": "1.",
+        "box": [
+          291,
+          180,
+          321,
+          211
+        ],
+        "confidence": 0.8515625
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          336,
+          180,
+          495,
+          211
+        ],
+        "confidence": 0.8470982313156128
+      },
+      {
+        "text": "4",
+        "box": [
+          508,
+          180,
+          529,
+          211
+        ],
+        "confidence": 0.90234375
+      },
+      {
+        "text": "2.",
+        "box": [
+          335,
+          225,
+          355,
+          246
+        ],
+        "confidence": 0.818359375
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          364,
+          225,
+          461,
+          246
+        ],
+        "confidence": 0.8604910969734192
+      },
+      {
+        "text": "2",
+        "box": [
+          470,
+          225,
+          482,
+          246
+        ],
+        "confidence": 0.8828125
+      },
+      {
+        "text": "49E",
+        "box": [
+          377,
+          297,
+          415,
+          310
+        ],
+        "confidence": 0.3671875
+      },
+      {
+        "text": "Runde:",
+        "box": [
+          721,
+          6,
+          770,
+          19
+        ],
+        "confidence": 0.7565104365348816
+      },
+      {
+        "text": "3\/25",
+        "box": [
+          783,
+          6,
+          813,
+          19
+        ],
+        "confidence": 0.5966796875
+      }
+    ],
+    "cricket-rank\/dim-blur\/game": [
+      {
+        "text": "Cicket",
+        "box": [
+          21,
+          23,
+          171,
+          73
+        ],
+        "confidence": 0.615234375
+      },
+      {
+        "text": "(25",
+        "box": [
+          183,
+          25,
+          255,
+          74
+        ],
+        "confidence": 0.7955729365348816
+      },
+      {
+        "text": "Runden):",
+        "box": [
+          265,
+          26,
+          454,
+          77
+        ],
+        "confidence": 0.7373046875
+      }
+    ],
+    "cricket-rank\/dim-blur\/round": [
+      {
+        "text": "Runde:",
+        "box": [
+          76,
+          26,
+          226,
+          68
+        ],
+        "confidence": 0.7825520634651184
+      },
+      {
+        "text": "32s",
+        "box": [
+          262,
+          26,
+          360,
+          68
+        ],
+        "confidence": 0.4778645932674408
+      }
+    ],
+    "cricket-rank\/dim-blur\/rank1": [
+      {
+        "text": "1.",
+        "box": [
+          222,
+          36,
+          316,
+          138
+        ],
+        "confidence": 0.60546875
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          356,
+          36,
+          838,
+          138
+        ],
+        "confidence": 0.8348214030265808
+      },
+      {
+        "text": "4",
+        "box": [
+          872,
+          36,
+          940,
+          138
+        ],
+        "confidence": 0.90234375
+      }
+    ],
+    "cricket-rank\/dim-blur\/rank2": [
+      {
+        "text": "2.",
+        "box": [
+          352,
+          30,
+          415,
+          97
+        ],
+        "confidence": 0.822265625
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          442,
+          30,
+          734,
+          97
+        ],
+        "confidence": 0.8599330186843872
+      },
+      {
+        "text": "2",
+        "box": [
+          758,
+          30,
+          796,
+          97
+        ],
+        "confidence": 0.76171875
+      }
+    ],
+    "cricket-rank\/dim-blur\/rank3": [
+      {
+        "text": "a",
+        "box": [
+          492,
+          30,
+          507,
+          82
+        ],
+        "confidence": 0.21484375
+      },
+      {
+        "text": "sPIRLER1",
+        "box": [
+          526,
+          24,
+          703,
+          81
+        ],
+        "confidence": 0.4150390625
+      }
+    ],
+    "cricket-rank\/dim-blur\/rank4": [
+      {
+        "text": "4SPELER",
+        "box": [
+          481,
+          29,
+          692,
+          82
+        ],
+        "confidence": 0.5385044813156128
+      }
+    ],
+    "cricket-rank\/rectified-skew": [
+      {
+        "text": "Cricket",
+        "box": [
+          5,
+          6,
+          54,
+          21
+        ],
+        "confidence": 0.8911830186843872
+      },
+      {
+        "text": "(25",
+        "box": [
+          59,
+          6,
+          81,
+          21
+        ],
+        "confidence": 0.88671875
+      },
+      {
+        "text": "Runden):",
+        "box": [
+          86,
+          6,
+          149,
+          21
+        ],
+        "confidence": 0.810546875
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          117,
+          67,
+          133
+        ],
+        "confidence": 0.755859375
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          156,
+          67,
+          171
+        ],
+        "confidence": 0.7705078125
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          254,
+          67,
+          269
+        ],
+        "confidence": 0.7958984375
+      },
+      {
+        "text": "SPIE",
+        "box": [
+          26,
+          292,
+          67,
+          308
+        ],
+        "confidence": 0.837890625
+      },
+      {
+        "text": "SPIEL",
+        "box": [
+          257,
+          73,
+          365,
+          104
+        ],
+        "confidence": 0.832812488079071
+      },
+      {
+        "text": "BEENDET!",
+        "box": [
+          377,
+          73,
+          561,
+          104
+        ],
+        "confidence": 0.87646484375
+      },
+      {
+        "text": "Rangise",
+        "box": [
+          349,
+          122,
+          447,
+          154
+        ],
+        "confidence": 0.5167410969734192
+      },
+      {
+        "text": "1.",
+        "box": [
+          291,
+          180,
+          321,
+          211
+        ],
+        "confidence": 0.87890625
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          336,
+          180,
+          495,
+          211
+        ],
+        "confidence": 0.7645089030265808
+      },
+      {
+        "text": "4",
+        "box": [
+          507,
+          180,
+          529,
+          211
+        ],
+        "confidence": 0.89453125
+      },
+      {
+        "text": "2.",
+        "box": [
+          336,
+          224,
+          353,
+          246
+        ],
+        "confidence": 0.904296875
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          363,
+          223,
+          459,
+          246
+        ],
+        "confidence": 0.8755580186843872
+      },
+      {
+        "text": "2",
+        "box": [
+          468,
+          223,
+          480,
+          244
+        ],
+        "confidence": 0.86328125
+      },
+      {
+        "text": "3.",
+        "box": [
+          371,
+          265,
+          380,
+          278
+        ],
+        "confidence": 0.8515625
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          384,
+          265,
+          434,
+          278
+        ],
+        "confidence": 0.8431919813156128
+      },
+      {
+        "text": "1",
+        "box": [
+          440,
+          264,
+          443,
+          276
+        ],
+        "confidence": 0.77734375
+      },
+      {
+        "text": "4SPIELERg",
+        "box": [
+          377,
+          294,
+          444,
+          310
+        ],
+        "confidence": 0.6137152910232544
+      },
+      {
+        "text": "Runde:",
+        "box": [
+          721,
+          6,
+          770,
+          19
+        ],
+        "confidence": 0.85546875
+      },
+      {
+        "text": "3\/25",
+        "box": [
+          783,
+          6,
+          814,
+          19
+        ],
+        "confidence": 0.9189453125
+      }
+    ],
+    "cricket-rank\/rectified-skew\/game": [
+      {
+        "text": "Cricket",
+        "box": [
+          24,
+          26,
+          172,
+          76
+        ],
+        "confidence": 0.8387276530265808
+      },
+      {
+        "text": "(25",
+        "box": [
+          186,
+          26,
+          254,
+          76
+        ],
+        "confidence": 0.8645833134651184
+      },
+      {
+        "text": "Runden):",
+        "box": [
+          268,
+          26,
+          458,
+          76
+        ],
+        "confidence": 0.8544921875
+      }
+    ],
+    "cricket-rank\/rectified-skew\/round": [
+      {
+        "text": "Runde:",
+        "box": [
+          78,
+          26,
+          226,
+          68
+        ],
+        "confidence": 0.8743489384651184
+      },
+      {
+        "text": "3\/25",
+        "box": [
+          262,
+          26,
+          358,
+          68
+        ],
+        "confidence": 0.919921875
+      }
+    ],
+    "cricket-rank\/rectified-skew\/rank1": [
+      {
+        "text": "1.",
+        "box": [
+          222,
+          38,
+          316,
+          134
+        ],
+        "confidence": 0.771484375
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          356,
+          38,
+          836,
+          134
+        ],
+        "confidence": 0.8258928656578064
+      },
+      {
+        "text": "4",
+        "box": [
+          872,
+          38,
+          940,
+          134
+        ],
+        "confidence": 0.9140625
+      }
+    ],
+    "cricket-rank\/rectified-skew\/rank2": [
+      {
+        "text": "2.",
+        "box": [
+          356,
+          32,
+          416,
+          92
+        ],
+        "confidence": 0.82421875
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          444,
+          32,
+          732,
+          92
+        ],
+        "confidence": 0.8364955186843872
+      },
+      {
+        "text": "2",
+        "box": [
+          760,
+          32,
+          796,
+          92
+        ],
+        "confidence": 0.84765625
+      }
+    ],
+    "cricket-rank\/rectified-skew\/rank3": [
+      {
+        "text": "3.",
+        "box": [
+          476,
+          32,
+          505,
+          80
+        ],
+        "confidence": 0.84765625
+      },
+      {
+        "text": "SPIELER1",
+        "box": [
+          521,
+          32,
+          699,
+          80
+        ],
+        "confidence": 0.8349609375
+      }
+    ],
+    "cricket-rank\/rectified-skew\/rank4": [
+      {
+        "text": "4SPIELER8",
+        "box": [
+          480,
+          32,
+          675,
+          79
+        ],
+        "confidence": 0.6814236044883728
+      }
+    ],
+    "cricket-detail\/original": [
+      {
+        "text": "Cricket",
+        "box": [
+          5,
+          6,
+          55,
+          22
+        ],
+        "confidence": 0.8973214030265808
+      },
+      {
+        "text": "(25",
+        "box": [
+          59,
+          6,
+          81,
+          22
+        ],
+        "confidence": 0.93359375
+      },
+      {
+        "text": "Runden):",
+        "box": [
+          86,
+          6,
+          149,
+          22
+        ],
+        "confidence": 0.82861328125
+      },
+      {
+        "text": "SPIELER1",
+        "box": [
+          26,
+          117,
+          112,
+          133
+        ],
+        "confidence": 0.765625
+      },
+      {
+        "text": "SPIELER2",
+        "box": [
+          26,
+          156,
+          116,
+          171
+        ],
+        "confidence": 0.83056640625
+      },
+      {
+        "text": "SPIELER3",
+        "box": [
+          26,
+          254,
+          116,
+          269
+        ],
+        "confidence": 0.8369140625
+      },
+      {
+        "text": "ISPIELER",
+        "box": [
+          10,
+          285,
+          107,
+          310
+        ],
+        "confidence": 0.728515625
+      },
+      {
+        "text": "4",
+        "box": [
+          110,
+          289,
+          116,
+          310
+        ],
+        "confidence": 0.90234375
+      },
+      {
+        "text": "T18",
+        "box": [
+          44,
+          410,
+          75,
+          424
+        ],
+        "confidence": 0.6341145634651184
+      },
+      {
+        "text": "54",
+        "box": [
+          120,
+          411,
+          141,
+          425
+        ],
+        "confidence": 0.935546875
+      },
+      {
+        "text": "20",
+        "box": [
+          197,
+          201,
+          234,
+          225
+        ],
+        "confidence": 0.927734375
+      },
+      {
+        "text": "DTDCDDD",
+        "box": [
+          394,
+          107,
+          693,
+          143
+        ],
+        "confidence": 0.4263392984867096
+      },
+      {
+        "text": "3.00",
+        "box": [
+          715,
+          107,
+          752,
+          143
+        ],
+        "confidence": 0.59765625
+      },
+      {
+        "text": "MpR",
+        "box": [
+          758,
+          107,
+          808,
+          143
+        ],
+        "confidence": 0.6393229365348816
+      },
+      {
+        "text": "19",
+        "box": [
+          272,
+          196,
+          309,
+          230
+        ],
+        "confidence": 0.919921875
+      },
+      {
+        "text": "18",
+        "box": [
+          346,
+          196,
+          383,
+          230
+        ],
+        "confidence": 0.943359375
+      },
+      {
+        "text": "17",
+        "box": [
+          432,
+          196,
+          461,
+          230
+        ],
+        "confidence": 0.89453125
+      },
+      {
+        "text": "16",
+        "box": [
+          495,
+          196,
+          532,
+          230
+        ],
+        "confidence": 0.9375
+      },
+      {
+        "text": "15",
+        "box": [
+          569,
+          196,
+          605,
+          230
+        ],
+        "confidence": 0.94921875
+      },
+      {
+        "text": "O)",
+        "box": [
+          633,
+          196,
+          688,
+          230
+        ],
+        "confidence": 0.38671875
+      },
+      {
+        "text": "T17",
+        "box": [
+          308,
+          410,
+          340,
+          425
+        ],
+        "confidence": 0.515625
+      },
+      {
+        "text": "51",
+        "box": [
+          386,
+          411,
+          405,
+          426
+        ],
+        "confidence": 0.8984375
+      },
+      {
+        "text": "D20",
+        "box": [
+          577,
+          410,
+          608,
+          426
+        ],
+        "confidence": 0.83984375
+      },
+      {
+        "text": "Runde:",
+        "box": [
+          721,
+          6,
+          770,
+          19
+        ],
+        "confidence": 0.8938801884651184
+      },
+      {
+        "text": "3\/25",
+        "box": [
+          783,
+          6,
+          814,
+          19
+        ],
+        "confidence": 0.9189453125
+      },
+      {
+        "text": "40",
+        "box": [
+          652,
+          411,
+          673,
+          425
+        ],
+        "confidence": 0.921875
+      },
+      {
+        "text": "5.33",
+        "box": [
+          708,
+          153,
+          745,
+          173
+        ],
+        "confidence": 0.9267578125
+      },
+      {
+        "text": "M.p.R",
+        "box": [
+          751,
+          154,
+          801,
+          175
+        ],
+        "confidence": 0.7984374761581421
+      },
+      {
+        "text": "4.33",
+        "box": [
+          707,
+          252,
+          745,
+          272
+        ],
+        "confidence": 0.8701171875
+      },
+      {
+        "text": "M.p.R",
+        "box": [
+          751,
+          252,
+          800,
+          273
+        ],
+        "confidence": 0.7945312261581421
+      },
+      {
+        "text": "7.00",
+        "box": [
+          701,
+          288,
+          745,
+          311
+        ],
+        "confidence": 0.8203125
+      },
+      {
+        "text": "M.p.R",
+        "box": [
+          751,
+          289,
+          801,
+          312
+        ],
+        "confidence": 0.7328125238418579
+      }
+    ],
+    "cricket-detail\/original\/game": [
+      {
+        "text": "Cricket",
+        "box": [
+          24,
+          28,
+          172,
+          76
+        ],
+        "confidence": 0.8482142686843872
+      },
+      {
+        "text": "(25",
+        "box": [
+          186,
+          28,
+          254,
+          76
+        ],
+        "confidence": 0.8528645634651184
+      },
+      {
+        "text": "Runden):",
+        "box": [
+          268,
+          28,
+          456,
+          76
+        ],
+        "confidence": 0.8232421875
+      }
+    ],
+    "cricket-detail\/original\/round": [
+      {
+        "text": "Runde:",
+        "box": [
+          80,
+          28,
+          226,
+          68
+        ],
+        "confidence": 0.8665364384651184
+      },
+      {
+        "text": "3\/25",
+        "box": [
+          262,
+          28,
+          358,
+          68
+        ],
+        "confidence": 0.9150390625
+      }
+    ],
+    "cricket-detail\/original\/player1": [
+      {
+        "text": "SPIELER1",
+        "box": [
+          40,
+          40,
+          302,
+          88
+        ],
+        "confidence": 0.81787109375
+      }
+    ],
+    "cricket-detail\/original\/MPR1": [
+      {
+        "text": "3.00",
+        "box": [
+          34,
+          33,
+          151,
+          96
+        ],
+        "confidence": 0.83203125
+      },
+      {
+        "text": "M.p.R",
+        "box": [
+          166,
+          36,
+          320,
+          101
+        ],
+        "confidence": 0.780468761920929
+      }
+    ],
+    "cricket-detail\/original\/player2": [
+      {
+        "text": "SPIELER2",
+        "box": [
+          40,
+          42,
+          310,
+          88
+        ],
+        "confidence": 0.80712890625
+      }
+    ],
+    "cricket-detail\/original\/MPR2": [
+      {
+        "text": "5.33",
+        "box": [
+          36,
+          32,
+          151,
+          97
+        ],
+        "confidence": 0.8798828125
+      },
+      {
+        "text": "M.p.R",
+        "box": [
+          166,
+          36,
+          321,
+          102
+        ],
+        "confidence": 0.784375011920929
+      }
+    ],
+    "cricket-detail\/original\/player3": [
+      {
+        "text": "SPIELER3",
+        "box": [
+          40,
+          40,
+          310,
+          86
+        ],
+        "confidence": 0.8271484375
+      }
+    ],
+    "cricket-detail\/original\/MPR3": [
+      {
+        "text": "4.33",
+        "box": [
+          35,
+          35,
+          151,
+          96
+        ],
+        "confidence": 0.85546875
+      },
+      {
+        "text": "M.p.R",
+        "box": [
+          167,
+          37,
+          318,
+          98
+        ],
+        "confidence": 0.741406261920929
+      }
+    ],
+    "cricket-detail\/original\/player4": [
+      {
+        "text": "SPIELER4",
+        "box": [
+          40,
+          40,
+          312,
+          88
+        ],
+        "confidence": 0.84375
+      }
+    ],
+    "cricket-detail\/original\/MPR4": [
+      {
+        "text": "|7.00",
+        "box": [
+          22,
+          29,
+          172,
+          105
+        ],
+        "confidence": 0.698437511920929
+      },
+      {
+        "text": "M.p.R",
+        "box": [
+          167,
+          30,
+          319,
+          106
+        ],
+        "confidence": 0.7671874761581421
+      }
+    ],
+    "cricket-detail\/dim-blur": [
+      {
+        "text": "Cricket",
+        "box": [
+          4,
+          6,
+          54,
+          21
+        ],
+        "confidence": 0.6400669813156128
+      },
+      {
+        "text": "(25",
+        "box": [
+          58,
+          6,
+          82,
+          21
+        ],
+        "confidence": 0.8203125
+      },
+      {
+        "text": "Runden)",
+        "box": [
+          85,
+          6,
+          148,
+          21
+        ],
+        "confidence": 0.7092633843421936
+      },
+      {
+        "text": "SPIELER1",
+        "box": [
+          25,
+          115,
+          116,
+          132
+        ],
+        "confidence": 0.8037109375
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          26,
+          152,
+          98,
+          172
+        ],
+        "confidence": 0.8443080186843872
+      },
+      {
+        "text": "2",
+        "box": [
+          105,
+          152,
+          113,
+          170
+        ],
+        "confidence": 0.875
+      },
+      {
+        "text": "SPIELER3",
+        "box": [
+          26,
+          250,
+          114,
+          269
+        ],
+        "confidence": 0.806640625
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          26,
+          289,
+          99,
+          308
+        ],
+        "confidence": 0.8549107313156128
+      },
+      {
+        "text": "4",
+        "box": [
+          104,
+          289,
+          114,
+          307
+        ],
+        "confidence": 0.95703125
+      },
+      {
+        "text": "T181",
+        "box": [
+          51,
+          406,
+          85,
+          428
+        ],
+        "confidence": 0.4287109375
+      },
+      {
+        "text": "54",
+        "box": [
+          120,
+          410,
+          142,
+          426
+        ],
+        "confidence": 0.904296875
+      },
+      {
+        "text": "20",
+        "box": [
+          197,
+          198,
+          235,
+          230
+        ],
+        "confidence": 0.951171875
+      },
+      {
+        "text": "19",
+        "box": [
+          273,
+          198,
+          309,
+          230
+        ],
+        "confidence": 0.94921875
+      },
+      {
+        "text": "18",
+        "box": [
+          347,
+          198,
+          383,
+          230
+        ],
+        "confidence": 0.939453125
+      },
+      {
+        "text": "17",
+        "box": [
+          432,
+          198,
+          451,
+          230
+        ],
+        "confidence": 0.798828125
+      },
+      {
+        "text": "16",
+        "box": [
+          495,
+          198,
+          531,
+          230
+        ],
+        "confidence": 0.9375
+      },
+      {
+        "text": "15",
+        "box": [
+          569,
+          198,
+          605,
+          230
+        ],
+        "confidence": 0.904296875
+      },
+      {
+        "text": "T17",
+        "box": [
+          310,
+          409,
+          342,
+          425
+        ],
+        "confidence": 0.4739583432674408
+      },
+      {
+        "text": "51",
+        "box": [
+          386,
+          410,
+          406,
+          426
+        ],
+        "confidence": 0.853515625
+      },
+      {
+        "text": "D20",
+        "box": [
+          575,
+          409,
+          610,
+          426
+        ],
+        "confidence": 0.4453125
+      },
+      {
+        "text": "40",
+        "box": [
+          652,
+          409,
+          674,
+          425
+        ],
+        "confidence": 0.890625
+      },
+      {
+        "text": "Runde:",
+        "box": [
+          720,
+          6,
+          770,
+          19
+        ],
+        "confidence": 0.75390625
+      },
+      {
+        "text": "3v25",
+        "box": [
+          783,
+          6,
+          813,
+          19
+        ],
+        "confidence": 0.4111328125
+      },
+      {
+        "text": "3.00",
+        "box": [
+          708,
+          113,
+          746,
+          134
+        ],
+        "confidence": 0.8466796875
+      },
+      {
+        "text": "Mp.R",
+        "box": [
+          751,
+          114,
+          801,
+          135
+        ],
+        "confidence": 0.724609375
+      },
+      {
+        "text": "5.33",
+        "box": [
+          707,
+          152,
+          747,
+          173
+        ],
+        "confidence": 0.7548828125
+      },
+      {
+        "text": "Mp.R",
+        "box": [
+          749,
+          153,
+          801,
+          175
+        ],
+        "confidence": 0.7197265625
+      },
+      {
+        "text": "4.33",
+        "box": [
+          707,
+          251,
+          745,
+          269
+        ],
+        "confidence": 0.748046875
+      },
+      {
+        "text": "Mp.R",
+        "box": [
+          750,
+          252,
+          801,
+          270
+        ],
+        "confidence": 0.7255859375
+      },
+      {
+        "text": "7.00",
+        "box": [
+          708,
+          290,
+          745,
+          310
+        ],
+        "confidence": 0.7255859375
+      },
+      {
+        "text": "Mp.R",
+        "box": [
+          751,
+          290,
+          801,
+          310
+        ],
+        "confidence": 0.75390625
+      }
+    ],
+    "cricket-detail\/dim-blur\/game": [
+      {
+        "text": "Cricket",
+        "box": [
+          22,
+          26,
+          172,
+          76
+        ],
+        "confidence": 0.5703125
+      },
+      {
+        "text": "(25",
+        "box": [
+          184,
+          26,
+          256,
+          76
+        ],
+        "confidence": 0.7643229365348816
+      },
+      {
+        "text": "Runden)",
+        "box": [
+          266,
+          26,
+          456,
+          76
+        ],
+        "confidence": 0.74609375
+      }
+    ],
+    "cricket-detail\/dim-blur\/round": [
+      {
+        "text": "Runde:",
+        "box": [
+          76,
+          26,
+          226,
+          68
+        ],
+        "confidence": 0.7825520634651184
+      },
+      {
+        "text": "32s",
+        "box": [
+          262,
+          26,
+          360,
+          68
+        ],
+        "confidence": 0.4778645932674408
+      }
+    ],
+    "cricket-detail\/dim-blur\/player1": [
+      {
+        "text": "SPIELER",
+        "box": [
+          38,
+          31,
+          265,
+          95
+        ],
+        "confidence": 0.8543526530265808
+      },
+      {
+        "text": "1",
+        "box": [
+          279,
+          31,
+          303,
+          88
+        ],
+        "confidence": 0.8515625
+      }
+    ],
+    "cricket-detail\/dim-blur\/MPR1": [
+      {
+        "text": "3.00",
+        "box": [
+          36,
+          38,
+          154,
+          102
+        ],
+        "confidence": 0.8544921875
+      },
+      {
+        "text": "Mp.R",
+        "box": [
+          166,
+          38,
+          321,
+          102
+        ],
+        "confidence": 0.703125
+      }
+    ],
+    "cricket-detail\/dim-blur\/player2": [
+      {
+        "text": "SPIELER2",
+        "box": [
+          39,
+          39,
+          311,
+          91
+        ],
+        "confidence": 0.8369140625
+      }
+    ],
+    "cricket-detail\/dim-blur\/MPR2": [
+      {
+        "text": "5.33",
+        "box": [
+          64,
+          28,
+          176,
+          108
+        ],
+        "confidence": 0.7587890625
+      },
+      {
+        "text": "Mp.R",
+        "box": [
+          166,
+          28,
+          321,
+          108
+        ],
+        "confidence": 0.681640625
+      }
+    ],
+    "cricket-detail\/dim-blur\/player3": [
+      {
+        "text": "SPIELER",
+        "box": [
+          78,
+          22,
+          276,
+          97
+        ],
+        "confidence": 0.8420758843421936
+      },
+      {
+        "text": "3",
+        "box": [
+          292,
+          22,
+          312,
+          94
+        ],
+        "confidence": 0.9296875
+      }
+    ],
+    "cricket-detail\/dim-blur\/MPR3": [
+      {
+        "text": "4.33",
+        "box": [
+          34,
+          32,
+          151,
+          97
+        ],
+        "confidence": 0.7861328125
+      },
+      {
+        "text": "Mp.R",
+        "box": [
+          164,
+          34,
+          318,
+          98
+        ],
+        "confidence": 0.7421875
+      }
+    ],
+    "cricket-detail\/dim-blur\/player4": [
+      {
+        "text": "SPIELER",
+        "box": [
+          70,
+          25,
+          276,
+          99
+        ],
+        "confidence": 0.8443080186843872
+      },
+      {
+        "text": "4",
+        "box": [
+          299,
+          25,
+          319,
+          94
+        ],
+        "confidence": 0.9765625
+      }
+    ],
+    "cricket-detail\/dim-blur\/MPR4": [
+      {
+        "text": "7.00",
+        "box": [
+          63,
+          29,
+          167,
+          104
+        ],
+        "confidence": 0.78125
+      },
+      {
+        "text": "Mp.R",
+        "box": [
+          196,
+          29,
+          330,
+          104
+        ],
+        "confidence": 0.7548828125
+      }
+    ],
+    "cricket-detail\/rectified-skew": [
+      {
+        "text": "Cricket",
+        "box": [
+          5,
+          6,
+          54,
+          22
+        ],
+        "confidence": 0.8828125
+      },
+      {
+        "text": "(25",
+        "box": [
+          59,
+          6,
+          81,
+          22
+        ],
+        "confidence": 0.9231770634651184
+      },
+      {
+        "text": "Runden):",
+        "box": [
+          86,
+          6,
+          149,
+          22
+        ],
+        "confidence": 0.83349609375
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          26,
+          117,
+          101,
+          133
+        ],
+        "confidence": 0.8136160969734192
+      },
+      {
+        "text": "1",
+        "box": [
+          107,
+          117,
+          110,
+          133
+        ],
+        "confidence": 0.7421875
+      },
+      {
+        "text": "SPIELER",
+        "box": [
+          26,
+          156,
+          101,
+          171
+        ],
+        "confidence": 0.8577008843421936
+      },
+      {
+        "text": "2",
+        "box": [
+          106,
+          156,
+          116,
+          171
+        ],
+        "confidence": 0.83203125
+      },
+      {
+        "text": "SPIELER3",
+        "box": [
+          26,
+          252,
+          114,
+          270
+        ],
+        "confidence": 0.81982421875
+      },
+      {
+        "text": "iSPIELER",
+        "box": [
+          9,
+          287,
+          105,
+          310
+        ],
+        "confidence": 0.7421875
+      },
+      {
+        "text": "4",
+        "box": [
+          107,
+          289,
+          113,
+          310
+        ],
+        "confidence": 0.9140625
+      },
+      {
+        "text": "T18",
+        "box": [
+          44,
+          410,
+          75,
+          426
+        ],
+        "confidence": 0.84375
+      },
+      {
+        "text": "54",
+        "box": [
+          119,
+          411,
+          141,
+          426
+        ],
+        "confidence": 0.962890625
+      },
+      {
+        "text": "DDDODDIDD",
+        "box": [
+          227,
+          105,
+          718,
+          142
+        ],
+        "confidence": 0.5134548544883728
+      },
+      {
+        "text": "300",
+        "box": [
+          714,
+          105,
+          749,
+          142
+        ],
+        "confidence": 0.6419270634651184
+      },
+      {
+        "text": "M.pR",
+        "box": [
+          759,
+          105,
+          806,
+          142
+        ],
+        "confidence": 0.5634765625
+      },
+      {
+        "text": "20",
+        "box": [
+          197,
+          198,
+          235,
+          228
+        ],
+        "confidence": 0.947265625
+      },
+      {
+        "text": "19",
+        "box": [
+          272,
+          198,
+          308,
+          228
+        ],
+        "confidence": 0.9375
+      },
+      {
+        "text": "18",
+        "box": [
+          346,
+          198,
+          383,
+          228
+        ],
+        "confidence": 0.87890625
+      },
+      {
+        "text": "17",
+        "box": [
+          422,
+          198,
+          463,
+          228
+        ],
+        "confidence": 0.888671875
+      },
+      {
+        "text": "16",
+        "box": [
+          495,
+          198,
+          531,
+          228
+        ],
+        "confidence": 0.953125
+      },
+      {
+        "text": "15",
+        "box": [
+          569,
+          198,
+          605,
+          228
+        ],
+        "confidence": 0.9296875
+      },
+      {
+        "text": "T17",
+        "box": [
+          309,
+          410,
+          341,
+          426
+        ],
+        "confidence": 0.5872395634651184
+      },
+      {
+        "text": "51",
+        "box": [
+          386,
+          411,
+          405,
+          426
+        ],
+        "confidence": 0.8125
+      },
+      {
+        "text": "D20",
+        "box": [
+          577,
+          410,
+          609,
+          426
+        ],
+        "confidence": 0.8776041865348816
+      },
+      {
+        "text": "Runde:",
+        "box": [
+          721,
+          6,
+          770,
+          19
+        ],
+        "confidence": 0.8951823115348816
+      },
+      {
+        "text": "3\/25",
+        "box": [
+          783,
+          6,
+          813,
+          19
+        ],
+        "confidence": 0.9326171875
+      },
+      {
+        "text": "40",
+        "box": [
+          652,
+          411,
+          674,
+          425
+        ],
+        "confidence": 0.763671875
+      },
+      {
+        "text": "5.33",
+        "box": [
+          708,
+          153,
+          745,
+          173
+        ],
+        "confidence": 0.9140625
+      },
+      {
+        "text": "M.p.R",
+        "box": [
+          751,
+          153,
+          801,
+          174
+        ],
+        "confidence": 0.7828124761581421
+      },
+      {
+        "text": "4.33",
+        "box": [
+          707,
+          253,
+          744,
+          273
+        ],
+        "confidence": 0.9033203125
+      },
+      {
+        "text": "M.p.R",
+        "box": [
+          751,
+          253,
+          800,
+          273
+        ],
+        "confidence": 0.7992187738418579
+      },
+      {
+        "text": "7.00",
+        "box": [
+          707,
+          288,
+          746,
+          309
+        ],
+        "confidence": 0.8056640625
+      },
+      {
+        "text": "M.p.R",
+        "box": [
+          751,
+          290,
+          801,
+          310
+        ],
+        "confidence": 0.792187511920929
+      }
+    ],
+    "cricket-detail\/rectified-skew\/game": [
+      {
+        "text": "Cricket",
+        "box": [
+          24,
+          26,
+          172,
+          76
+        ],
+        "confidence": 0.8141741156578064
+      },
+      {
+        "text": "(25",
+        "box": [
+          186,
+          26,
+          254,
+          76
+        ],
+        "confidence": 0.921875
+      },
+      {
+        "text": "Runden):",
+        "box": [
+          268,
+          26,
+          456,
+          76
+        ],
+        "confidence": 0.884765625
+      }
+    ],
+    "cricket-detail\/rectified-skew\/round": [
+      {
+        "text": "Runde:",
+        "box": [
+          78,
+          26,
+          226,
+          68
+        ],
+        "confidence": 0.8743489384651184
+      },
+      {
+        "text": "3\/25",
+        "box": [
+          262,
+          26,
+          358,
+          68
+        ],
+        "confidence": 0.919921875
+      }
+    ],
+    "cricket-detail\/rectified-skew\/player1": [
+      {
+        "text": "SPIELER1",
+        "box": [
+          40,
+          40,
+          304,
+          88
+        ],
+        "confidence": 0.80078125
+      }
+    ],
+    "cricket-detail\/rectified-skew\/MPR1": [
+      {
+        "text": "3.00",
+        "box": [
+          36,
+          39,
+          152,
+          101
+        ],
+        "confidence": 0.83203125
+      },
+      {
+        "text": "M.p.R",
+        "box": [
+          168,
+          39,
+          320,
+          101
+        ],
+        "confidence": 0.643750011920929
+      }
+    ],
+    "cricket-detail\/rectified-skew\/player2": [
+      {
+        "text": "SPIELER",
+        "box": [
+          66,
+          32,
+          282,
+          100
+        ],
+        "confidence": 0.859375
+      },
+      {
+        "text": "2",
+        "box": [
+          290,
+          32,
+          310,
+          100
+        ],
+        "confidence": 0.921875
+      }
+    ],
+    "cricket-detail\/rectified-skew\/MPR2": [
+      {
+        "text": "5.33",
+        "box": [
+          36,
+          32,
+          154,
+          99
+        ],
+        "confidence": 0.908203125
+      },
+      {
+        "text": "M.p.R",
+        "box": [
+          166,
+          35,
+          321,
+          103
+        ],
+        "confidence": 0.7632812261581421
+      }
+    ],
+    "cricket-detail\/rectified-skew\/player3": [
+      {
+        "text": "SPIELER",
+        "box": [
+          40,
+          38,
+          264,
+          86
+        ],
+        "confidence": 0.8487723469734192
+      },
+      {
+        "text": "3",
+        "box": [
+          280,
+          38,
+          310,
+          86
+        ],
+        "confidence": 0.72265625
+      }
+    ],
+    "cricket-detail\/rectified-skew\/MPR3": [
+      {
+        "text": "4.33",
+        "box": [
+          34,
+          36,
+          150,
+          97
+        ],
+        "confidence": 0.9052734375
+      },
+      {
+        "text": "M.p.R",
+        "box": [
+          166,
+          38,
+          316,
+          98
+        ],
+        "confidence": 0.745312511920929
+      }
+    ],
+    "cricket-detail\/rectified-skew\/player4": [
+      {
+        "text": "|SPIELER4",
+        "box": [
+          16,
+          34,
+          318,
+          98
+        ],
+        "confidence": 0.7877604365348816
+      }
+    ],
+    "cricket-detail\/rectified-skew\/MPR4": [
+      {
+        "text": "7.00",
+        "box": [
+          36,
+          40,
+          152,
+          100
+        ],
+        "confidence": 0.775390625
+      },
+      {
+        "text": "M.p.R",
+        "box": [
+          168,
+          40,
+          320,
+          100
+        ],
+        "confidence": 0.699999988079071
+      }
+    ]
+  },
+  "count": 117,
+  "elapsedMs": 11597
+}

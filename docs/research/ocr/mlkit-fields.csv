@@ -1,0 +1,841 @@
+method,case,variant,field,kind,expected,raw,confidence,accepted,outcome
+mlkit-lines-full,x01-rank,original,game,game,301 DOUBLE IN,301 Double In,0.886,301 DOUBLE IN,correct
+mlkit-lines-full,x01-rank,original,round,round,3,Runde: 3,0.8839,3,correct
+mlkit-lines-full,x01-rank,original,rank1,rank,1:4,1. SPIELER 4,0.809,1:4,correct
+mlkit-lines-full,x01-rank,original,rank2,rank,2:2,2. SPIELER 2,0.8598,2:2,correct
+mlkit-lines-full,x01-rank,original,rank3,rank,3:1,3. SPIELER 1,0.832,3:1,correct
+mlkit-lines-full,x01-rank,original,rank4,rank,4:3,4 SPIELERS,0.582,,missing
+mlkit-lines-full,x01-rank,dim-blur,game,game,301 DOUBLE IN,301 Double in,0.6818,301 DOUBLE IN,correct
+mlkit-lines-full,x01-rank,dim-blur,round,round,3,Runde: 3,0.774,3,correct
+mlkit-lines-full,x01-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.8535,1:4,correct
+mlkit-lines-full,x01-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.8543,2:2,correct
+mlkit-lines-full,x01-rank,dim-blur,rank3,rank,3:1,,0,,missing
+mlkit-lines-full,x01-rank,dim-blur,rank4,rank,4:3,49E,0.3672,,missing
+mlkit-lines-full,x01-rank,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.8924,301 DOUBLE IN,correct
+mlkit-lines-full,x01-rank,rectified-skew,round,round,3,Runde: 3,0.8555,3,correct
+mlkit-lines-full,x01-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.8004,1:4,correct
+mlkit-lines-full,x01-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8801,2:2,correct
+mlkit-lines-full,x01-rank,rectified-skew,rank3,rank,3:1,3. SPIELER1,0.8254,3:1,correct
+mlkit-lines-full,x01-rank,rectified-skew,rank4,rank,4:3,4SPIELERg,0.6137,,missing
+mlkit-lines-full,x01-detail,original,game,game,301 DOUBLE IN,301 Double In,0.8896,301 DOUBLE IN,correct
+mlkit-lines-full,x01-detail,original,round,round,3,Runde: 3,0.8917,3,correct
+mlkit-lines-full,x01-detail,original,active,player,4,SPIELER4,0.8193,4,correct
+mlkit-lines-full,x01-detail,original,PPD,decimal,4:37.6,PPD: 37.6,0.874,4:37.6,correct
+mlkit-lines-full,x01-detail,original,AVG,decimal,4:100.3,AVG: 100.3,0.7947,4:100.3,correct
+mlkit-lines-full,x01-detail,original,player1,player,1,SPIELER 1,0.8687,1,correct
+mlkit-lines-full,x01-detail,original,remaining1,integer,1:100,100,0.8919,1:100,correct
+mlkit-lines-full,x01-detail,original,player2,player,2,SPIELER 2,0.8589,2,correct
+mlkit-lines-full,x01-detail,original,remaining2,integer,2:98,98,0.8711,2:98,correct
+mlkit-lines-full,x01-detail,original,player3,player,3,SPIELER 3,0.8237,3,correct
+mlkit-lines-full,x01-detail,original,remaining3,integer,3:119,119,0.9023,3:119,correct
+mlkit-lines-full,x01-detail,original,player4,player,4,SPIELER 4,0.8032,4,correct
+mlkit-lines-full,x01-detail,original,remaining4,integer,4:0,0,0.4297,4:0,correct
+mlkit-lines-full,x01-detail,dim-blur,game,game,301 DOUBLE IN,301 Double n,0.7055,,missing
+mlkit-lines-full,x01-detail,dim-blur,round,round,3,Runde: 3,0.7746,3,correct
+mlkit-lines-full,x01-detail,dim-blur,active,player,4,SPIELER4,0.8633,4,correct
+mlkit-lines-full,x01-detail,dim-blur,PPD,decimal,4:37.6,PPD: 37.6,0.8584,4:37.6,correct
+mlkit-lines-full,x01-detail,dim-blur,AVG,decimal,4:100.3,AVG 100.3,0.8672,4:100.3,correct
+mlkit-lines-full,x01-detail,dim-blur,player1,player,1,SPIELER 1,0.7056,1,correct
+mlkit-lines-full,x01-detail,dim-blur,remaining1,integer,1:100,100,0.8776,1:100,correct
+mlkit-lines-full,x01-detail,dim-blur,player2,player,2,SPIELER 2,0.7124,2,correct
+mlkit-lines-full,x01-detail,dim-blur,remaining2,integer,2:98,98,0.9199,2:98,correct
+mlkit-lines-full,x01-detail,dim-blur,player3,player,3,SPIELER3,0.582,3,correct
+mlkit-lines-full,x01-detail,dim-blur,remaining3,integer,3:119,119,0.901,3:119,correct
+mlkit-lines-full,x01-detail,dim-blur,player4,player,4,SPIELER 4,0.728,4,correct
+mlkit-lines-full,x01-detail,dim-blur,remaining4,integer,4:0,0,0.3867,4:0,correct
+mlkit-lines-full,x01-detail,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.8846,301 DOUBLE IN,correct
+mlkit-lines-full,x01-detail,rectified-skew,round,round,3,Runde: 3,0.8583,3,correct
+mlkit-lines-full,x01-detail,rectified-skew,active,player,4,SPIELER4,0.8398,4,correct
+mlkit-lines-full,x01-detail,rectified-skew,PPD,decimal,4:37.6,PPD: 37.6,0.8691,4:37.6,correct
+mlkit-lines-full,x01-detail,rectified-skew,AVG,decimal,4:100.3,AVG. 100.3,0.7721,,missing
+mlkit-lines-full,x01-detail,rectified-skew,player1,player,1,SPIELER 1,0.8384,1,correct
+mlkit-lines-full,x01-detail,rectified-skew,remaining1,integer,1:100,100,0.9076,1:100,correct
+mlkit-lines-full,x01-detail,rectified-skew,player2,player,2,SPIELER 2,0.8647,2,correct
+mlkit-lines-full,x01-detail,rectified-skew,remaining2,integer,2:98,98,0.8789,2:98,correct
+mlkit-lines-full,x01-detail,rectified-skew,player3,player,3,SPIELER 3,0.8721,3,correct
+mlkit-lines-full,x01-detail,rectified-skew,remaining3,integer,3:119,119,0.8906,3:119,correct
+mlkit-lines-full,x01-detail,rectified-skew,player4,player,4,SPIELER 4,0.8306,4,correct
+mlkit-lines-full,x01-detail,rectified-skew,remaining4,integer,4:0,0,0.4727,4:0,correct
+mlkit-lines-full,cricket-rank,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8859,CRICKET (25 RUNDEN),correct
+mlkit-lines-full,cricket-rank,original,round,round,3/25,Runde: 3/25,0.8973,3/25,correct
+mlkit-lines-full,cricket-rank,original,rank1,rank,1:4,1. SPIELER 4,0.809,1:4,correct
+mlkit-lines-full,cricket-rank,original,rank2,rank,2:2,2. SPIELER 2,0.8598,2:2,correct
+mlkit-lines-full,cricket-rank,original,rank3,rank,3:1,3. SPIELER 1,0.832,3:1,correct
+mlkit-lines-full,cricket-rank,original,rank4,rank,4:3,4SPIELERS,0.6241,,missing
+mlkit-lines-full,cricket-rank,dim-blur,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden),0.7328,CRICKET (25 RUNDEN),correct
+mlkit-lines-full,cricket-rank,dim-blur,round,round,3/25,Runde: 3/25,0.6926,3/25,correct
+mlkit-lines-full,cricket-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.8535,1:4,correct
+mlkit-lines-full,cricket-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.8543,2:2,correct
+mlkit-lines-full,cricket-rank,dim-blur,rank3,rank,3:1,,0,,missing
+mlkit-lines-full,cricket-rank,dim-blur,rank4,rank,4:3,49E,0.3672,,missing
+mlkit-lines-full,cricket-rank,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8546,CRICKET (25 RUNDEN),correct
+mlkit-lines-full,cricket-rank,rectified-skew,round,round,3/25,Runde: 3/25,0.8809,3/25,correct
+mlkit-lines-full,cricket-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.8004,1:4,correct
+mlkit-lines-full,cricket-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8801,2:2,correct
+mlkit-lines-full,cricket-rank,rectified-skew,rank3,rank,3:1,3. SPIELER 1,0.8383,3:1,correct
+mlkit-lines-full,cricket-rank,rectified-skew,rank4,rank,4:3,4SPIELERg,0.6137,,missing
+mlkit-lines-full,cricket-detail,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8728,CRICKET (25 RUNDEN),correct
+mlkit-lines-full,cricket-detail,original,round,round,3/25,Runde: 3/25,0.9039,3/25,correct
+mlkit-lines-full,cricket-detail,original,player1,player,1,SPIELER1,0.7656,1,correct
+mlkit-lines-full,cricket-detail,original,MPR1,decimal,1:3.00,,0,,missing
+mlkit-lines-full,cricket-detail,original,player2,player,2,SPIELER2,0.8306,2,correct
+mlkit-lines-full,cricket-detail,original,MPR2,decimal,2:5.33,5.33 M.p.R,0.8555,2:5.33,correct
+mlkit-lines-full,cricket-detail,original,player3,player,3,SPIELER3,0.8369,3,correct
+mlkit-lines-full,cricket-detail,original,MPR3,decimal,3:4.33,4.33 M.p.R,0.8281,3:4.33,correct
+mlkit-lines-full,cricket-detail,original,player4,player,4,ISPIELER 4,0.7478,,missing
+mlkit-lines-full,cricket-detail,original,MPR4,decimal,4:7.00,7.00 M.p.R,0.7717,,missing
+mlkit-lines-full,cricket-detail,dim-blur,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden),0.7004,CRICKET (25 RUNDEN),correct
+mlkit-lines-full,cricket-detail,dim-blur,round,round,3/25,Runde: 3v25,0.6168,,missing
+mlkit-lines-full,cricket-detail,dim-blur,player1,player,1,SPIELER1,0.8037,1,correct
+mlkit-lines-full,cricket-detail,dim-blur,MPR1,decimal,1:3.00,3.00 Mp.R,0.7856,1:3.00,correct
+mlkit-lines-full,cricket-detail,dim-blur,player2,player,2,SPIELER 2,0.8481,2,correct
+mlkit-lines-full,cricket-detail,dim-blur,MPR2,decimal,2:5.33,5.33 Mp.R,0.7373,2:5.33,correct
+mlkit-lines-full,cricket-detail,dim-blur,player3,player,3,SPIELER3,0.8066,3,correct
+mlkit-lines-full,cricket-detail,dim-blur,MPR3,decimal,3:4.33,4.33 Mp.R,0.7368,3:4.33,correct
+mlkit-lines-full,cricket-detail,dim-blur,player4,player,4,SPIELER 4,0.8677,4,correct
+mlkit-lines-full,cricket-detail,dim-blur,MPR4,decimal,4:7.00,7.00 Mp.R,0.7397,4:7.00,correct
+mlkit-lines-full,cricket-detail,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8676,CRICKET (25 RUNDEN),correct
+mlkit-lines-full,cricket-detail,rectified-skew,round,round,3/25,Runde: 3/25,0.9102,3/25,correct
+mlkit-lines-full,cricket-detail,rectified-skew,player1,player,1,SPIELER 1,0.8047,1,correct
+mlkit-lines-full,cricket-detail,rectified-skew,MPR1,decimal,1:3.00,,0,,missing
+mlkit-lines-full,cricket-detail,rectified-skew,player2,player,2,SPIELER 2,0.8545,2,correct
+mlkit-lines-full,cricket-detail,rectified-skew,MPR2,decimal,2:5.33,5.33 M.p.R,0.8411,2:5.33,correct
+mlkit-lines-full,cricket-detail,rectified-skew,player3,player,3,SPIELER3,0.8198,3,correct
+mlkit-lines-full,cricket-detail,rectified-skew,MPR3,decimal,3:4.33,4.33 M.p.R,0.8455,3:4.33,correct
+mlkit-lines-full,cricket-detail,rectified-skew,player4,player,4,iSPIELER 4,0.7613,,missing
+mlkit-lines-full,cricket-detail,rectified-skew,MPR4,decimal,4:7.00,7.00 M.p.R,0.7982,,missing
+mlkit-lines-full-90,x01-rank,original,game,game,301 DOUBLE IN,301 Double In,0.886,,missing
+mlkit-lines-full-90,x01-rank,original,round,round,3,Runde: 3,0.8839,,missing
+mlkit-lines-full-90,x01-rank,original,rank1,rank,1:4,1. SPIELER 4,0.809,,missing
+mlkit-lines-full-90,x01-rank,original,rank2,rank,2:2,2. SPIELER 2,0.8598,,missing
+mlkit-lines-full-90,x01-rank,original,rank3,rank,3:1,3. SPIELER 1,0.832,,missing
+mlkit-lines-full-90,x01-rank,original,rank4,rank,4:3,4 SPIELERS,0.582,,missing
+mlkit-lines-full-90,x01-rank,dim-blur,game,game,301 DOUBLE IN,301 Double in,0.6818,,missing
+mlkit-lines-full-90,x01-rank,dim-blur,round,round,3,Runde: 3,0.774,,missing
+mlkit-lines-full-90,x01-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.8535,,missing
+mlkit-lines-full-90,x01-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.8543,,missing
+mlkit-lines-full-90,x01-rank,dim-blur,rank3,rank,3:1,,0,,missing
+mlkit-lines-full-90,x01-rank,dim-blur,rank4,rank,4:3,49E,0.3672,,missing
+mlkit-lines-full-90,x01-rank,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.8924,,missing
+mlkit-lines-full-90,x01-rank,rectified-skew,round,round,3,Runde: 3,0.8555,,missing
+mlkit-lines-full-90,x01-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.8004,,missing
+mlkit-lines-full-90,x01-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8801,,missing
+mlkit-lines-full-90,x01-rank,rectified-skew,rank3,rank,3:1,3. SPIELER1,0.8254,,missing
+mlkit-lines-full-90,x01-rank,rectified-skew,rank4,rank,4:3,4SPIELERg,0.6137,,missing
+mlkit-lines-full-90,x01-detail,original,game,game,301 DOUBLE IN,301 Double In,0.8896,,missing
+mlkit-lines-full-90,x01-detail,original,round,round,3,Runde: 3,0.8917,,missing
+mlkit-lines-full-90,x01-detail,original,active,player,4,SPIELER4,0.8193,,missing
+mlkit-lines-full-90,x01-detail,original,PPD,decimal,4:37.6,PPD: 37.6,0.874,,missing
+mlkit-lines-full-90,x01-detail,original,AVG,decimal,4:100.3,AVG: 100.3,0.7947,,missing
+mlkit-lines-full-90,x01-detail,original,player1,player,1,SPIELER 1,0.8687,,missing
+mlkit-lines-full-90,x01-detail,original,remaining1,integer,1:100,100,0.8919,,missing
+mlkit-lines-full-90,x01-detail,original,player2,player,2,SPIELER 2,0.8589,,missing
+mlkit-lines-full-90,x01-detail,original,remaining2,integer,2:98,98,0.8711,,missing
+mlkit-lines-full-90,x01-detail,original,player3,player,3,SPIELER 3,0.8237,,missing
+mlkit-lines-full-90,x01-detail,original,remaining3,integer,3:119,119,0.9023,,missing
+mlkit-lines-full-90,x01-detail,original,player4,player,4,SPIELER 4,0.8032,,missing
+mlkit-lines-full-90,x01-detail,original,remaining4,integer,4:0,0,0.4297,,missing
+mlkit-lines-full-90,x01-detail,dim-blur,game,game,301 DOUBLE IN,301 Double n,0.7055,,missing
+mlkit-lines-full-90,x01-detail,dim-blur,round,round,3,Runde: 3,0.7746,,missing
+mlkit-lines-full-90,x01-detail,dim-blur,active,player,4,SPIELER4,0.8633,,missing
+mlkit-lines-full-90,x01-detail,dim-blur,PPD,decimal,4:37.6,PPD: 37.6,0.8584,,missing
+mlkit-lines-full-90,x01-detail,dim-blur,AVG,decimal,4:100.3,AVG 100.3,0.8672,,missing
+mlkit-lines-full-90,x01-detail,dim-blur,player1,player,1,SPIELER 1,0.7056,,missing
+mlkit-lines-full-90,x01-detail,dim-blur,remaining1,integer,1:100,100,0.8776,,missing
+mlkit-lines-full-90,x01-detail,dim-blur,player2,player,2,SPIELER 2,0.7124,,missing
+mlkit-lines-full-90,x01-detail,dim-blur,remaining2,integer,2:98,98,0.9199,,missing
+mlkit-lines-full-90,x01-detail,dim-blur,player3,player,3,SPIELER3,0.582,,missing
+mlkit-lines-full-90,x01-detail,dim-blur,remaining3,integer,3:119,119,0.901,,missing
+mlkit-lines-full-90,x01-detail,dim-blur,player4,player,4,SPIELER 4,0.728,,missing
+mlkit-lines-full-90,x01-detail,dim-blur,remaining4,integer,4:0,0,0.3867,,missing
+mlkit-lines-full-90,x01-detail,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.8846,,missing
+mlkit-lines-full-90,x01-detail,rectified-skew,round,round,3,Runde: 3,0.8583,,missing
+mlkit-lines-full-90,x01-detail,rectified-skew,active,player,4,SPIELER4,0.8398,,missing
+mlkit-lines-full-90,x01-detail,rectified-skew,PPD,decimal,4:37.6,PPD: 37.6,0.8691,,missing
+mlkit-lines-full-90,x01-detail,rectified-skew,AVG,decimal,4:100.3,AVG. 100.3,0.7721,,missing
+mlkit-lines-full-90,x01-detail,rectified-skew,player1,player,1,SPIELER 1,0.8384,,missing
+mlkit-lines-full-90,x01-detail,rectified-skew,remaining1,integer,1:100,100,0.9076,,missing
+mlkit-lines-full-90,x01-detail,rectified-skew,player2,player,2,SPIELER 2,0.8647,,missing
+mlkit-lines-full-90,x01-detail,rectified-skew,remaining2,integer,2:98,98,0.8789,,missing
+mlkit-lines-full-90,x01-detail,rectified-skew,player3,player,3,SPIELER 3,0.8721,,missing
+mlkit-lines-full-90,x01-detail,rectified-skew,remaining3,integer,3:119,119,0.8906,,missing
+mlkit-lines-full-90,x01-detail,rectified-skew,player4,player,4,SPIELER 4,0.8306,,missing
+mlkit-lines-full-90,x01-detail,rectified-skew,remaining4,integer,4:0,0,0.4727,,missing
+mlkit-lines-full-90,cricket-rank,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8859,,missing
+mlkit-lines-full-90,cricket-rank,original,round,round,3/25,Runde: 3/25,0.8973,,missing
+mlkit-lines-full-90,cricket-rank,original,rank1,rank,1:4,1. SPIELER 4,0.809,,missing
+mlkit-lines-full-90,cricket-rank,original,rank2,rank,2:2,2. SPIELER 2,0.8598,,missing
+mlkit-lines-full-90,cricket-rank,original,rank3,rank,3:1,3. SPIELER 1,0.832,,missing
+mlkit-lines-full-90,cricket-rank,original,rank4,rank,4:3,4SPIELERS,0.6241,,missing
+mlkit-lines-full-90,cricket-rank,dim-blur,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden),0.7328,,missing
+mlkit-lines-full-90,cricket-rank,dim-blur,round,round,3/25,Runde: 3/25,0.6926,,missing
+mlkit-lines-full-90,cricket-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.8535,,missing
+mlkit-lines-full-90,cricket-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.8543,,missing
+mlkit-lines-full-90,cricket-rank,dim-blur,rank3,rank,3:1,,0,,missing
+mlkit-lines-full-90,cricket-rank,dim-blur,rank4,rank,4:3,49E,0.3672,,missing
+mlkit-lines-full-90,cricket-rank,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8546,,missing
+mlkit-lines-full-90,cricket-rank,rectified-skew,round,round,3/25,Runde: 3/25,0.8809,,missing
+mlkit-lines-full-90,cricket-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.8004,,missing
+mlkit-lines-full-90,cricket-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8801,,missing
+mlkit-lines-full-90,cricket-rank,rectified-skew,rank3,rank,3:1,3. SPIELER 1,0.8383,,missing
+mlkit-lines-full-90,cricket-rank,rectified-skew,rank4,rank,4:3,4SPIELERg,0.6137,,missing
+mlkit-lines-full-90,cricket-detail,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8728,,missing
+mlkit-lines-full-90,cricket-detail,original,round,round,3/25,Runde: 3/25,0.9039,3/25,correct
+mlkit-lines-full-90,cricket-detail,original,player1,player,1,SPIELER1,0.7656,,missing
+mlkit-lines-full-90,cricket-detail,original,MPR1,decimal,1:3.00,,0,,missing
+mlkit-lines-full-90,cricket-detail,original,player2,player,2,SPIELER2,0.8306,,missing
+mlkit-lines-full-90,cricket-detail,original,MPR2,decimal,2:5.33,5.33 M.p.R,0.8555,,missing
+mlkit-lines-full-90,cricket-detail,original,player3,player,3,SPIELER3,0.8369,,missing
+mlkit-lines-full-90,cricket-detail,original,MPR3,decimal,3:4.33,4.33 M.p.R,0.8281,,missing
+mlkit-lines-full-90,cricket-detail,original,player4,player,4,ISPIELER 4,0.7478,,missing
+mlkit-lines-full-90,cricket-detail,original,MPR4,decimal,4:7.00,7.00 M.p.R,0.7717,,missing
+mlkit-lines-full-90,cricket-detail,dim-blur,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden),0.7004,,missing
+mlkit-lines-full-90,cricket-detail,dim-blur,round,round,3/25,Runde: 3v25,0.6168,,missing
+mlkit-lines-full-90,cricket-detail,dim-blur,player1,player,1,SPIELER1,0.8037,,missing
+mlkit-lines-full-90,cricket-detail,dim-blur,MPR1,decimal,1:3.00,3.00 Mp.R,0.7856,,missing
+mlkit-lines-full-90,cricket-detail,dim-blur,player2,player,2,SPIELER 2,0.8481,,missing
+mlkit-lines-full-90,cricket-detail,dim-blur,MPR2,decimal,2:5.33,5.33 Mp.R,0.7373,,missing
+mlkit-lines-full-90,cricket-detail,dim-blur,player3,player,3,SPIELER3,0.8066,,missing
+mlkit-lines-full-90,cricket-detail,dim-blur,MPR3,decimal,3:4.33,4.33 Mp.R,0.7368,,missing
+mlkit-lines-full-90,cricket-detail,dim-blur,player4,player,4,SPIELER 4,0.8677,,missing
+mlkit-lines-full-90,cricket-detail,dim-blur,MPR4,decimal,4:7.00,7.00 Mp.R,0.7397,,missing
+mlkit-lines-full-90,cricket-detail,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8676,,missing
+mlkit-lines-full-90,cricket-detail,rectified-skew,round,round,3/25,Runde: 3/25,0.9102,3/25,correct
+mlkit-lines-full-90,cricket-detail,rectified-skew,player1,player,1,SPIELER 1,0.8047,,missing
+mlkit-lines-full-90,cricket-detail,rectified-skew,MPR1,decimal,1:3.00,,0,,missing
+mlkit-lines-full-90,cricket-detail,rectified-skew,player2,player,2,SPIELER 2,0.8545,,missing
+mlkit-lines-full-90,cricket-detail,rectified-skew,MPR2,decimal,2:5.33,5.33 M.p.R,0.8411,,missing
+mlkit-lines-full-90,cricket-detail,rectified-skew,player3,player,3,SPIELER3,0.8198,,missing
+mlkit-lines-full-90,cricket-detail,rectified-skew,MPR3,decimal,3:4.33,4.33 M.p.R,0.8455,,missing
+mlkit-lines-full-90,cricket-detail,rectified-skew,player4,player,4,iSPIELER 4,0.7613,,missing
+mlkit-lines-full-90,cricket-detail,rectified-skew,MPR4,decimal,4:7.00,7.00 M.p.R,0.7982,,missing
+mlkit-lines-crop,x01-rank,original,game,game,301 DOUBLE IN,301 Double In,0.9009,301 DOUBLE IN,correct
+mlkit-lines-crop,x01-rank,original,round,round,3,Runde: 3,0.8638,3,correct
+mlkit-lines-crop,x01-rank,original,rank1,rank,1:4,1. SPIELER 4,0.8367,1:4,correct
+mlkit-lines-crop,x01-rank,original,rank2,rank,2:2,2. SPIELER 2,0.8242,2:2,correct
+mlkit-lines-crop,x01-rank,original,rank3,rank,3:1,3. SPIELER 1,0.8324,3:1,correct
+mlkit-lines-crop,x01-rank,original,rank4,rank,4:3,4 SPIELER3,0.7257,4:3,correct
+mlkit-lines-crop,x01-rank,dim-blur,game,game,301 DOUBLE IN,301 Double in,0.6744,301 DOUBLE IN,correct
+mlkit-lines-crop,x01-rank,dim-blur,round,round,3,Runde: 3,0.8237,3,correct
+mlkit-lines-crop,x01-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.7957,1:4,correct
+mlkit-lines-crop,x01-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.8426,2:2,correct
+mlkit-lines-crop,x01-rank,dim-blur,rank3,rank,3:1,a sPIRLER1,0.3928,,missing
+mlkit-lines-crop,x01-rank,dim-blur,rank4,rank,4:3,4SPELER,0.5385,,missing
+mlkit-lines-crop,x01-rank,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.8661,301 DOUBLE IN,correct
+mlkit-lines-crop,x01-rank,rectified-skew,round,round,3,Runde: 3,0.8711,3,correct
+mlkit-lines-crop,x01-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.8238,1:4,correct
+mlkit-lines-crop,x01-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8352,2:2,correct
+mlkit-lines-crop,x01-rank,rectified-skew,rank3,rank,3:1,3. SPIELER1,0.8375,3:1,correct
+mlkit-lines-crop,x01-rank,rectified-skew,rank4,rank,4:3,4SPIELER8,0.6814,4:8,wrong
+mlkit-lines-crop,x01-detail,original,game,game,301 DOUBLE IN,301 Double In,0.9009,301 DOUBLE IN,correct
+mlkit-lines-crop,x01-detail,original,round,round,3,Runde: 3,0.8638,3,correct
+mlkit-lines-crop,x01-detail,original,active,player,4,SPIELER4,0.8379,4,correct
+mlkit-lines-crop,x01-detail,original,PPD,decimal,4:37.6,PPD: 37.6,0.8672,4:37.6,correct
+mlkit-lines-crop,x01-detail,original,AVG,decimal,4:100.3,AVG. 100.3,0.7839,,missing
+mlkit-lines-crop,x01-detail,original,player1,player,1,SPIELER1,0.8022,1,correct
+mlkit-lines-crop,x01-detail,original,remaining1,integer,1:100,100,0.8815,1:100,correct
+mlkit-lines-crop,x01-detail,original,player2,player,2,SPIELER 2,0.8589,2,correct
+mlkit-lines-crop,x01-detail,original,remaining2,integer,2:98,98,0.877,2:98,correct
+mlkit-lines-crop,x01-detail,original,player3,player,3,SPIELER 3,0.8384,3,correct
+mlkit-lines-crop,x01-detail,original,remaining3,integer,3:119,119,0.9193,3:119,correct
+mlkit-lines-crop,x01-detail,original,player4,player,4,SPIELER4,0.8506,4,correct
+mlkit-lines-crop,x01-detail,original,remaining4,integer,4:0,,0,,missing
+mlkit-lines-crop,x01-detail,dim-blur,game,game,301 DOUBLE IN,301 Double in,0.6744,301 DOUBLE IN,correct
+mlkit-lines-crop,x01-detail,dim-blur,round,round,3,Runde: 3,0.8237,3,correct
+mlkit-lines-crop,x01-detail,dim-blur,active,player,4,SPIELER4,0.8618,4,correct
+mlkit-lines-crop,x01-detail,dim-blur,PPD,decimal,4:37.6,PPD: 37.6,0.876,4:37.6,correct
+mlkit-lines-crop,x01-detail,dim-blur,AVG,decimal,4:100.3,AVG. 100.3,0.8529,,missing
+mlkit-lines-crop,x01-detail,dim-blur,player1,player,1,SPIELER 1,0.7021,1,correct
+mlkit-lines-crop,x01-detail,dim-blur,remaining1,integer,1:100,100,0.888,1:100,correct
+mlkit-lines-crop,x01-detail,dim-blur,player2,player,2,SPIELER 2,0.7495,2,correct
+mlkit-lines-crop,x01-detail,dim-blur,remaining2,integer,2:98,98,0.918,2:98,correct
+mlkit-lines-crop,x01-detail,dim-blur,player3,player,3,SPIELER3,0.5698,3,correct
+mlkit-lines-crop,x01-detail,dim-blur,remaining3,integer,3:119,119,0.9036,3:119,correct
+mlkit-lines-crop,x01-detail,dim-blur,player4,player,4,SPIELER 4,0.6797,4,correct
+mlkit-lines-crop,x01-detail,dim-blur,remaining4,integer,4:0,|10,0.3385,,missing
+mlkit-lines-crop,x01-detail,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.8661,301 DOUBLE IN,correct
+mlkit-lines-crop,x01-detail,rectified-skew,round,round,3,Runde: 3,0.8711,3,correct
+mlkit-lines-crop,x01-detail,rectified-skew,active,player,4,SPIELER 4,0.8315,4,correct
+mlkit-lines-crop,x01-detail,rectified-skew,PPD,decimal,4:37.6,PPD: 37.6,0.8726,4:37.6,correct
+mlkit-lines-crop,x01-detail,rectified-skew,AVG,decimal,4:100.3,AVG. 100.3,0.7704,,missing
+mlkit-lines-crop,x01-detail,rectified-skew,player1,player,1,SPIELER 1,0.8218,1,correct
+mlkit-lines-crop,x01-detail,rectified-skew,remaining1,integer,1:100,100,0.9193,1:100,correct
+mlkit-lines-crop,x01-detail,rectified-skew,player2,player,2,SPIELER 2,0.8755,2,correct
+mlkit-lines-crop,x01-detail,rectified-skew,remaining2,integer,2:98,98,0.9062,2:98,correct
+mlkit-lines-crop,x01-detail,rectified-skew,player3,player,3,SPIELER3,0.8354,3,correct
+mlkit-lines-crop,x01-detail,rectified-skew,remaining3,integer,3:119,119,0.8945,3:119,correct
+mlkit-lines-crop,x01-detail,rectified-skew,player4,player,4,SPIELER 4,0.8555,4,correct
+mlkit-lines-crop,x01-detail,rectified-skew,remaining4,integer,4:0,,0,,missing
+mlkit-lines-crop,cricket-rank,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8733,CRICKET (25 RUNDEN),correct
+mlkit-lines-crop,cricket-rank,original,round,round,3/25,Runde: 3/25,0.8859,3/25,correct
+mlkit-lines-crop,cricket-rank,original,rank1,rank,1:4,1. SPIELER 4,0.8367,1:4,correct
+mlkit-lines-crop,cricket-rank,original,rank2,rank,2:2,2. SPIELER 2,0.8242,2:2,correct
+mlkit-lines-crop,cricket-rank,original,rank3,rank,3:1,3. SPIELER 1,0.8324,3:1,correct
+mlkit-lines-crop,cricket-rank,original,rank4,rank,4:3,4 SPIELER3,0.7257,4:3,correct
+mlkit-lines-crop,cricket-rank,dim-blur,game,game,CRICKET (25 RUNDEN),Cicket (25 Runden):,0.7045,,missing
+mlkit-lines-crop,cricket-rank,dim-blur,round,round,3/25,Runde: 32s,0.681,,missing
+mlkit-lines-crop,cricket-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.7957,1:4,correct
+mlkit-lines-crop,cricket-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.8426,2:2,correct
+mlkit-lines-crop,cricket-rank,dim-blur,rank3,rank,3:1,a sPIRLER1,0.3928,,missing
+mlkit-lines-crop,cricket-rank,dim-blur,rank4,rank,4:3,4SPELER,0.5385,,missing
+mlkit-lines-crop,cricket-rank,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.85,CRICKET (25 RUNDEN),correct
+mlkit-lines-crop,cricket-rank,rectified-skew,round,round,3/25,Runde: 3/25,0.8926,3/25,correct
+mlkit-lines-crop,cricket-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.8238,1:4,correct
+mlkit-lines-crop,cricket-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8352,2:2,correct
+mlkit-lines-crop,cricket-rank,rectified-skew,rank3,rank,3:1,3. SPIELER1,0.8375,3:1,correct
+mlkit-lines-crop,cricket-rank,rectified-skew,rank4,rank,4:3,4SPIELER8,0.6814,4:8,wrong
+mlkit-lines-crop,cricket-detail,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8379,CRICKET (25 RUNDEN),correct
+mlkit-lines-crop,cricket-detail,original,round,round,3/25,Runde: 3/25,0.8859,3/25,correct
+mlkit-lines-crop,cricket-detail,original,player1,player,1,SPIELER1,0.8179,1,correct
+mlkit-lines-crop,cricket-detail,original,MPR1,decimal,1:3.00,3.00 M.p.R,0.8034,1:3.00,correct
+mlkit-lines-crop,cricket-detail,original,player2,player,2,SPIELER2,0.8071,2,correct
+mlkit-lines-crop,cricket-detail,original,MPR2,decimal,2:5.33,5.33 M.p.R,0.8268,2:5.33,correct
+mlkit-lines-crop,cricket-detail,original,player3,player,3,SPIELER3,0.8271,3,correct
+mlkit-lines-crop,cricket-detail,original,MPR3,decimal,3:4.33,4.33 M.p.R,0.7921,3:4.33,correct
+mlkit-lines-crop,cricket-detail,original,player4,player,4,SPIELER4,0.8438,4,correct
+mlkit-lines-crop,cricket-detail,original,MPR4,decimal,4:7.00,|7.00 M.p.R,0.7328,,missing
+mlkit-lines-crop,cricket-detail,dim-blur,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden),0.6769,CRICKET (25 RUNDEN),correct
+mlkit-lines-crop,cricket-detail,dim-blur,round,round,3/25,Runde: 32s,0.681,,missing
+mlkit-lines-crop,cricket-detail,dim-blur,player1,player,1,SPIELER 1,0.854,1,correct
+mlkit-lines-crop,cricket-detail,dim-blur,MPR1,decimal,1:3.00,3.00 Mp.R,0.7788,1:3.00,correct
+mlkit-lines-crop,cricket-detail,dim-blur,player2,player,2,SPIELER2,0.8369,2,correct
+mlkit-lines-crop,cricket-detail,dim-blur,MPR2,decimal,2:5.33,5.33 Mp.R,0.7202,2:5.33,correct
+mlkit-lines-crop,cricket-detail,dim-blur,player3,player,3,SPIELER 3,0.853,3,correct
+mlkit-lines-crop,cricket-detail,dim-blur,MPR3,decimal,3:4.33,4.33 Mp.R,0.7642,3:4.33,correct
+mlkit-lines-crop,cricket-detail,dim-blur,player4,player,4,SPIELER 4,0.8608,4,correct
+mlkit-lines-crop,cricket-detail,dim-blur,MPR4,decimal,4:7.00,7.00 Mp.R,0.7681,4:7.00,correct
+mlkit-lines-crop,cricket-detail,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8635,CRICKET (25 RUNDEN),correct
+mlkit-lines-crop,cricket-detail,rectified-skew,round,round,3/25,Runde: 3/25,0.8926,3/25,correct
+mlkit-lines-crop,cricket-detail,rectified-skew,player1,player,1,SPIELER1,0.8008,1,correct
+mlkit-lines-crop,cricket-detail,rectified-skew,MPR1,decimal,1:3.00,3.00 M.p.R,0.7274,1:3.00,correct
+mlkit-lines-crop,cricket-detail,rectified-skew,player2,player,2,SPIELER 2,0.8672,2,correct
+mlkit-lines-crop,cricket-detail,rectified-skew,MPR2,decimal,2:5.33,5.33 M.p.R,0.8277,2:5.33,correct
+mlkit-lines-crop,cricket-detail,rectified-skew,player3,player,3,SPIELER 3,0.833,3,correct
+mlkit-lines-crop,cricket-detail,rectified-skew,MPR3,decimal,3:4.33,4.33 M.p.R,0.8164,3:4.33,correct
+mlkit-lines-crop,cricket-detail,rectified-skew,player4,player,4,|SPIELER4,0.7878,,missing
+mlkit-lines-crop,cricket-detail,rectified-skew,MPR4,decimal,4:7.00,7.00 M.p.R,0.7335,,missing
+mlkit-lines-crop-90,x01-rank,original,game,game,301 DOUBLE IN,301 Double In,0.9009,301 DOUBLE IN,correct
+mlkit-lines-crop-90,x01-rank,original,round,round,3,Runde: 3,0.8638,,missing
+mlkit-lines-crop-90,x01-rank,original,rank1,rank,1:4,1. SPIELER 4,0.8367,,missing
+mlkit-lines-crop-90,x01-rank,original,rank2,rank,2:2,2. SPIELER 2,0.8242,,missing
+mlkit-lines-crop-90,x01-rank,original,rank3,rank,3:1,3. SPIELER 1,0.8324,,missing
+mlkit-lines-crop-90,x01-rank,original,rank4,rank,4:3,4 SPIELER3,0.7257,,missing
+mlkit-lines-crop-90,x01-rank,dim-blur,game,game,301 DOUBLE IN,301 Double in,0.6744,,missing
+mlkit-lines-crop-90,x01-rank,dim-blur,round,round,3,Runde: 3,0.8237,,missing
+mlkit-lines-crop-90,x01-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.7957,,missing
+mlkit-lines-crop-90,x01-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.8426,,missing
+mlkit-lines-crop-90,x01-rank,dim-blur,rank3,rank,3:1,a sPIRLER1,0.3928,,missing
+mlkit-lines-crop-90,x01-rank,dim-blur,rank4,rank,4:3,4SPELER,0.5385,,missing
+mlkit-lines-crop-90,x01-rank,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.8661,,missing
+mlkit-lines-crop-90,x01-rank,rectified-skew,round,round,3,Runde: 3,0.8711,,missing
+mlkit-lines-crop-90,x01-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.8238,,missing
+mlkit-lines-crop-90,x01-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8352,,missing
+mlkit-lines-crop-90,x01-rank,rectified-skew,rank3,rank,3:1,3. SPIELER1,0.8375,,missing
+mlkit-lines-crop-90,x01-rank,rectified-skew,rank4,rank,4:3,4SPIELER8,0.6814,,missing
+mlkit-lines-crop-90,x01-detail,original,game,game,301 DOUBLE IN,301 Double In,0.9009,301 DOUBLE IN,correct
+mlkit-lines-crop-90,x01-detail,original,round,round,3,Runde: 3,0.8638,,missing
+mlkit-lines-crop-90,x01-detail,original,active,player,4,SPIELER4,0.8379,,missing
+mlkit-lines-crop-90,x01-detail,original,PPD,decimal,4:37.6,PPD: 37.6,0.8672,,missing
+mlkit-lines-crop-90,x01-detail,original,AVG,decimal,4:100.3,AVG. 100.3,0.7839,,missing
+mlkit-lines-crop-90,x01-detail,original,player1,player,1,SPIELER1,0.8022,,missing
+mlkit-lines-crop-90,x01-detail,original,remaining1,integer,1:100,100,0.8815,,missing
+mlkit-lines-crop-90,x01-detail,original,player2,player,2,SPIELER 2,0.8589,,missing
+mlkit-lines-crop-90,x01-detail,original,remaining2,integer,2:98,98,0.877,,missing
+mlkit-lines-crop-90,x01-detail,original,player3,player,3,SPIELER 3,0.8384,,missing
+mlkit-lines-crop-90,x01-detail,original,remaining3,integer,3:119,119,0.9193,,missing
+mlkit-lines-crop-90,x01-detail,original,player4,player,4,SPIELER4,0.8506,,missing
+mlkit-lines-crop-90,x01-detail,original,remaining4,integer,4:0,,0,,missing
+mlkit-lines-crop-90,x01-detail,dim-blur,game,game,301 DOUBLE IN,301 Double in,0.6744,,missing
+mlkit-lines-crop-90,x01-detail,dim-blur,round,round,3,Runde: 3,0.8237,,missing
+mlkit-lines-crop-90,x01-detail,dim-blur,active,player,4,SPIELER4,0.8618,,missing
+mlkit-lines-crop-90,x01-detail,dim-blur,PPD,decimal,4:37.6,PPD: 37.6,0.876,,missing
+mlkit-lines-crop-90,x01-detail,dim-blur,AVG,decimal,4:100.3,AVG. 100.3,0.8529,,missing
+mlkit-lines-crop-90,x01-detail,dim-blur,player1,player,1,SPIELER 1,0.7021,,missing
+mlkit-lines-crop-90,x01-detail,dim-blur,remaining1,integer,1:100,100,0.888,,missing
+mlkit-lines-crop-90,x01-detail,dim-blur,player2,player,2,SPIELER 2,0.7495,,missing
+mlkit-lines-crop-90,x01-detail,dim-blur,remaining2,integer,2:98,98,0.918,,missing
+mlkit-lines-crop-90,x01-detail,dim-blur,player3,player,3,SPIELER3,0.5698,,missing
+mlkit-lines-crop-90,x01-detail,dim-blur,remaining3,integer,3:119,119,0.9036,,missing
+mlkit-lines-crop-90,x01-detail,dim-blur,player4,player,4,SPIELER 4,0.6797,,missing
+mlkit-lines-crop-90,x01-detail,dim-blur,remaining4,integer,4:0,|10,0.3385,,missing
+mlkit-lines-crop-90,x01-detail,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.8661,,missing
+mlkit-lines-crop-90,x01-detail,rectified-skew,round,round,3,Runde: 3,0.8711,,missing
+mlkit-lines-crop-90,x01-detail,rectified-skew,active,player,4,SPIELER 4,0.8315,,missing
+mlkit-lines-crop-90,x01-detail,rectified-skew,PPD,decimal,4:37.6,PPD: 37.6,0.8726,,missing
+mlkit-lines-crop-90,x01-detail,rectified-skew,AVG,decimal,4:100.3,AVG. 100.3,0.7704,,missing
+mlkit-lines-crop-90,x01-detail,rectified-skew,player1,player,1,SPIELER 1,0.8218,,missing
+mlkit-lines-crop-90,x01-detail,rectified-skew,remaining1,integer,1:100,100,0.9193,,missing
+mlkit-lines-crop-90,x01-detail,rectified-skew,player2,player,2,SPIELER 2,0.8755,,missing
+mlkit-lines-crop-90,x01-detail,rectified-skew,remaining2,integer,2:98,98,0.9062,,missing
+mlkit-lines-crop-90,x01-detail,rectified-skew,player3,player,3,SPIELER3,0.8354,,missing
+mlkit-lines-crop-90,x01-detail,rectified-skew,remaining3,integer,3:119,119,0.8945,,missing
+mlkit-lines-crop-90,x01-detail,rectified-skew,player4,player,4,SPIELER 4,0.8555,,missing
+mlkit-lines-crop-90,x01-detail,rectified-skew,remaining4,integer,4:0,,0,,missing
+mlkit-lines-crop-90,cricket-rank,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8733,,missing
+mlkit-lines-crop-90,cricket-rank,original,round,round,3/25,Runde: 3/25,0.8859,,missing
+mlkit-lines-crop-90,cricket-rank,original,rank1,rank,1:4,1. SPIELER 4,0.8367,,missing
+mlkit-lines-crop-90,cricket-rank,original,rank2,rank,2:2,2. SPIELER 2,0.8242,,missing
+mlkit-lines-crop-90,cricket-rank,original,rank3,rank,3:1,3. SPIELER 1,0.8324,,missing
+mlkit-lines-crop-90,cricket-rank,original,rank4,rank,4:3,4 SPIELER3,0.7257,,missing
+mlkit-lines-crop-90,cricket-rank,dim-blur,game,game,CRICKET (25 RUNDEN),Cicket (25 Runden):,0.7045,,missing
+mlkit-lines-crop-90,cricket-rank,dim-blur,round,round,3/25,Runde: 32s,0.681,,missing
+mlkit-lines-crop-90,cricket-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.7957,,missing
+mlkit-lines-crop-90,cricket-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.8426,,missing
+mlkit-lines-crop-90,cricket-rank,dim-blur,rank3,rank,3:1,a sPIRLER1,0.3928,,missing
+mlkit-lines-crop-90,cricket-rank,dim-blur,rank4,rank,4:3,4SPELER,0.5385,,missing
+mlkit-lines-crop-90,cricket-rank,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.85,,missing
+mlkit-lines-crop-90,cricket-rank,rectified-skew,round,round,3/25,Runde: 3/25,0.8926,,missing
+mlkit-lines-crop-90,cricket-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.8238,,missing
+mlkit-lines-crop-90,cricket-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8352,,missing
+mlkit-lines-crop-90,cricket-rank,rectified-skew,rank3,rank,3:1,3. SPIELER1,0.8375,,missing
+mlkit-lines-crop-90,cricket-rank,rectified-skew,rank4,rank,4:3,4SPIELER8,0.6814,,missing
+mlkit-lines-crop-90,cricket-detail,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8379,,missing
+mlkit-lines-crop-90,cricket-detail,original,round,round,3/25,Runde: 3/25,0.8859,,missing
+mlkit-lines-crop-90,cricket-detail,original,player1,player,1,SPIELER1,0.8179,,missing
+mlkit-lines-crop-90,cricket-detail,original,MPR1,decimal,1:3.00,3.00 M.p.R,0.8034,,missing
+mlkit-lines-crop-90,cricket-detail,original,player2,player,2,SPIELER2,0.8071,,missing
+mlkit-lines-crop-90,cricket-detail,original,MPR2,decimal,2:5.33,5.33 M.p.R,0.8268,,missing
+mlkit-lines-crop-90,cricket-detail,original,player3,player,3,SPIELER3,0.8271,,missing
+mlkit-lines-crop-90,cricket-detail,original,MPR3,decimal,3:4.33,4.33 M.p.R,0.7921,,missing
+mlkit-lines-crop-90,cricket-detail,original,player4,player,4,SPIELER4,0.8438,,missing
+mlkit-lines-crop-90,cricket-detail,original,MPR4,decimal,4:7.00,|7.00 M.p.R,0.7328,,missing
+mlkit-lines-crop-90,cricket-detail,dim-blur,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden),0.6769,,missing
+mlkit-lines-crop-90,cricket-detail,dim-blur,round,round,3/25,Runde: 32s,0.681,,missing
+mlkit-lines-crop-90,cricket-detail,dim-blur,player1,player,1,SPIELER 1,0.854,,missing
+mlkit-lines-crop-90,cricket-detail,dim-blur,MPR1,decimal,1:3.00,3.00 Mp.R,0.7788,,missing
+mlkit-lines-crop-90,cricket-detail,dim-blur,player2,player,2,SPIELER2,0.8369,,missing
+mlkit-lines-crop-90,cricket-detail,dim-blur,MPR2,decimal,2:5.33,5.33 Mp.R,0.7202,,missing
+mlkit-lines-crop-90,cricket-detail,dim-blur,player3,player,3,SPIELER 3,0.853,,missing
+mlkit-lines-crop-90,cricket-detail,dim-blur,MPR3,decimal,3:4.33,4.33 Mp.R,0.7642,,missing
+mlkit-lines-crop-90,cricket-detail,dim-blur,player4,player,4,SPIELER 4,0.8608,,missing
+mlkit-lines-crop-90,cricket-detail,dim-blur,MPR4,decimal,4:7.00,7.00 Mp.R,0.7681,,missing
+mlkit-lines-crop-90,cricket-detail,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8635,,missing
+mlkit-lines-crop-90,cricket-detail,rectified-skew,round,round,3/25,Runde: 3/25,0.8926,,missing
+mlkit-lines-crop-90,cricket-detail,rectified-skew,player1,player,1,SPIELER1,0.8008,,missing
+mlkit-lines-crop-90,cricket-detail,rectified-skew,MPR1,decimal,1:3.00,3.00 M.p.R,0.7274,,missing
+mlkit-lines-crop-90,cricket-detail,rectified-skew,player2,player,2,SPIELER 2,0.8672,,missing
+mlkit-lines-crop-90,cricket-detail,rectified-skew,MPR2,decimal,2:5.33,5.33 M.p.R,0.8277,,missing
+mlkit-lines-crop-90,cricket-detail,rectified-skew,player3,player,3,SPIELER 3,0.833,,missing
+mlkit-lines-crop-90,cricket-detail,rectified-skew,MPR3,decimal,3:4.33,4.33 M.p.R,0.8164,,missing
+mlkit-lines-crop-90,cricket-detail,rectified-skew,player4,player,4,|SPIELER4,0.7878,,missing
+mlkit-lines-crop-90,cricket-detail,rectified-skew,MPR4,decimal,4:7.00,7.00 M.p.R,0.7335,,missing
+mlkit-elements-full,x01-rank,original,game,game,301 DOUBLE IN,301 Double In,0.7598,301 DOUBLE IN,correct
+mlkit-elements-full,x01-rank,original,round,round,3,Runde: 3,0.8242,3,correct
+mlkit-elements-full,x01-rank,original,rank1,rank,1:4,1. SPIELER 4,0.7656,1:4,correct
+mlkit-elements-full,x01-rank,original,rank2,rank,2:2,2. SPIELER 2,0.8449,2:2,correct
+mlkit-elements-full,x01-rank,original,rank3,rank,3:1,3. SPIELER 1,0.7383,3:1,correct
+mlkit-elements-full,x01-rank,original,rank4,rank,4:3,4 SPIELERS,0.54,,missing
+mlkit-elements-full,x01-rank,dim-blur,game,game,301 DOUBLE IN,301 Double in,0.5176,301 DOUBLE IN,correct
+mlkit-elements-full,x01-rank,dim-blur,round,round,3,Runde: 3,0.7682,3,correct
+mlkit-elements-full,x01-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.8471,1:4,correct
+mlkit-elements-full,x01-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.8184,2:2,correct
+mlkit-elements-full,x01-rank,dim-blur,rank3,rank,3:1,,0,,missing
+mlkit-elements-full,x01-rank,dim-blur,rank4,rank,4:3,49E,0.3672,,missing
+mlkit-elements-full,x01-rank,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.7305,301 DOUBLE IN,correct
+mlkit-elements-full,x01-rank,rectified-skew,round,round,3,Runde: 3,0.8542,3,correct
+mlkit-elements-full,x01-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.7645,1:4,correct
+mlkit-elements-full,x01-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8633,2:2,correct
+mlkit-elements-full,x01-rank,rectified-skew,rank3,rank,3:1,3. SPIELER1,0.7656,3:1,correct
+mlkit-elements-full,x01-rank,rectified-skew,rank4,rank,4:3,4SPIELERg,0.6137,,missing
+mlkit-elements-full,x01-detail,original,game,game,301 DOUBLE IN,301 Double In,0.7754,301 DOUBLE IN,correct
+mlkit-elements-full,x01-detail,original,round,round,3,Runde: 3,0.8906,3,correct
+mlkit-elements-full,x01-detail,original,active,player,4,SPIELER4,0.8193,4,correct
+mlkit-elements-full,x01-detail,original,PPD,decimal,4:37.6,PPD: 37.6,0.8281,4:37.6,correct
+mlkit-elements-full,x01-detail,original,AVG,decimal,4:100.3,AVG: 100.3,0.7148,4:100.3,correct
+mlkit-elements-full,x01-detail,original,player1,player,1,SPIELER 1,0.8683,1,correct
+mlkit-elements-full,x01-detail,original,remaining1,integer,1:100,100,0.8919,1:100,correct
+mlkit-elements-full,x01-detail,original,player2,player,2,SPIELER 2,0.856,2,correct
+mlkit-elements-full,x01-detail,original,remaining2,integer,2:98,98,0.8711,2:98,correct
+mlkit-elements-full,x01-detail,original,player3,player,3,SPIELER 3,0.6406,3,correct
+mlkit-elements-full,x01-detail,original,remaining3,integer,3:119,119,0.9023,3:119,correct
+mlkit-elements-full,x01-detail,original,player4,player,4,SPIELER 4,0.7891,4,correct
+mlkit-elements-full,x01-detail,original,remaining4,integer,4:0,0,0.4297,4:0,correct
+mlkit-elements-full,x01-detail,dim-blur,game,game,301 DOUBLE IN,301 Double n,0.5924,,missing
+mlkit-elements-full,x01-detail,dim-blur,round,round,3,Runde: 3,0.7682,3,correct
+mlkit-elements-full,x01-detail,dim-blur,active,player,4,SPIELER4,0.8633,4,correct
+mlkit-elements-full,x01-detail,dim-blur,PPD,decimal,4:37.6,PPD: 37.6,0.7881,4:37.6,correct
+mlkit-elements-full,x01-detail,dim-blur,AVG,decimal,4:100.3,AVG 100.3,0.8516,4:100.3,correct
+mlkit-elements-full,x01-detail,dim-blur,player1,player,1,SPIELER 1,0.5039,1,correct
+mlkit-elements-full,x01-detail,dim-blur,remaining1,integer,1:100,100,0.8776,1:100,correct
+mlkit-elements-full,x01-detail,dim-blur,player2,player,2,SPIELER 2,0.3984,2,correct
+mlkit-elements-full,x01-detail,dim-blur,remaining2,integer,2:98,98,0.9199,2:98,correct
+mlkit-elements-full,x01-detail,dim-blur,player3,player,3,SPIELER3,0.582,3,correct
+mlkit-elements-full,x01-detail,dim-blur,remaining3,integer,3:119,119,0.901,3:119,correct
+mlkit-elements-full,x01-detail,dim-blur,player4,player,4,SPIELER 4,0.6289,4,correct
+mlkit-elements-full,x01-detail,dim-blur,remaining4,integer,4:0,0,0.3867,4:0,correct
+mlkit-elements-full,x01-detail,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.7324,301 DOUBLE IN,correct
+mlkit-elements-full,x01-detail,rectified-skew,round,round,3,Runde: 3,0.8535,3,correct
+mlkit-elements-full,x01-detail,rectified-skew,active,player,4,SPIELER4,0.8398,4,correct
+mlkit-elements-full,x01-detail,rectified-skew,PPD,decimal,4:37.6,PPD: 37.6,0.8438,4:37.6,correct
+mlkit-elements-full,x01-detail,rectified-skew,AVG,decimal,4:100.3,AVG. 100.3,0.6875,,missing
+mlkit-elements-full,x01-detail,rectified-skew,player1,player,1,SPIELER 1,0.8376,1,correct
+mlkit-elements-full,x01-detail,rectified-skew,remaining1,integer,1:100,100,0.9076,1:100,correct
+mlkit-elements-full,x01-detail,rectified-skew,player2,player,2,SPIELER 2,0.793,2,correct
+mlkit-elements-full,x01-detail,rectified-skew,remaining2,integer,2:98,98,0.8789,2:98,correct
+mlkit-elements-full,x01-detail,rectified-skew,player3,player,3,SPIELER 3,0.8281,3,correct
+mlkit-elements-full,x01-detail,rectified-skew,remaining3,integer,3:119,119,0.8906,3:119,correct
+mlkit-elements-full,x01-detail,rectified-skew,player4,player,4,SPIELER 4,0.8192,4,correct
+mlkit-elements-full,x01-detail,rectified-skew,remaining4,integer,4:0,0,0.4727,4:0,correct
+mlkit-elements-full,cricket-rank,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8521,CRICKET (25 RUNDEN),correct
+mlkit-elements-full,cricket-rank,original,round,round,3/25,Runde: 3/25,0.8867,3/25,correct
+mlkit-elements-full,cricket-rank,original,rank1,rank,1:4,1. SPIELER 4,0.7656,1:4,correct
+mlkit-elements-full,cricket-rank,original,rank2,rank,2:2,2. SPIELER 2,0.8449,2:2,correct
+mlkit-elements-full,cricket-rank,original,rank3,rank,3:1,3. SPIELER 1,0.7383,3:1,correct
+mlkit-elements-full,cricket-rank,original,rank4,rank,4:3,4SPIELERS,0.6241,,missing
+mlkit-elements-full,cricket-rank,dim-blur,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden),0.5898,CRICKET (25 RUNDEN),correct
+mlkit-elements-full,cricket-rank,dim-blur,round,round,3/25,Runde: 3/25,0.5967,3/25,correct
+mlkit-elements-full,cricket-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.8471,1:4,correct
+mlkit-elements-full,cricket-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.8184,2:2,correct
+mlkit-elements-full,cricket-rank,dim-blur,rank3,rank,3:1,,0,,missing
+mlkit-elements-full,cricket-rank,dim-blur,rank4,rank,4:3,49E,0.3672,,missing
+mlkit-elements-full,cricket-rank,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8105,CRICKET (25 RUNDEN),correct
+mlkit-elements-full,cricket-rank,rectified-skew,round,round,3/25,Runde: 3/25,0.8555,3/25,correct
+mlkit-elements-full,cricket-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.7645,1:4,correct
+mlkit-elements-full,cricket-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8633,2:2,correct
+mlkit-elements-full,cricket-rank,rectified-skew,rank3,rank,3:1,3. SPIELER 1,0.7773,3:1,correct
+mlkit-elements-full,cricket-rank,rectified-skew,rank4,rank,4:3,4SPIELERg,0.6137,,missing
+mlkit-elements-full,cricket-detail,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8286,CRICKET (25 RUNDEN),correct
+mlkit-elements-full,cricket-detail,original,round,round,3/25,Runde: 3/25,0.8939,3/25,correct
+mlkit-elements-full,cricket-detail,original,player1,player,1,SPIELER1,0.7656,1,correct
+mlkit-elements-full,cricket-detail,original,MPR1,decimal,1:3.00,3.00 MpR,0.5977,1:3.00,correct
+mlkit-elements-full,cricket-detail,original,player2,player,2,SPIELER2,0.8306,2,correct
+mlkit-elements-full,cricket-detail,original,MPR2,decimal,2:5.33,5.33 M.p.R,0.7984,2:5.33,correct
+mlkit-elements-full,cricket-detail,original,player3,player,3,SPIELER3,0.8369,3,correct
+mlkit-elements-full,cricket-detail,original,MPR3,decimal,3:4.33,4.33 M.p.R,0.7945,3:4.33,correct
+mlkit-elements-full,cricket-detail,original,player4,player,4,ISPIELER 4,0.7285,,missing
+mlkit-elements-full,cricket-detail,original,MPR4,decimal,4:7.00,7.00 M.p.R,0.7328,,missing
+mlkit-elements-full,cricket-detail,dim-blur,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden),0.6401,CRICKET (25 RUNDEN),correct
+mlkit-elements-full,cricket-detail,dim-blur,round,round,3/25,Runde: 3v25,0.4111,,missing
+mlkit-elements-full,cricket-detail,dim-blur,player1,player,1,SPIELER1,0.8037,1,correct
+mlkit-elements-full,cricket-detail,dim-blur,MPR1,decimal,1:3.00,3.00 Mp.R,0.7246,1:3.00,correct
+mlkit-elements-full,cricket-detail,dim-blur,player2,player,2,SPIELER 2,0.8443,2,correct
+mlkit-elements-full,cricket-detail,dim-blur,MPR2,decimal,2:5.33,5.33 Mp.R,0.7197,2:5.33,correct
+mlkit-elements-full,cricket-detail,dim-blur,player3,player,3,SPIELER3,0.8066,3,correct
+mlkit-elements-full,cricket-detail,dim-blur,MPR3,decimal,3:4.33,4.33 Mp.R,0.7256,3:4.33,correct
+mlkit-elements-full,cricket-detail,dim-blur,player4,player,4,SPIELER 4,0.8549,4,correct
+mlkit-elements-full,cricket-detail,dim-blur,MPR4,decimal,4:7.00,7.00 Mp.R,0.7256,4:7.00,correct
+mlkit-elements-full,cricket-detail,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8335,CRICKET (25 RUNDEN),correct
+mlkit-elements-full,cricket-detail,rectified-skew,round,round,3/25,Runde: 3/25,0.8952,3/25,correct
+mlkit-elements-full,cricket-detail,rectified-skew,player1,player,1,SPIELER 1,0.7422,1,correct
+mlkit-elements-full,cricket-detail,rectified-skew,MPR1,decimal,1:3.00,300 M.pR,0.5635,,missing
+mlkit-elements-full,cricket-detail,rectified-skew,player2,player,2,SPIELER 2,0.832,2,correct
+mlkit-elements-full,cricket-detail,rectified-skew,MPR2,decimal,2:5.33,5.33 M.p.R,0.7828,2:5.33,correct
+mlkit-elements-full,cricket-detail,rectified-skew,player3,player,3,SPIELER3,0.8198,3,correct
+mlkit-elements-full,cricket-detail,rectified-skew,MPR3,decimal,3:4.33,4.33 M.p.R,0.7992,3:4.33,correct
+mlkit-elements-full,cricket-detail,rectified-skew,player4,player,4,iSPIELER 4,0.7422,,missing
+mlkit-elements-full,cricket-detail,rectified-skew,MPR4,decimal,4:7.00,7.00 M.p.R,0.7922,,missing
+mlkit-elements-full-90,x01-rank,original,game,game,301 DOUBLE IN,301 Double In,0.7598,,missing
+mlkit-elements-full-90,x01-rank,original,round,round,3,Runde: 3,0.8242,,missing
+mlkit-elements-full-90,x01-rank,original,rank1,rank,1:4,1. SPIELER 4,0.7656,,missing
+mlkit-elements-full-90,x01-rank,original,rank2,rank,2:2,2. SPIELER 2,0.8449,,missing
+mlkit-elements-full-90,x01-rank,original,rank3,rank,3:1,3. SPIELER 1,0.7383,,missing
+mlkit-elements-full-90,x01-rank,original,rank4,rank,4:3,4 SPIELERS,0.54,,missing
+mlkit-elements-full-90,x01-rank,dim-blur,game,game,301 DOUBLE IN,301 Double in,0.5176,,missing
+mlkit-elements-full-90,x01-rank,dim-blur,round,round,3,Runde: 3,0.7682,,missing
+mlkit-elements-full-90,x01-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.8471,,missing
+mlkit-elements-full-90,x01-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.8184,,missing
+mlkit-elements-full-90,x01-rank,dim-blur,rank3,rank,3:1,,0,,missing
+mlkit-elements-full-90,x01-rank,dim-blur,rank4,rank,4:3,49E,0.3672,,missing
+mlkit-elements-full-90,x01-rank,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.7305,,missing
+mlkit-elements-full-90,x01-rank,rectified-skew,round,round,3,Runde: 3,0.8542,,missing
+mlkit-elements-full-90,x01-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.7645,,missing
+mlkit-elements-full-90,x01-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8633,,missing
+mlkit-elements-full-90,x01-rank,rectified-skew,rank3,rank,3:1,3. SPIELER1,0.7656,,missing
+mlkit-elements-full-90,x01-rank,rectified-skew,rank4,rank,4:3,4SPIELERg,0.6137,,missing
+mlkit-elements-full-90,x01-detail,original,game,game,301 DOUBLE IN,301 Double In,0.7754,,missing
+mlkit-elements-full-90,x01-detail,original,round,round,3,Runde: 3,0.8906,,missing
+mlkit-elements-full-90,x01-detail,original,active,player,4,SPIELER4,0.8193,,missing
+mlkit-elements-full-90,x01-detail,original,PPD,decimal,4:37.6,PPD: 37.6,0.8281,,missing
+mlkit-elements-full-90,x01-detail,original,AVG,decimal,4:100.3,AVG: 100.3,0.7148,,missing
+mlkit-elements-full-90,x01-detail,original,player1,player,1,SPIELER 1,0.8683,,missing
+mlkit-elements-full-90,x01-detail,original,remaining1,integer,1:100,100,0.8919,,missing
+mlkit-elements-full-90,x01-detail,original,player2,player,2,SPIELER 2,0.856,,missing
+mlkit-elements-full-90,x01-detail,original,remaining2,integer,2:98,98,0.8711,,missing
+mlkit-elements-full-90,x01-detail,original,player3,player,3,SPIELER 3,0.6406,,missing
+mlkit-elements-full-90,x01-detail,original,remaining3,integer,3:119,119,0.9023,,missing
+mlkit-elements-full-90,x01-detail,original,player4,player,4,SPIELER 4,0.7891,,missing
+mlkit-elements-full-90,x01-detail,original,remaining4,integer,4:0,0,0.4297,,missing
+mlkit-elements-full-90,x01-detail,dim-blur,game,game,301 DOUBLE IN,301 Double n,0.5924,,missing
+mlkit-elements-full-90,x01-detail,dim-blur,round,round,3,Runde: 3,0.7682,,missing
+mlkit-elements-full-90,x01-detail,dim-blur,active,player,4,SPIELER4,0.8633,,missing
+mlkit-elements-full-90,x01-detail,dim-blur,PPD,decimal,4:37.6,PPD: 37.6,0.7881,,missing
+mlkit-elements-full-90,x01-detail,dim-blur,AVG,decimal,4:100.3,AVG 100.3,0.8516,,missing
+mlkit-elements-full-90,x01-detail,dim-blur,player1,player,1,SPIELER 1,0.5039,,missing
+mlkit-elements-full-90,x01-detail,dim-blur,remaining1,integer,1:100,100,0.8776,,missing
+mlkit-elements-full-90,x01-detail,dim-blur,player2,player,2,SPIELER 2,0.3984,,missing
+mlkit-elements-full-90,x01-detail,dim-blur,remaining2,integer,2:98,98,0.9199,,missing
+mlkit-elements-full-90,x01-detail,dim-blur,player3,player,3,SPIELER3,0.582,,missing
+mlkit-elements-full-90,x01-detail,dim-blur,remaining3,integer,3:119,119,0.901,,missing
+mlkit-elements-full-90,x01-detail,dim-blur,player4,player,4,SPIELER 4,0.6289,,missing
+mlkit-elements-full-90,x01-detail,dim-blur,remaining4,integer,4:0,0,0.3867,,missing
+mlkit-elements-full-90,x01-detail,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.7324,,missing
+mlkit-elements-full-90,x01-detail,rectified-skew,round,round,3,Runde: 3,0.8535,,missing
+mlkit-elements-full-90,x01-detail,rectified-skew,active,player,4,SPIELER4,0.8398,,missing
+mlkit-elements-full-90,x01-detail,rectified-skew,PPD,decimal,4:37.6,PPD: 37.6,0.8438,,missing
+mlkit-elements-full-90,x01-detail,rectified-skew,AVG,decimal,4:100.3,AVG. 100.3,0.6875,,missing
+mlkit-elements-full-90,x01-detail,rectified-skew,player1,player,1,SPIELER 1,0.8376,,missing
+mlkit-elements-full-90,x01-detail,rectified-skew,remaining1,integer,1:100,100,0.9076,,missing
+mlkit-elements-full-90,x01-detail,rectified-skew,player2,player,2,SPIELER 2,0.793,,missing
+mlkit-elements-full-90,x01-detail,rectified-skew,remaining2,integer,2:98,98,0.8789,,missing
+mlkit-elements-full-90,x01-detail,rectified-skew,player3,player,3,SPIELER 3,0.8281,,missing
+mlkit-elements-full-90,x01-detail,rectified-skew,remaining3,integer,3:119,119,0.8906,,missing
+mlkit-elements-full-90,x01-detail,rectified-skew,player4,player,4,SPIELER 4,0.8192,,missing
+mlkit-elements-full-90,x01-detail,rectified-skew,remaining4,integer,4:0,0,0.4727,,missing
+mlkit-elements-full-90,cricket-rank,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8521,,missing
+mlkit-elements-full-90,cricket-rank,original,round,round,3/25,Runde: 3/25,0.8867,,missing
+mlkit-elements-full-90,cricket-rank,original,rank1,rank,1:4,1. SPIELER 4,0.7656,,missing
+mlkit-elements-full-90,cricket-rank,original,rank2,rank,2:2,2. SPIELER 2,0.8449,,missing
+mlkit-elements-full-90,cricket-rank,original,rank3,rank,3:1,3. SPIELER 1,0.7383,,missing
+mlkit-elements-full-90,cricket-rank,original,rank4,rank,4:3,4SPIELERS,0.6241,,missing
+mlkit-elements-full-90,cricket-rank,dim-blur,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden),0.5898,,missing
+mlkit-elements-full-90,cricket-rank,dim-blur,round,round,3/25,Runde: 3/25,0.5967,,missing
+mlkit-elements-full-90,cricket-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.8471,,missing
+mlkit-elements-full-90,cricket-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.8184,,missing
+mlkit-elements-full-90,cricket-rank,dim-blur,rank3,rank,3:1,,0,,missing
+mlkit-elements-full-90,cricket-rank,dim-blur,rank4,rank,4:3,49E,0.3672,,missing
+mlkit-elements-full-90,cricket-rank,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8105,,missing
+mlkit-elements-full-90,cricket-rank,rectified-skew,round,round,3/25,Runde: 3/25,0.8555,,missing
+mlkit-elements-full-90,cricket-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.7645,,missing
+mlkit-elements-full-90,cricket-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8633,,missing
+mlkit-elements-full-90,cricket-rank,rectified-skew,rank3,rank,3:1,3. SPIELER 1,0.7773,,missing
+mlkit-elements-full-90,cricket-rank,rectified-skew,rank4,rank,4:3,4SPIELERg,0.6137,,missing
+mlkit-elements-full-90,cricket-detail,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8286,,missing
+mlkit-elements-full-90,cricket-detail,original,round,round,3/25,Runde: 3/25,0.8939,,missing
+mlkit-elements-full-90,cricket-detail,original,player1,player,1,SPIELER1,0.7656,,missing
+mlkit-elements-full-90,cricket-detail,original,MPR1,decimal,1:3.00,3.00 MpR,0.5977,,missing
+mlkit-elements-full-90,cricket-detail,original,player2,player,2,SPIELER2,0.8306,,missing
+mlkit-elements-full-90,cricket-detail,original,MPR2,decimal,2:5.33,5.33 M.p.R,0.7984,,missing
+mlkit-elements-full-90,cricket-detail,original,player3,player,3,SPIELER3,0.8369,,missing
+mlkit-elements-full-90,cricket-detail,original,MPR3,decimal,3:4.33,4.33 M.p.R,0.7945,,missing
+mlkit-elements-full-90,cricket-detail,original,player4,player,4,ISPIELER 4,0.7285,,missing
+mlkit-elements-full-90,cricket-detail,original,MPR4,decimal,4:7.00,7.00 M.p.R,0.7328,,missing
+mlkit-elements-full-90,cricket-detail,dim-blur,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden),0.6401,,missing
+mlkit-elements-full-90,cricket-detail,dim-blur,round,round,3/25,Runde: 3v25,0.4111,,missing
+mlkit-elements-full-90,cricket-detail,dim-blur,player1,player,1,SPIELER1,0.8037,,missing
+mlkit-elements-full-90,cricket-detail,dim-blur,MPR1,decimal,1:3.00,3.00 Mp.R,0.7246,,missing
+mlkit-elements-full-90,cricket-detail,dim-blur,player2,player,2,SPIELER 2,0.8443,,missing
+mlkit-elements-full-90,cricket-detail,dim-blur,MPR2,decimal,2:5.33,5.33 Mp.R,0.7197,,missing
+mlkit-elements-full-90,cricket-detail,dim-blur,player3,player,3,SPIELER3,0.8066,,missing
+mlkit-elements-full-90,cricket-detail,dim-blur,MPR3,decimal,3:4.33,4.33 Mp.R,0.7256,,missing
+mlkit-elements-full-90,cricket-detail,dim-blur,player4,player,4,SPIELER 4,0.8549,,missing
+mlkit-elements-full-90,cricket-detail,dim-blur,MPR4,decimal,4:7.00,7.00 Mp.R,0.7256,,missing
+mlkit-elements-full-90,cricket-detail,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8335,,missing
+mlkit-elements-full-90,cricket-detail,rectified-skew,round,round,3/25,Runde: 3/25,0.8952,,missing
+mlkit-elements-full-90,cricket-detail,rectified-skew,player1,player,1,SPIELER 1,0.7422,,missing
+mlkit-elements-full-90,cricket-detail,rectified-skew,MPR1,decimal,1:3.00,300 M.pR,0.5635,,missing
+mlkit-elements-full-90,cricket-detail,rectified-skew,player2,player,2,SPIELER 2,0.832,,missing
+mlkit-elements-full-90,cricket-detail,rectified-skew,MPR2,decimal,2:5.33,5.33 M.p.R,0.7828,,missing
+mlkit-elements-full-90,cricket-detail,rectified-skew,player3,player,3,SPIELER3,0.8198,,missing
+mlkit-elements-full-90,cricket-detail,rectified-skew,MPR3,decimal,3:4.33,4.33 M.p.R,0.7992,,missing
+mlkit-elements-full-90,cricket-detail,rectified-skew,player4,player,4,iSPIELER 4,0.7422,,missing
+mlkit-elements-full-90,cricket-detail,rectified-skew,MPR4,decimal,4:7.00,7.00 M.p.R,0.7922,,missing
+mlkit-elements-crop,x01-rank,original,game,game,301 DOUBLE IN,301 Double In,0.7832,301 DOUBLE IN,correct
+mlkit-elements-crop,x01-rank,original,round,round,3,Runde: 3,0.8574,3,correct
+mlkit-elements-crop,x01-rank,original,rank1,rank,1:4,1. SPIELER 4,0.8086,1:4,correct
+mlkit-elements-crop,x01-rank,original,rank2,rank,2:2,2. SPIELER 2,0.7031,2:2,correct
+mlkit-elements-crop,x01-rank,original,rank3,rank,3:1,3. SPIELER 1,0.8064,3:1,correct
+mlkit-elements-crop,x01-rank,original,rank4,rank,4:3,4 SPIELER3,0.7017,4:3,correct
+mlkit-elements-crop,x01-rank,dim-blur,game,game,301 DOUBLE IN,301 Double in,0.5293,301 DOUBLE IN,correct
+mlkit-elements-crop,x01-rank,dim-blur,round,round,3,Runde: 3,0.7695,3,correct
+mlkit-elements-crop,x01-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.6055,1:4,correct
+mlkit-elements-crop,x01-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.7617,2:2,correct
+mlkit-elements-crop,x01-rank,dim-blur,rank3,rank,3:1,a sPIRLER1,0.2148,,missing
+mlkit-elements-crop,x01-rank,dim-blur,rank4,rank,4:3,4SPELER,0.5385,,missing
+mlkit-elements-crop,x01-rank,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.6543,301 DOUBLE IN,correct
+mlkit-elements-crop,x01-rank,rectified-skew,round,round,3,Runde: 3,0.8711,3,correct
+mlkit-elements-crop,x01-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.7715,1:4,correct
+mlkit-elements-crop,x01-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8242,2:2,correct
+mlkit-elements-crop,x01-rank,rectified-skew,rank3,rank,3:1,3. SPIELER1,0.835,3:1,correct
+mlkit-elements-crop,x01-rank,rectified-skew,rank4,rank,4:3,4SPIELER8,0.6814,4:8,wrong
+mlkit-elements-crop,x01-detail,original,game,game,301 DOUBLE IN,301 Double In,0.7832,301 DOUBLE IN,correct
+mlkit-elements-crop,x01-detail,original,round,round,3,Runde: 3,0.8574,3,correct
+mlkit-elements-crop,x01-detail,original,active,player,4,SPIELER4,0.8379,4,correct
+mlkit-elements-crop,x01-detail,original,PPD,decimal,4:37.6,PPD: 37.6,0.8525,4:37.6,correct
+mlkit-elements-crop,x01-detail,original,AVG,decimal,4:100.3,AVG. 100.3,0.7021,,missing
+mlkit-elements-crop,x01-detail,original,player1,player,1,SPIELER1,0.8022,1,correct
+mlkit-elements-crop,x01-detail,original,remaining1,integer,1:100,100,0.8815,1:100,correct
+mlkit-elements-crop,x01-detail,original,player2,player,2,SPIELER 2,0.8555,2,correct
+mlkit-elements-crop,x01-detail,original,remaining2,integer,2:98,98,0.877,2:98,correct
+mlkit-elements-crop,x01-detail,original,player3,player,3,SPIELER 3,0.8348,3,correct
+mlkit-elements-crop,x01-detail,original,remaining3,integer,3:119,119,0.9193,3:119,correct
+mlkit-elements-crop,x01-detail,original,player4,player,4,SPIELER4,0.8506,4,correct
+mlkit-elements-crop,x01-detail,original,remaining4,integer,4:0,,0,,missing
+mlkit-elements-crop,x01-detail,dim-blur,game,game,301 DOUBLE IN,301 Double in,0.5293,301 DOUBLE IN,correct
+mlkit-elements-crop,x01-detail,dim-blur,round,round,3,Runde: 3,0.7695,3,correct
+mlkit-elements-crop,x01-detail,dim-blur,active,player,4,SPIELER4,0.8618,4,correct
+mlkit-elements-crop,x01-detail,dim-blur,PPD,decimal,4:37.6,PPD: 37.6,0.8291,4:37.6,correct
+mlkit-elements-crop,x01-detail,dim-blur,AVG,decimal,4:100.3,AVG. 100.3,0.7627,,missing
+mlkit-elements-crop,x01-detail,dim-blur,player1,player,1,SPIELER 1,0.375,1,correct
+mlkit-elements-crop,x01-detail,dim-blur,remaining1,integer,1:100,100,0.888,1:100,correct
+mlkit-elements-crop,x01-detail,dim-blur,player2,player,2,SPIELER 2,0.745,2,correct
+mlkit-elements-crop,x01-detail,dim-blur,remaining2,integer,2:98,98,0.918,2:98,correct
+mlkit-elements-crop,x01-detail,dim-blur,player3,player,3,SPIELER3,0.5698,3,correct
+mlkit-elements-crop,x01-detail,dim-blur,remaining3,integer,3:119,119,0.9036,3:119,correct
+mlkit-elements-crop,x01-detail,dim-blur,player4,player,4,SPIELER 4,0.6735,4,correct
+mlkit-elements-crop,x01-detail,dim-blur,remaining4,integer,4:0,|10,0.3385,,missing
+mlkit-elements-crop,x01-detail,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.6543,301 DOUBLE IN,correct
+mlkit-elements-crop,x01-detail,rectified-skew,round,round,3,Runde: 3,0.8711,3,correct
+mlkit-elements-crop,x01-detail,rectified-skew,active,player,4,SPIELER 4,0.8214,4,correct
+mlkit-elements-crop,x01-detail,rectified-skew,PPD,decimal,4:37.6,PPD: 37.6,0.8408,4:37.6,correct
+mlkit-elements-crop,x01-detail,rectified-skew,AVG,decimal,4:100.3,AVG. 100.3,0.7432,,missing
+mlkit-elements-crop,x01-detail,rectified-skew,player1,player,1,SPIELER 1,0.625,1,correct
+mlkit-elements-crop,x01-detail,rectified-skew,remaining1,integer,1:100,100,0.9193,1:100,correct
+mlkit-elements-crop,x01-detail,rectified-skew,player2,player,2,SPIELER 2,0.8555,2,correct
+mlkit-elements-crop,x01-detail,rectified-skew,remaining2,integer,2:98,98,0.9062,2:98,correct
+mlkit-elements-crop,x01-detail,rectified-skew,player3,player,3,SPIELER3,0.8354,3,correct
+mlkit-elements-crop,x01-detail,rectified-skew,remaining3,integer,3:119,119,0.8945,3:119,correct
+mlkit-elements-crop,x01-detail,rectified-skew,player4,player,4,SPIELER 4,0.8398,4,correct
+mlkit-elements-crop,x01-detail,rectified-skew,remaining4,integer,4:0,,0,,missing
+mlkit-elements-crop,cricket-rank,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8623,CRICKET (25 RUNDEN),correct
+mlkit-elements-crop,cricket-rank,original,round,round,3/25,Runde: 3/25,0.8665,3/25,correct
+mlkit-elements-crop,cricket-rank,original,rank1,rank,1:4,1. SPIELER 4,0.8086,1:4,correct
+mlkit-elements-crop,cricket-rank,original,rank2,rank,2:2,2. SPIELER 2,0.7031,2:2,correct
+mlkit-elements-crop,cricket-rank,original,rank3,rank,3:1,3. SPIELER 1,0.8064,3:1,correct
+mlkit-elements-crop,cricket-rank,original,rank4,rank,4:3,4 SPIELER3,0.7017,4:3,correct
+mlkit-elements-crop,cricket-rank,dim-blur,game,game,CRICKET (25 RUNDEN),Cicket (25 Runden):,0.6152,,missing
+mlkit-elements-crop,cricket-rank,dim-blur,round,round,3/25,Runde: 32s,0.4779,,missing
+mlkit-elements-crop,cricket-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.6055,1:4,correct
+mlkit-elements-crop,cricket-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.7617,2:2,correct
+mlkit-elements-crop,cricket-rank,dim-blur,rank3,rank,3:1,a sPIRLER1,0.2148,,missing
+mlkit-elements-crop,cricket-rank,dim-blur,rank4,rank,4:3,4SPELER,0.5385,,missing
+mlkit-elements-crop,cricket-rank,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8387,CRICKET (25 RUNDEN),correct
+mlkit-elements-crop,cricket-rank,rectified-skew,round,round,3/25,Runde: 3/25,0.8743,3/25,correct
+mlkit-elements-crop,cricket-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.7715,1:4,correct
+mlkit-elements-crop,cricket-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8242,2:2,correct
+mlkit-elements-crop,cricket-rank,rectified-skew,rank3,rank,3:1,3. SPIELER1,0.835,3:1,correct
+mlkit-elements-crop,cricket-rank,rectified-skew,rank4,rank,4:3,4SPIELER8,0.6814,4:8,wrong
+mlkit-elements-crop,cricket-detail,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8232,CRICKET (25 RUNDEN),correct
+mlkit-elements-crop,cricket-detail,original,round,round,3/25,Runde: 3/25,0.8665,3/25,correct
+mlkit-elements-crop,cricket-detail,original,player1,player,1,SPIELER1,0.8179,1,correct
+mlkit-elements-crop,cricket-detail,original,MPR1,decimal,1:3.00,3.00 M.p.R,0.7805,1:3.00,correct
+mlkit-elements-crop,cricket-detail,original,player2,player,2,SPIELER2,0.8071,2,correct
+mlkit-elements-crop,cricket-detail,original,MPR2,decimal,2:5.33,5.33 M.p.R,0.7844,2:5.33,correct
+mlkit-elements-crop,cricket-detail,original,player3,player,3,SPIELER3,0.8271,3,correct
+mlkit-elements-crop,cricket-detail,original,MPR3,decimal,3:4.33,4.33 M.p.R,0.7414,3:4.33,correct
+mlkit-elements-crop,cricket-detail,original,player4,player,4,SPIELER4,0.8438,4,correct
+mlkit-elements-crop,cricket-detail,original,MPR4,decimal,4:7.00,|7.00 M.p.R,0.6984,,missing
+mlkit-elements-crop,cricket-detail,dim-blur,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden),0.5703,CRICKET (25 RUNDEN),correct
+mlkit-elements-crop,cricket-detail,dim-blur,round,round,3/25,Runde: 32s,0.4779,,missing
+mlkit-elements-crop,cricket-detail,dim-blur,player1,player,1,SPIELER 1,0.8516,1,correct
+mlkit-elements-crop,cricket-detail,dim-blur,MPR1,decimal,1:3.00,3.00 Mp.R,0.7031,1:3.00,correct
+mlkit-elements-crop,cricket-detail,dim-blur,player2,player,2,SPIELER2,0.8369,2,correct
+mlkit-elements-crop,cricket-detail,dim-blur,MPR2,decimal,2:5.33,5.33 Mp.R,0.6816,2:5.33,correct
+mlkit-elements-crop,cricket-detail,dim-blur,player3,player,3,SPIELER 3,0.8421,3,correct
+mlkit-elements-crop,cricket-detail,dim-blur,MPR3,decimal,3:4.33,4.33 Mp.R,0.7422,3:4.33,correct
+mlkit-elements-crop,cricket-detail,dim-blur,player4,player,4,SPIELER 4,0.8443,4,correct
+mlkit-elements-crop,cricket-detail,dim-blur,MPR4,decimal,4:7.00,7.00 Mp.R,0.7549,4:7.00,correct
+mlkit-elements-crop,cricket-detail,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8142,CRICKET (25 RUNDEN),correct
+mlkit-elements-crop,cricket-detail,rectified-skew,round,round,3/25,Runde: 3/25,0.8743,3/25,correct
+mlkit-elements-crop,cricket-detail,rectified-skew,player1,player,1,SPIELER1,0.8008,1,correct
+mlkit-elements-crop,cricket-detail,rectified-skew,MPR1,decimal,1:3.00,3.00 M.p.R,0.6438,1:3.00,correct
+mlkit-elements-crop,cricket-detail,rectified-skew,player2,player,2,SPIELER 2,0.8594,2,correct
+mlkit-elements-crop,cricket-detail,rectified-skew,MPR2,decimal,2:5.33,5.33 M.p.R,0.7633,2:5.33,correct
+mlkit-elements-crop,cricket-detail,rectified-skew,player3,player,3,SPIELER 3,0.7227,3,correct
+mlkit-elements-crop,cricket-detail,rectified-skew,MPR3,decimal,3:4.33,4.33 M.p.R,0.7453,3:4.33,correct
+mlkit-elements-crop,cricket-detail,rectified-skew,player4,player,4,|SPIELER4,0.7878,,missing
+mlkit-elements-crop,cricket-detail,rectified-skew,MPR4,decimal,4:7.00,7.00 M.p.R,0.7,,missing
+mlkit-elements-crop-90,x01-rank,original,game,game,301 DOUBLE IN,301 Double In,0.7832,,missing
+mlkit-elements-crop-90,x01-rank,original,round,round,3,Runde: 3,0.8574,,missing
+mlkit-elements-crop-90,x01-rank,original,rank1,rank,1:4,1. SPIELER 4,0.8086,,missing
+mlkit-elements-crop-90,x01-rank,original,rank2,rank,2:2,2. SPIELER 2,0.7031,,missing
+mlkit-elements-crop-90,x01-rank,original,rank3,rank,3:1,3. SPIELER 1,0.8064,,missing
+mlkit-elements-crop-90,x01-rank,original,rank4,rank,4:3,4 SPIELER3,0.7017,,missing
+mlkit-elements-crop-90,x01-rank,dim-blur,game,game,301 DOUBLE IN,301 Double in,0.5293,,missing
+mlkit-elements-crop-90,x01-rank,dim-blur,round,round,3,Runde: 3,0.7695,,missing
+mlkit-elements-crop-90,x01-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.6055,,missing
+mlkit-elements-crop-90,x01-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.7617,,missing
+mlkit-elements-crop-90,x01-rank,dim-blur,rank3,rank,3:1,a sPIRLER1,0.2148,,missing
+mlkit-elements-crop-90,x01-rank,dim-blur,rank4,rank,4:3,4SPELER,0.5385,,missing
+mlkit-elements-crop-90,x01-rank,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.6543,,missing
+mlkit-elements-crop-90,x01-rank,rectified-skew,round,round,3,Runde: 3,0.8711,,missing
+mlkit-elements-crop-90,x01-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.7715,,missing
+mlkit-elements-crop-90,x01-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8242,,missing
+mlkit-elements-crop-90,x01-rank,rectified-skew,rank3,rank,3:1,3. SPIELER1,0.835,,missing
+mlkit-elements-crop-90,x01-rank,rectified-skew,rank4,rank,4:3,4SPIELER8,0.6814,,missing
+mlkit-elements-crop-90,x01-detail,original,game,game,301 DOUBLE IN,301 Double In,0.7832,,missing
+mlkit-elements-crop-90,x01-detail,original,round,round,3,Runde: 3,0.8574,,missing
+mlkit-elements-crop-90,x01-detail,original,active,player,4,SPIELER4,0.8379,,missing
+mlkit-elements-crop-90,x01-detail,original,PPD,decimal,4:37.6,PPD: 37.6,0.8525,,missing
+mlkit-elements-crop-90,x01-detail,original,AVG,decimal,4:100.3,AVG. 100.3,0.7021,,missing
+mlkit-elements-crop-90,x01-detail,original,player1,player,1,SPIELER1,0.8022,,missing
+mlkit-elements-crop-90,x01-detail,original,remaining1,integer,1:100,100,0.8815,,missing
+mlkit-elements-crop-90,x01-detail,original,player2,player,2,SPIELER 2,0.8555,,missing
+mlkit-elements-crop-90,x01-detail,original,remaining2,integer,2:98,98,0.877,,missing
+mlkit-elements-crop-90,x01-detail,original,player3,player,3,SPIELER 3,0.8348,,missing
+mlkit-elements-crop-90,x01-detail,original,remaining3,integer,3:119,119,0.9193,,missing
+mlkit-elements-crop-90,x01-detail,original,player4,player,4,SPIELER4,0.8506,,missing
+mlkit-elements-crop-90,x01-detail,original,remaining4,integer,4:0,,0,,missing
+mlkit-elements-crop-90,x01-detail,dim-blur,game,game,301 DOUBLE IN,301 Double in,0.5293,,missing
+mlkit-elements-crop-90,x01-detail,dim-blur,round,round,3,Runde: 3,0.7695,,missing
+mlkit-elements-crop-90,x01-detail,dim-blur,active,player,4,SPIELER4,0.8618,,missing
+mlkit-elements-crop-90,x01-detail,dim-blur,PPD,decimal,4:37.6,PPD: 37.6,0.8291,,missing
+mlkit-elements-crop-90,x01-detail,dim-blur,AVG,decimal,4:100.3,AVG. 100.3,0.7627,,missing
+mlkit-elements-crop-90,x01-detail,dim-blur,player1,player,1,SPIELER 1,0.375,,missing
+mlkit-elements-crop-90,x01-detail,dim-blur,remaining1,integer,1:100,100,0.888,,missing
+mlkit-elements-crop-90,x01-detail,dim-blur,player2,player,2,SPIELER 2,0.745,,missing
+mlkit-elements-crop-90,x01-detail,dim-blur,remaining2,integer,2:98,98,0.918,,missing
+mlkit-elements-crop-90,x01-detail,dim-blur,player3,player,3,SPIELER3,0.5698,,missing
+mlkit-elements-crop-90,x01-detail,dim-blur,remaining3,integer,3:119,119,0.9036,,missing
+mlkit-elements-crop-90,x01-detail,dim-blur,player4,player,4,SPIELER 4,0.6735,,missing
+mlkit-elements-crop-90,x01-detail,dim-blur,remaining4,integer,4:0,|10,0.3385,,missing
+mlkit-elements-crop-90,x01-detail,rectified-skew,game,game,301 DOUBLE IN,301 Double In,0.6543,,missing
+mlkit-elements-crop-90,x01-detail,rectified-skew,round,round,3,Runde: 3,0.8711,,missing
+mlkit-elements-crop-90,x01-detail,rectified-skew,active,player,4,SPIELER 4,0.8214,,missing
+mlkit-elements-crop-90,x01-detail,rectified-skew,PPD,decimal,4:37.6,PPD: 37.6,0.8408,,missing
+mlkit-elements-crop-90,x01-detail,rectified-skew,AVG,decimal,4:100.3,AVG. 100.3,0.7432,,missing
+mlkit-elements-crop-90,x01-detail,rectified-skew,player1,player,1,SPIELER 1,0.625,,missing
+mlkit-elements-crop-90,x01-detail,rectified-skew,remaining1,integer,1:100,100,0.9193,,missing
+mlkit-elements-crop-90,x01-detail,rectified-skew,player2,player,2,SPIELER 2,0.8555,,missing
+mlkit-elements-crop-90,x01-detail,rectified-skew,remaining2,integer,2:98,98,0.9062,,missing
+mlkit-elements-crop-90,x01-detail,rectified-skew,player3,player,3,SPIELER3,0.8354,,missing
+mlkit-elements-crop-90,x01-detail,rectified-skew,remaining3,integer,3:119,119,0.8945,,missing
+mlkit-elements-crop-90,x01-detail,rectified-skew,player4,player,4,SPIELER 4,0.8398,,missing
+mlkit-elements-crop-90,x01-detail,rectified-skew,remaining4,integer,4:0,,0,,missing
+mlkit-elements-crop-90,cricket-rank,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8623,,missing
+mlkit-elements-crop-90,cricket-rank,original,round,round,3/25,Runde: 3/25,0.8665,,missing
+mlkit-elements-crop-90,cricket-rank,original,rank1,rank,1:4,1. SPIELER 4,0.8086,,missing
+mlkit-elements-crop-90,cricket-rank,original,rank2,rank,2:2,2. SPIELER 2,0.7031,,missing
+mlkit-elements-crop-90,cricket-rank,original,rank3,rank,3:1,3. SPIELER 1,0.8064,,missing
+mlkit-elements-crop-90,cricket-rank,original,rank4,rank,4:3,4 SPIELER3,0.7017,,missing
+mlkit-elements-crop-90,cricket-rank,dim-blur,game,game,CRICKET (25 RUNDEN),Cicket (25 Runden):,0.6152,,missing
+mlkit-elements-crop-90,cricket-rank,dim-blur,round,round,3/25,Runde: 32s,0.4779,,missing
+mlkit-elements-crop-90,cricket-rank,dim-blur,rank1,rank,1:4,1. SPIELER 4,0.6055,,missing
+mlkit-elements-crop-90,cricket-rank,dim-blur,rank2,rank,2:2,2. SPIELER 2,0.7617,,missing
+mlkit-elements-crop-90,cricket-rank,dim-blur,rank3,rank,3:1,a sPIRLER1,0.2148,,missing
+mlkit-elements-crop-90,cricket-rank,dim-blur,rank4,rank,4:3,4SPELER,0.5385,,missing
+mlkit-elements-crop-90,cricket-rank,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8387,,missing
+mlkit-elements-crop-90,cricket-rank,rectified-skew,round,round,3/25,Runde: 3/25,0.8743,,missing
+mlkit-elements-crop-90,cricket-rank,rectified-skew,rank1,rank,1:4,1. SPIELER 4,0.7715,,missing
+mlkit-elements-crop-90,cricket-rank,rectified-skew,rank2,rank,2:2,2. SPIELER 2,0.8242,,missing
+mlkit-elements-crop-90,cricket-rank,rectified-skew,rank3,rank,3:1,3. SPIELER1,0.835,,missing
+mlkit-elements-crop-90,cricket-rank,rectified-skew,rank4,rank,4:3,4SPIELER8,0.6814,,missing
+mlkit-elements-crop-90,cricket-detail,original,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8232,,missing
+mlkit-elements-crop-90,cricket-detail,original,round,round,3/25,Runde: 3/25,0.8665,,missing
+mlkit-elements-crop-90,cricket-detail,original,player1,player,1,SPIELER1,0.8179,,missing
+mlkit-elements-crop-90,cricket-detail,original,MPR1,decimal,1:3.00,3.00 M.p.R,0.7805,,missing
+mlkit-elements-crop-90,cricket-detail,original,player2,player,2,SPIELER2,0.8071,,missing
+mlkit-elements-crop-90,cricket-detail,original,MPR2,decimal,2:5.33,5.33 M.p.R,0.7844,,missing
+mlkit-elements-crop-90,cricket-detail,original,player3,player,3,SPIELER3,0.8271,,missing
+mlkit-elements-crop-90,cricket-detail,original,MPR3,decimal,3:4.33,4.33 M.p.R,0.7414,,missing
+mlkit-elements-crop-90,cricket-detail,original,player4,player,4,SPIELER4,0.8438,,missing
+mlkit-elements-crop-90,cricket-detail,original,MPR4,decimal,4:7.00,|7.00 M.p.R,0.6984,,missing
+mlkit-elements-crop-90,cricket-detail,dim-blur,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden),0.5703,,missing
+mlkit-elements-crop-90,cricket-detail,dim-blur,round,round,3/25,Runde: 32s,0.4779,,missing
+mlkit-elements-crop-90,cricket-detail,dim-blur,player1,player,1,SPIELER 1,0.8516,,missing
+mlkit-elements-crop-90,cricket-detail,dim-blur,MPR1,decimal,1:3.00,3.00 Mp.R,0.7031,,missing
+mlkit-elements-crop-90,cricket-detail,dim-blur,player2,player,2,SPIELER2,0.8369,,missing
+mlkit-elements-crop-90,cricket-detail,dim-blur,MPR2,decimal,2:5.33,5.33 Mp.R,0.6816,,missing
+mlkit-elements-crop-90,cricket-detail,dim-blur,player3,player,3,SPIELER 3,0.8421,,missing
+mlkit-elements-crop-90,cricket-detail,dim-blur,MPR3,decimal,3:4.33,4.33 Mp.R,0.7422,,missing
+mlkit-elements-crop-90,cricket-detail,dim-blur,player4,player,4,SPIELER 4,0.8443,,missing
+mlkit-elements-crop-90,cricket-detail,dim-blur,MPR4,decimal,4:7.00,7.00 Mp.R,0.7549,,missing
+mlkit-elements-crop-90,cricket-detail,rectified-skew,game,game,CRICKET (25 RUNDEN),Cricket (25 Runden):,0.8142,,missing
+mlkit-elements-crop-90,cricket-detail,rectified-skew,round,round,3/25,Runde: 3/25,0.8743,,missing
+mlkit-elements-crop-90,cricket-detail,rectified-skew,player1,player,1,SPIELER1,0.8008,,missing
+mlkit-elements-crop-90,cricket-detail,rectified-skew,MPR1,decimal,1:3.00,3.00 M.p.R,0.6438,,missing
+mlkit-elements-crop-90,cricket-detail,rectified-skew,player2,player,2,SPIELER 2,0.8594,,missing
+mlkit-elements-crop-90,cricket-detail,rectified-skew,MPR2,decimal,2:5.33,5.33 M.p.R,0.7633,,missing
+mlkit-elements-crop-90,cricket-detail,rectified-skew,player3,player,3,SPIELER 3,0.7227,,missing
+mlkit-elements-crop-90,cricket-detail,rectified-skew,MPR3,decimal,3:4.33,4.33 M.p.R,0.7453,,missing
+mlkit-elements-crop-90,cricket-detail,rectified-skew,player4,player,4,|SPIELER4,0.7878,,missing
+mlkit-elements-crop-90,cricket-detail,rectified-skew,MPR4,decimal,4:7.00,7.00 M.p.R,0.7,,missing
