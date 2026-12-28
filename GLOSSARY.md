@@ -15,3 +15,6 @@ Die Leistungskennzahlen und das Spielergebnis eines einzelnen Spielers zu einer 
 
 **Ergebniseintrag**:
 Die erfasste **Spielerstatistik** einer **Partie**, die einem **Spielerprofil** zugeordnet ist.
+
+**Anzeigeformat**:
+Die konkrete Anordnung und Darstellung der Spielstatistiken auf einem Automatenbildschirm für eine Spielvariante.
