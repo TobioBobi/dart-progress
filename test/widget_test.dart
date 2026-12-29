@@ -63,11 +63,11 @@ Future<void> reveal(
 
 Future<void> enter(
   WidgetTester tester,
-  String label,
+  EntryField field,
   String value, {
   double delta = 250,
 }) async {
-  final finder = find.byKey(Key(label));
+  final finder = find.byKey(ValueKey(field));
   await reveal(tester, finder, delta: delta);
   await tester.enterText(finder, value);
   await tester.pumpAndSettle();
@@ -107,8 +107,8 @@ void main() {
     for (var i = 0; i < 2; i++) {
       await openCapture(tester);
       expect(find.text('29.12.2026, 18:30'), findsOneWidget);
-      await enter(tester, 'PPD', '12,5');
-      await enter(tester, 'Restpunkte', '0');
+      await enter(tester, EntryField.ppd, '12,5');
+      await enter(tester, EntryField.remaining, '0');
       await save(tester);
       expect(find.text('Partie gespeichert'), findsOneWidget);
     }
@@ -130,7 +130,7 @@ void main() {
     final repository = MemoryRepository();
     await start(tester, repository);
     await openCapture(tester);
-    await enter(tester, 'Restpunkte', '-1');
+    await enter(tester, EntryField.remaining, '-1');
     await save(tester);
     expect(repository.entries, isEmpty);
     expect(find.textContaining('nicht negative Zahl'), findsWidgets);
@@ -138,7 +138,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Weiter erfassen'));
     await tester.pumpAndSettle();
-    await reveal(tester, find.byKey(const Key('Restpunkte')), delta: -250);
+    await reveal(
+      tester,
+      find.byKey(const ValueKey(EntryField.remaining)),
+      delta: -250,
+    );
     expect(find.text('-1'), findsOneWidget);
     await tester.tap(find.byTooltip('Abbrechen'));
     await tester.pumpAndSettle();
@@ -154,7 +158,7 @@ void main() {
       final repository = MemoryRepository()..fail = true;
       await start(tester, repository);
       await openCapture(tester);
-      await enter(tester, 'AVG', '50');
+      await enter(tester, EntryField.avg, '50');
       await save(tester);
       expect(find.textContaining('Speichern fehlgeschlagen'), findsOneWidget);
       repository.fail = false;
@@ -181,10 +185,60 @@ void main() {
     final repository = MemoryRepository();
     await start(tester, repository);
     await openCapture(tester);
-    await enter(tester, 'PPD', '0');
+    await enter(tester, EntryField.ppd, '0');
     await save(tester);
     expect(repository.entries.single.ppd!.value, 0);
     expect(tester.takeException(), isNull);
   });
+  testWidgets('Partiedaten und Spielergebnis ohne Kennzahl erfassen', (
+    tester,
+  ) async {
+    final repository = MemoryRepository();
+    await start(tester, repository);
+    await openCapture(tester);
+    await tester.tap(find.text('29.12.2026, 18:30'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('28').last);
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    await enter(tester, EntryField.startPoints, '501');
+    for (final (label, selection) in [
+      ('Double In', 'Nein'),
+      ('Double Out', 'Ja'),
+    ]) {
+      final dropdown = find.byKey(ValueKey(label));
+      await reveal(tester, dropdown);
+      await tester.tap(dropdown);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(selection).last);
+      await tester.pumpAndSettle();
+    }
+    await enter(tester, EntryField.playerCount, '2');
+    await enter(tester, EntryField.placement, '1');
+    await enter(tester, EntryField.rounds, '8');
+    await enter(tester, EntryField.machineType, 'HB10');
+    final outcome = find.byKey(const ValueKey(EntryField.outcome));
+    await reveal(tester, outcome);
+    await tester.tap(outcome);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Gewonnen').last);
+    await tester.pumpAndSettle();
+    await save(tester);
+    final entry = repository.entries.single;
+    expect(entry.playedAt, DateTime(2026, 12, 28, 18, 30));
+    expect(entry.startPoints, 501);
+    expect(entry.doubleIn, isFalse);
+    expect(entry.doubleOut, isTrue);
+    expect(entry.playerCount, 2);
+    expect(entry.placement, 1);
+    expect(entry.rounds, 8);
+    expect(entry.machineType, 'HB10');
+    expect(entry.outcome, GameOutcome.won);
+    expect(entry.metrics.values.whereType<Metric>(), isEmpty);
+    await tester.tap(find.text('Spielhistorie'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Double In: Nein'), findsOneWidget);
+  });
 }
-

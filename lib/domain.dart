@@ -6,14 +6,37 @@ enum CaptureMethod { manual, photo }
 
 enum ValueOrigin { manual, recognized, corrected }
 
-enum MetricDefinition {
-  pointsPerDart('PPD', 'Punkte pro Dart'),
-  average('AVG', 'AVG laut Anzeige (Berechnungsgrundlage unbekannt)'),
-  remainingPoints('Restpunkte', 'Eigene verbleibende Punkte'),
-  marksPerRound('MPR', 'Marks pro Runde');
+enum EntryField {
+  startPoints,
+  playerCount,
+  placement,
+  rounds,
+  cricketRoundLimit,
+  ppd,
+  avg,
+  remaining,
+  mpr,
+  machineType,
+  outcome,
+}
 
-  const MetricDefinition(this.label, this.description);
-  final String label;
+enum MetricDefinition {
+  pointsPerDart(EntryField.ppd, GameMode.x01, 'Punkte pro Dart'),
+  average(
+    EntryField.avg,
+    GameMode.x01,
+    'AVG laut Anzeige (Berechnungsgrundlage unbekannt)',
+  ),
+  remainingPoints(
+    EntryField.remaining,
+    GameMode.x01,
+    'Eigene verbleibende Punkte',
+  ),
+  marksPerRound(EntryField.mpr, GameMode.cricket, 'Marks pro Runde');
+
+  const MetricDefinition(this.field, this.mode, this.description);
+  final EntryField field;
+  final GameMode mode;
   final String description;
 }
 
@@ -56,58 +79,56 @@ class ResultEntry {
   final CaptureMethod captureMethod;
   final Metric? ppd, avg, remaining, mpr;
 
-  Map<String, Metric?> get metrics => {
-    'PPD': ppd,
-    'AVG': avg,
-    'Restpunkte': remaining,
-    'MPR': mpr,
+  Map<MetricDefinition, Metric?> get metrics => {
+    MetricDefinition.pointsPerDart: ppd,
+    MetricDefinition.average: avg,
+    MetricDefinition.remainingPoints: remaining,
+    MetricDefinition.marksPerRound: mpr,
   };
 
-  Map<String, String> validate() {
-    final errors = <String, String>{};
+  Map<EntryField, String> validate() {
+    final errors = <EntryField, String>{};
     if (metrics.values.every((metric) => metric == null) &&
         outcome == GameOutcome.unknown) {
-      errors['Spielergebnis'] =
+      errors[EntryField.outcome] =
           'Mindestens eine Kennzahl oder ein Ergebnis erforderlich.';
     }
     for (final field in {
-      'Startpunktzahl': startPoints,
-      'Spieleranzahl': playerCount,
-      'Platzierung': placement,
-      'Rundenzahl': rounds,
-      'Rundenlimit': cricketRoundLimit,
+      EntryField.startPoints: startPoints,
+      EntryField.playerCount: playerCount,
+      EntryField.placement: placement,
+      EntryField.rounds: rounds,
+      EntryField.cricketRoundLimit: cricketRoundLimit,
     }.entries) {
       if (field.value != null && field.value! < 1) {
         errors[field.key] = 'Mindestens 1 eingeben.';
       }
     }
     if (placement != null && playerCount != null && placement! > playerCount!) {
-      errors['Platzierung'] = 'Platzierung liegt außerhalb der Spieleranzahl.';
+      errors[EntryField.placement] =
+          'Platzierung liegt außerhalb der Spieleranzahl.';
     }
     for (final field in metrics.entries) {
-      final value = field.value?.value;
-      if (value != null && (!value.isFinite || value < 0)) {
-        errors[field.key] = 'Eine gültige, nicht negative Zahl eingeben.';
+      final metric = field.value;
+      if (metric == null) continue;
+      if (!metric.value.isFinite || metric.value < 0) {
+        errors[field.key.field] = 'Eine gültige, nicht negative Zahl eingeben.';
       }
-      if (field.value != null && field.value!.definition.label != field.key) {
-        errors[field.key] = 'Kennzahlendefinition passt nicht zum Feld.';
+      if (metric.definition != field.key) {
+        errors[field.key.field] = 'Kennzahlendefinition passt nicht zum Feld.';
+      }
+      if (field.key.mode != mode) {
+        errors[field.key.field] = 'Kennzahl passt nicht zum Spielmodus.';
       }
     }
     if (ppd != null && ppd!.value > 60) {
-      errors['PPD'] = 'Maximal 60 Punkte pro Dart möglich.';
+      errors[EntryField.ppd] = 'Maximal 60 Punkte pro Dart möglich.';
     }
     if (remaining case final metric? when metric.value.isFinite) {
       if (metric.value.truncateToDouble() != metric.value ||
           (startPoints != null && metric.value > startPoints!)) {
-        errors['Restpunkte'] = 'Gültige Restpunktzahl eingeben.';
+        errors[EntryField.remaining] = 'Gültige Restpunktzahl eingeben.';
       }
-    }
-    if (mode == GameMode.x01 && mpr != null) {
-      errors['MPR'] = 'Nur für Cricket verfügbar.';
-    }
-    if (mode == GameMode.cricket &&
-        (ppd != null || avg != null || remaining != null)) {
-      errors['Spielmodus'] = 'X01-Kennzahlen sind nur für X01 verfügbar.';
     }
     return errors;
   }

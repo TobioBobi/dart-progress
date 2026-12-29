@@ -122,7 +122,7 @@ class ProgressDatabase extends _$ProgressDatabase implements ResultRepository {
       );
     }
     return rows.map((row) {
-      final v = byResult[row.id] ?? {};
+      final metricsForResult = byResult[row.id] ?? {};
       return ResultEntry(
         id: row.id,
         profileId: row.profileId,
@@ -138,10 +138,10 @@ class ProgressDatabase extends _$ProgressDatabase implements ResultRepository {
         outcome: row.outcome,
         captureMethod: row.captureMethod,
         machineType: row.machineType,
-        ppd: v[MetricDefinition.pointsPerDart],
-        avg: v[MetricDefinition.average],
-        remaining: v[MetricDefinition.remainingPoints],
-        mpr: v[MetricDefinition.marksPerRound],
+        ppd: metricsForResult[MetricDefinition.pointsPerDart],
+        avg: metricsForResult[MetricDefinition.average],
+        remaining: metricsForResult[MetricDefinition.remainingPoints],
+        mpr: metricsForResult[MetricDefinition.marksPerRound],
       );
     }).toList();
   });

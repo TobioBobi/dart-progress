@@ -11,6 +11,32 @@ void main() {
   runApp(DartProgressApp(repository: ProgressDatabase()));
 }
 
+extension EntryFieldLabel on EntryField {
+  String get label => switch (this) {
+    EntryField.startPoints => 'Startpunktzahl',
+    EntryField.playerCount => 'Spieleranzahl',
+    EntryField.placement => 'Platzierung',
+    EntryField.rounds => 'Rundenzahl',
+    EntryField.cricketRoundLimit => 'Rundenlimit',
+    EntryField.ppd => 'PPD',
+    EntryField.avg => 'AVG',
+    EntryField.remaining => 'Restpunkte',
+    EntryField.mpr => 'MPR',
+    EntryField.machineType => 'Automatentyp',
+    EntryField.outcome => 'Spielergebnis',
+  };
+}
+
+enum RuleChoice {
+  unknown(null, 'Unbekannt'),
+  yes(true, 'Ja'),
+  no(false, 'Nein');
+
+  const RuleChoice(this.value, this.label);
+  final bool? value;
+  final String label;
+}
+
 String dateLabel(DateTime date) =>
     DateFormat('dd.MM.yyyy, HH:mm', 'de_DE').format(date.toLocal());
 String numberLabel(num value) =>
@@ -24,8 +50,9 @@ String variantLabel(ResultEntry entry) => [
   entry.mode == GameMode.x01
       ? (entry.startPoints?.toString() ?? 'X01')
       : 'Cricket',
-  if (entry.doubleIn == true) 'Double In',
-  if (entry.doubleOut == true) 'Double Out',
+  if (entry.doubleIn != null) 'Double In: ${entry.doubleIn! ? 'Ja' : 'Nein'}',
+  if (entry.doubleOut != null)
+    'Double Out: ${entry.doubleOut! ? 'Ja' : 'Nein'}',
 ].join(' · ');
 
 class DartProgressApp extends StatelessWidget {
@@ -218,23 +245,23 @@ class CapturePage extends StatefulWidget {
 class _CapturePageState extends State<CapturePage> {
   final id = const Uuid().v4();
   final fields = {
-    for (final label in [
-      'Startpunktzahl',
-      'Spieleranzahl',
-      'Platzierung',
-      'Rundenzahl',
-      'PPD',
-      'AVG',
-      'Restpunkte',
-      'Automatentyp',
+    for (final field in [
+      EntryField.startPoints,
+      EntryField.playerCount,
+      EntryField.placement,
+      EntryField.rounds,
+      EntryField.ppd,
+      EntryField.avg,
+      EntryField.remaining,
+      EntryField.machineType,
     ])
-      label: TextEditingController(),
+      field: TextEditingController(),
   };
   late DateTime date = widget.date;
   bool? doubleIn, doubleOut;
   GameOutcome outcome = GameOutcome.unknown;
   bool saving = false, dirty = false, allowPop = false;
-  Map<String, String> errors = {};
+  Map<EntryField, String> errors = {};
   String? saveError;
 
   @override
@@ -299,52 +326,45 @@ class _CapturePageState extends State<CapturePage> {
 
   Future<void> save() async {
     if (saving) return;
-    final parseErrors = <String, String>{};
-    int? integer(String label) {
-      final text = fields[label]!.text.trim();
+    final parseErrors = <EntryField, String>{};
+    int? integer(EntryField field) {
+      final text = fields[field]!.text.trim();
       if (text.isEmpty) return null;
       final value = int.tryParse(text);
-      if (value == null) parseErrors[label] = 'Ganze Zahl eingeben.';
+      if (value == null) parseErrors[field] = 'Ganze Zahl eingeben.';
       return value;
     }
 
-    Metric? metric(
-      String label,
-      MetricDefinition definition, {
-      bool whole = false,
-    }) {
-      final text = fields[label]!.text.trim();
+    Metric? metric(MetricDefinition definition, {bool whole = false}) {
+      final field = definition.field;
+      final text = fields[field]!.text.trim();
       if (text.isEmpty) return null;
       final value = whole
-          ? integer(label)?.toDouble()
+          ? integer(field)?.toDouble()
           : double.tryParse(text.replaceAll(',', '.'));
       if (value == null) {
-        parseErrors[label] = 'Gültige Zahl eingeben.';
+        parseErrors[field] = 'Gültige Zahl eingeben.';
         return null;
       }
       return Metric(value, definition);
     }
 
-    final machine = fields['Automatentyp']!.text.trim();
+    final machine = fields[EntryField.machineType]!.text.trim();
     final entry = ResultEntry(
       id: id,
       profileId: widget.profileId,
       playedAt: date,
-      startPoints: integer('Startpunktzahl'),
-      playerCount: integer('Spieleranzahl'),
-      placement: integer('Platzierung'),
-      rounds: integer('Rundenzahl'),
+      startPoints: integer(EntryField.startPoints),
+      playerCount: integer(EntryField.playerCount),
+      placement: integer(EntryField.placement),
+      rounds: integer(EntryField.rounds),
       doubleIn: doubleIn,
       doubleOut: doubleOut,
       outcome: outcome,
       machineType: machine.isEmpty ? null : machine,
-      ppd: metric('PPD', MetricDefinition.pointsPerDart),
-      avg: metric('AVG', MetricDefinition.average),
-      remaining: metric(
-        'Restpunkte',
-        MetricDefinition.remainingPoints,
-        whole: true,
-      ),
+      ppd: metric(MetricDefinition.pointsPerDart),
+      avg: metric(MetricDefinition.average),
+      remaining: metric(MetricDefinition.remainingPoints, whole: true),
     );
     setState(() {
       errors = {...entry.validate(), ...parseErrors};
@@ -369,47 +389,72 @@ class _CapturePageState extends State<CapturePage> {
     }
   }
 
-  Widget field(
-    String label, {
-    bool decimal = false,
-    bool text = false,
-  }) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: TextField(
-      key: Key(label),
-      enabled: !saving,
-      controller: fields[label],
-      keyboardType: text
-          ? TextInputType.text
-          : TextInputType.numberWithOptions(decimal: decimal, signed: false),
-      decoration: InputDecoration(labelText: label, errorText: errors[label]),
-      onChanged: (_) => setState(() {
-        dirty = true;
-        errors.remove(label);
-      }),
-    ),
-  );
+  Widget field(EntryField field, {bool decimal = false, bool text = false}) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: TextField(
+          key: ValueKey(field),
+          enabled: !saving,
+          controller: fields[field],
+          keyboardType: text
+              ? TextInputType.text
+              : TextInputType.numberWithOptions(
+                  decimal: decimal,
+                  signed: false,
+                ),
+          decoration: InputDecoration(
+            labelText: field.label,
+            hintText: 'Unbekannt',
+            errorText: errors[field],
+          ),
+          onChanged: (_) => setState(() {
+            dirty = true;
+            errors.remove(field);
+          }),
+        ),
+      );
 
   Widget rule(String label, bool? value, ValueChanged<bool?> changed) =>
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: DropdownButtonFormField<int>(
-          initialValue: value == null ? 0 : (value ? 1 : 2),
+        child: DropdownButtonFormField<RuleChoice>(
+          key: ValueKey(label),
+          initialValue: RuleChoice.values.singleWhere(
+            (choice) => choice.value == value,
+          ),
           isExpanded: true,
           decoration: InputDecoration(labelText: label),
-          items: const [
-            DropdownMenuItem(value: 0, child: Text('Unbekannt')),
-            DropdownMenuItem(value: 1, child: Text('Ja')),
-            DropdownMenuItem(value: 2, child: Text('Nein')),
-          ],
+          items: RuleChoice.values
+              .map(
+                (choice) =>
+                    DropdownMenuItem(value: choice, child: Text(choice.label)),
+              )
+              .toList(),
           onChanged: saving
               ? null
               : (selected) => setState(() {
-                  changed(selected == 0 ? null : selected == 1);
+                  changed(selected?.value);
                   dirty = true;
                 }),
         ),
       );
+
+  Widget pair(Widget first, Widget second) => LayoutBuilder(
+    builder: (context, constraints) {
+      if (constraints.maxWidth < 320 ||
+          MediaQuery.textScalerOf(context).scale(16) > 22) {
+        return Column(children: [first, second]);
+      }
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: first),
+          const SizedBox(width: 12),
+          Expanded(child: second),
+        ],
+      );
+    },
+  );
 
   @override
   Widget build(BuildContext context) => PopScope(
@@ -440,19 +485,22 @@ class _CapturePageState extends State<CapturePage> {
             label: Text(dateLabel(date)),
           ),
           const SizedBox(height: 16),
-          Text(
-            'Leistungskennzahlen',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
+          Text('Partiedaten', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 10),
-          field('PPD', decimal: true),
-          field('AVG', decimal: true),
-          field('Restpunkte'),
+          field(EntryField.startPoints),
+          pair(
+            rule('Double In', doubleIn, (value) => doubleIn = value),
+            rule('Double Out', doubleOut, (value) => doubleOut = value),
+          ),
+          pair(field(EntryField.playerCount), field(EntryField.placement)),
+          field(EntryField.rounds),
+          field(EntryField.machineType, text: true),
           DropdownButtonFormField<GameOutcome>(
+            key: const ValueKey(EntryField.outcome),
             initialValue: outcome,
             decoration: InputDecoration(
-              labelText: 'Spielergebnis',
-              errorText: errors['Spielergebnis'],
+              labelText: EntryField.outcome.label,
+              errorText: errors[EntryField.outcome],
             ),
             isExpanded: true,
             items: GameOutcome.values
@@ -468,19 +516,20 @@ class _CapturePageState extends State<CapturePage> {
                 : (value) => setState(() {
                     outcome = value!;
                     dirty = true;
-                    errors.remove('Spielergebnis');
+                    errors.remove(EntryField.outcome);
                   }),
           ),
           const SizedBox(height: 20),
-          Text('Partiedaten', style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            'Leistungskennzahlen',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 10),
-          field('Startpunktzahl'),
-          rule('Double In', doubleIn, (value) => doubleIn = value),
-          rule('Double Out', doubleOut, (value) => doubleOut = value),
-          field('Spieleranzahl'),
-          field('Platzierung'),
-          field('Rundenzahl'),
-          field('Automatentyp', text: true),
+          pair(
+            field(EntryField.ppd, decimal: true),
+            field(EntryField.avg, decimal: true),
+          ),
+          field(EntryField.remaining),
           if (saveError != null)
             Text(
               saveError!,
@@ -489,7 +538,7 @@ class _CapturePageState extends State<CapturePage> {
           if (errors.isNotEmpty)
             Text(
               errors.entries
-                  .map((error) => '${error.key}: ${error.value}')
+                  .map((error) => '${error.key.label}: ${error.value}')
                   .join('\n'),
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
@@ -576,7 +625,7 @@ class _HistoryPageState extends State<HistoryPage> {
                   dateLabel(entry.playedAt),
                   ...entry.metrics.values.nonNulls.map(
                     (metric) =>
-                        '${metric.definition.label}: ${numberLabel(metric.value)}',
+                        '${metric.definition.field.label}: ${numberLabel(metric.value)}',
                   ),
                   if (entry.outcome != GameOutcome.unknown)
                     outcomeLabel(entry.outcome),
@@ -625,12 +674,10 @@ class DetailPage extends StatelessWidget {
         }.entries)
           ListTile(title: Text(field.key), subtitle: Text(field.value)),
         for (final field in entry.metrics.entries.where(
-          (field) => entry.mode == GameMode.x01
-              ? field.key != 'MPR'
-              : field.key == 'MPR',
+          (field) => field.key.mode == entry.mode,
         ))
           ListTile(
-            title: Text(field.key),
+            title: Text(field.key.field.label),
             subtitle: Text(
               field.value == null
                   ? 'Unbekannt'

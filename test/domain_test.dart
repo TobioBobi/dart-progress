@@ -26,7 +26,7 @@ void main() {
     );
     expect(
       ResultEntry(id: 'entry', profileId: 'player', playedAt: date).validate(),
-      contains('Spielergebnis'),
+      contains(EntryField.outcome),
     );
   });
   test('Unmögliche Werte werden am Feld erkannt', () {
@@ -41,7 +41,11 @@ void main() {
     );
     expect(
       entry.validate().keys,
-      unorderedEquals(['Platzierung', 'Restpunkte', 'PPD']),
+      unorderedEquals([
+        EntryField.placement,
+        EntryField.remaining,
+        EntryField.ppd,
+      ]),
     );
   });
   test('Ungewöhnliche gültige Werte sind erlaubt', () {
