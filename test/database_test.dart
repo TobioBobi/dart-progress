@@ -45,10 +45,13 @@ void main() {
         outcome: GameOutcome.won,
       ),
     );
+    await db.saveStatisticsSelection('first');
+    await db.saveStatisticsSelection('last');
     await db.close();
     db = ProgressDatabase(NativeDatabase(file));
     addTearDown(db.close);
     expect(await db.personalProfile(), profileId);
+    expect(await db.statisticsSelection(), 'last');
     final history = await db.history();
     expect(history.map((entry) => entry.id), ['e3', 'e2', 'e1']);
     expect(history.first.mpr, isNull);
@@ -121,6 +124,7 @@ void main() {
         ),
       );
       await old.customStatement('ALTER TABLE results DROP COLUMN machine_type');
+      await old.customStatement('DROP TABLE statistics_preferences');
       await old.customStatement('PRAGMA user_version = 1');
       await old.close();
       final migrated = ProgressDatabase(NativeDatabase(file));

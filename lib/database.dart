@@ -42,21 +42,43 @@ class Metrics extends Table {
   Set<Column> get primaryKey => {resultId, definition};
 }
 
-@DriftDatabase(tables: [Profiles, Results, Metrics])
+class StatisticsPreferences extends Table {
+  IntColumn get slot => integer().withDefault(const Constant(1))();
+  TextColumn get selection => text()();
+  @override
+  Set<Column> get primaryKey => {slot};
+}
+
+@DriftDatabase(tables: [Profiles, Results, Metrics, StatisticsPreferences])
 class ProgressDatabase extends _$ProgressDatabase implements ResultRepository {
   ProgressDatabase([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'dart_progress'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.addColumn(results, results.machineType);
+      if (from < 3) await m.createTable(statisticsPreferences);
     },
     beforeOpen: (_) async => customStatement('PRAGMA foreign_keys = ON'),
   );
+
+  @override
+  Future<String?> statisticsSelection() async =>
+      (await select(statisticsPreferences).getSingleOrNull())?.selection;
+
+  @override
+  Future<void> saveStatisticsSelection(String selection) async {
+    await into(statisticsPreferences).insertOnConflictUpdate(
+      StatisticsPreferencesCompanion.insert(
+        slot: const Value(1),
+        selection: selection,
+      ),
+    );
+  }
 
   @override
   Future<String> personalProfile() => transaction(() async {
