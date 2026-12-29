@@ -1367,12 +1367,219 @@ class MetricsCompanion extends UpdateCompanion<StoredMetric> {
   }
 }
 
+class $StatisticsPreferencesTable extends StatisticsPreferences
+    with TableInfo<$StatisticsPreferencesTable, StatisticsPreference> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StatisticsPreferencesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _slotMeta = const VerificationMeta('slot');
+  @override
+  late final GeneratedColumn<int> slot = GeneratedColumn<int>(
+    'slot',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _selectionMeta = const VerificationMeta(
+    'selection',
+  );
+  @override
+  late final GeneratedColumn<String> selection = GeneratedColumn<String>(
+    'selection',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [slot, selection];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'statistics_preferences';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StatisticsPreference> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('slot')) {
+      context.handle(
+        _slotMeta,
+        slot.isAcceptableOrUnknown(data['slot']!, _slotMeta),
+      );
+    }
+    if (data.containsKey('selection')) {
+      context.handle(
+        _selectionMeta,
+        selection.isAcceptableOrUnknown(data['selection']!, _selectionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_selectionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {slot};
+  @override
+  StatisticsPreference map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StatisticsPreference(
+      slot: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}slot'],
+      )!,
+      selection: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}selection'],
+      )!,
+    );
+  }
+
+  @override
+  $StatisticsPreferencesTable createAlias(String alias) {
+    return $StatisticsPreferencesTable(attachedDatabase, alias);
+  }
+}
+
+class StatisticsPreference extends DataClass
+    implements Insertable<StatisticsPreference> {
+  final int slot;
+  final String selection;
+  const StatisticsPreference({required this.slot, required this.selection});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['slot'] = Variable<int>(slot);
+    map['selection'] = Variable<String>(selection);
+    return map;
+  }
+
+  StatisticsPreferencesCompanion toCompanion(bool nullToAbsent) {
+    return StatisticsPreferencesCompanion(
+      slot: Value(slot),
+      selection: Value(selection),
+    );
+  }
+
+  factory StatisticsPreference.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StatisticsPreference(
+      slot: serializer.fromJson<int>(json['slot']),
+      selection: serializer.fromJson<String>(json['selection']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'slot': serializer.toJson<int>(slot),
+      'selection': serializer.toJson<String>(selection),
+    };
+  }
+
+  StatisticsPreference copyWith({int? slot, String? selection}) =>
+      StatisticsPreference(
+        slot: slot ?? this.slot,
+        selection: selection ?? this.selection,
+      );
+  StatisticsPreference copyWithCompanion(StatisticsPreferencesCompanion data) {
+    return StatisticsPreference(
+      slot: data.slot.present ? data.slot.value : this.slot,
+      selection: data.selection.present ? data.selection.value : this.selection,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StatisticsPreference(')
+          ..write('slot: $slot, ')
+          ..write('selection: $selection')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(slot, selection);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StatisticsPreference &&
+          other.slot == this.slot &&
+          other.selection == this.selection);
+}
+
+class StatisticsPreferencesCompanion
+    extends UpdateCompanion<StatisticsPreference> {
+  final Value<int> slot;
+  final Value<String> selection;
+  const StatisticsPreferencesCompanion({
+    this.slot = const Value.absent(),
+    this.selection = const Value.absent(),
+  });
+  StatisticsPreferencesCompanion.insert({
+    this.slot = const Value.absent(),
+    required String selection,
+  }) : selection = Value(selection);
+  static Insertable<StatisticsPreference> custom({
+    Expression<int>? slot,
+    Expression<String>? selection,
+  }) {
+    return RawValuesInsertable({
+      if (slot != null) 'slot': slot,
+      if (selection != null) 'selection': selection,
+    });
+  }
+
+  StatisticsPreferencesCompanion copyWith({
+    Value<int>? slot,
+    Value<String>? selection,
+  }) {
+    return StatisticsPreferencesCompanion(
+      slot: slot ?? this.slot,
+      selection: selection ?? this.selection,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (slot.present) {
+      map['slot'] = Variable<int>(slot.value);
+    }
+    if (selection.present) {
+      map['selection'] = Variable<String>(selection.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StatisticsPreferencesCompanion(')
+          ..write('slot: $slot, ')
+          ..write('selection: $selection')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$ProgressDatabase extends GeneratedDatabase {
   _$ProgressDatabase(QueryExecutor e) : super(e);
   $ProgressDatabaseManager get managers => $ProgressDatabaseManager(this);
   late final $ProfilesTable profiles = $ProfilesTable(this);
   late final $ResultsTable results = $ResultsTable(this);
   late final $MetricsTable metrics = $MetricsTable(this);
+  late final $StatisticsPreferencesTable statisticsPreferences =
+      $StatisticsPreferencesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1381,6 +1588,7 @@ abstract class _$ProgressDatabase extends GeneratedDatabase {
     profiles,
     results,
     metrics,
+    statisticsPreferences,
   ];
 }
 
@@ -2492,6 +2700,174 @@ typedef $$MetricsTableProcessedTableManager =
       StoredMetric,
       PrefetchHooks Function({bool resultId})
     >;
+typedef $$StatisticsPreferencesTableCreateCompanionBuilder =
+    StatisticsPreferencesCompanion Function({
+      Value<int> slot,
+      required String selection,
+    });
+typedef $$StatisticsPreferencesTableUpdateCompanionBuilder =
+    StatisticsPreferencesCompanion Function({
+      Value<int> slot,
+      Value<String> selection,
+    });
+
+class $$StatisticsPreferencesTableFilterComposer
+    extends Composer<_$ProgressDatabase, $StatisticsPreferencesTable> {
+  $$StatisticsPreferencesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get selection => $composableBuilder(
+    column: $table.selection,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$StatisticsPreferencesTableOrderingComposer
+    extends Composer<_$ProgressDatabase, $StatisticsPreferencesTable> {
+  $$StatisticsPreferencesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get selection => $composableBuilder(
+    column: $table.selection,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StatisticsPreferencesTableAnnotationComposer
+    extends Composer<_$ProgressDatabase, $StatisticsPreferencesTable> {
+  $$StatisticsPreferencesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get slot =>
+      $composableBuilder(column: $table.slot, builder: (column) => column);
+
+  GeneratedColumn<String> get selection =>
+      $composableBuilder(column: $table.selection, builder: (column) => column);
+}
+
+class $$StatisticsPreferencesTableTableManager
+    extends
+        RootTableManager<
+          _$ProgressDatabase,
+          $StatisticsPreferencesTable,
+          StatisticsPreference,
+          $$StatisticsPreferencesTableFilterComposer,
+          $$StatisticsPreferencesTableOrderingComposer,
+          $$StatisticsPreferencesTableAnnotationComposer,
+          $$StatisticsPreferencesTableCreateCompanionBuilder,
+          $$StatisticsPreferencesTableUpdateCompanionBuilder,
+          (
+            StatisticsPreference,
+            BaseReferences<
+              _$ProgressDatabase,
+              $StatisticsPreferencesTable,
+              StatisticsPreference
+            >,
+          ),
+          StatisticsPreference,
+          PrefetchHooks Function()
+        > {
+  $$StatisticsPreferencesTableTableManager(
+    _$ProgressDatabase db,
+    $StatisticsPreferencesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StatisticsPreferencesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$StatisticsPreferencesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$StatisticsPreferencesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> slot = const Value.absent(),
+                Value<String> selection = const Value.absent(),
+              }) => StatisticsPreferencesCompanion(
+                slot: slot,
+                selection: selection,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> slot = const Value.absent(),
+                required String selection,
+              }) => StatisticsPreferencesCompanion.insert(
+                slot: slot,
+                selection: selection,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $StatisticsPreferencesTable,
+                    StatisticsPreference
+                  >(table),
+                  BaseReferences<
+                    _$ProgressDatabase,
+                    $StatisticsPreferencesTable,
+                    StatisticsPreference
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StatisticsPreferencesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$ProgressDatabase,
+      $StatisticsPreferencesTable,
+      StatisticsPreference,
+      $$StatisticsPreferencesTableFilterComposer,
+      $$StatisticsPreferencesTableOrderingComposer,
+      $$StatisticsPreferencesTableAnnotationComposer,
+      $$StatisticsPreferencesTableCreateCompanionBuilder,
+      $$StatisticsPreferencesTableUpdateCompanionBuilder,
+      (
+        StatisticsPreference,
+        BaseReferences<
+          _$ProgressDatabase,
+          $StatisticsPreferencesTable,
+          StatisticsPreference
+        >,
+      ),
+      StatisticsPreference,
+      PrefetchHooks Function()
+    >;
 
 class $ProgressDatabaseManager {
   final _$ProgressDatabase _db;
@@ -2502,4 +2878,6 @@ class $ProgressDatabaseManager {
       $$ResultsTableTableManager(_db, _db.results);
   $$MetricsTableTableManager get metrics =>
       $$MetricsTableTableManager(_db, _db.metrics);
+  $$StatisticsPreferencesTableTableManager get statisticsPreferences =>
+      $$StatisticsPreferencesTableTableManager(_db, _db.statisticsPreferences);
 }

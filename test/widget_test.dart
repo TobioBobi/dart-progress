@@ -11,6 +11,14 @@ class MemoryRepository implements ResultRepository {
   Completer<void>? pending;
   int attempts = 0;
   int profiles = 0;
+  String? selection;
+  @override
+  Future<String?> statisticsSelection() async => selection;
+  @override
+  Future<void> saveStatisticsSelection(String selection) async {
+    this.selection = selection;
+  }
+
   @override
   Future<String> personalProfile() async {
     profiles++;

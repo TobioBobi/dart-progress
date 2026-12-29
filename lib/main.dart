@@ -5,6 +5,8 @@ import 'package:uuid/uuid.dart';
 
 import 'database.dart';
 import 'domain.dart';
+import 'statistics.dart';
+import 'progress_chart.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -196,7 +198,7 @@ class SettingsPage extends StatelessWidget {
   );
 }
 
-class StatisticsPage extends StatelessWidget {
+class StatisticsPage extends StatefulWidget {
   const StatisticsPage({
     super.key,
     required this.repository,
@@ -206,30 +208,194 @@ class StatisticsPage extends StatelessWidget {
   final ResultRepository repository;
   final String profileId;
   final DateTime Function() clock;
+
+  @override
+  State<StatisticsPage> createState() => _StatisticsPageState();
+}
+
+class _StatisticsPageState extends State<StatisticsPage> {
+  StatisticsData? data;
+  StatisticsSelection? selection;
+  ResultEntry? selected;
+  bool loadFailed = false;
+  bool saveFailed = false;
+  int saveRevision = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    load();
+  }
+
+  Future<void> load() async {
+    try {
+      final entries = await widget.repository.history();
+      final stored = await widget.repository.statisticsSelection();
+      if (!mounted) return;
+      setState(() {
+        final loaded = StatisticsData(entries);
+        data = loaded;
+        selection = loaded.normalize(
+          StatisticsSelection.decode(stored) ??
+              StatisticsSelection(metric: loaded.initialMetric),
+        );
+        loadFailed = false;
+      });
+      if (entries.isNotEmpty && stored == null) persist(selection!);
+    } catch (_) {
+      if (mounted) setState(() => loadFailed = true);
+    }
+  }
+
+  void change(StatisticsSelection next) {
+    setState(() {
+      selection = data!.normalize(next);
+      selected = null;
+      saveFailed = false;
+    });
+    persist(selection!);
+  }
+
+  Future<void> persist(StatisticsSelection view) async {
+    final revision = ++saveRevision;
+    try {
+      await widget.repository.saveStatisticsSelection(view.encode());
+    } catch (_) {
+      if (mounted && revision == saveRevision) {
+        setState(() => saveFailed = true);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Statistiken')),
-    body: Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Text('Statistiken folgen in einem späteren Schritt.'),
-          TextButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => CapturePage(
-                  repository: repository,
-                  profileId: profileId,
-                  date: clock(),
+    body: loadFailed
+        ? Center(
+            child: FilledButton(
+              onPressed: load,
+              child: const Text('Erneut versuchen'),
+            ),
+          )
+        : data == null
+        ? const Center(child: CircularProgressIndicator())
+        : buildStatistics(context),
+  );
+
+  Widget buildStatistics(BuildContext context) {
+    final view = selection!;
+    final variants = data!.variants(view.metric);
+    final groups = data!.averageGroups(view.variant);
+    final points = data!.points(view, widget.clock());
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final metric in StatisticsSelection.metrics)
+              ChoiceChip(
+                label: Text(metric.field.label),
+                selected: view.metric == metric,
+                onSelected: (_) => change(view.withMetric(metric)),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final period in StatisticPeriod.values)
+              ChoiceChip(
+                label: Text(period.label),
+                selected: view.period == period,
+                onSelected: (_) => change(view.withPeriod(period)),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        DropdownButtonFormField<GameVariant?>(
+          key: ValueKey((view.metric, view.variant)),
+          initialValue: view.variant,
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: 'Spielvariante'),
+          items: [
+            const DropdownMenuItem(
+              value: null,
+              child: Text('Alle Spielvarianten'),
+            ),
+            for (final variant in variants.entries)
+              DropdownMenuItem(
+                value: variant.key,
+                child: Text(
+                  variantLabel(variant.value),
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
-            ),
-            child: const Text('Partie erfassen'),
+          ],
+          onChanged: (value) => change(view.withVariant(value)),
+        ),
+        if (view.metric == MetricDefinition.average && groups.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          DropdownButtonFormField<AverageSource>(
+            key: ValueKey(view.averageGroup),
+            initialValue: view.averageGroup,
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: 'AVG-Quelle'),
+            items: [
+              for (final group in groups.entries)
+                DropdownMenuItem(
+                  value: group.key,
+                  child: Text(
+                    '${group.value.machineType?.trim().isNotEmpty == true ? group.value.machineType : 'Unbekannter Automat · ${dateLabel(group.value.playedAt)}'} · ${variantLabel(group.value)}',
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+            ],
+            onChanged: (value) => change(view.withAverageGroup(value)),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'AVG: Berechnungsgrundlage unbekannt. Auswertung je Quelle.',
           ),
         ],
-      ),
-    ),
-  );
+        if (saveFailed)
+          TextButton(
+            onPressed: () => change(view),
+            child: const Text('Ansicht erneut speichern'),
+          ),
+        const SizedBox(height: 20),
+        if (points.isEmpty) ...[
+          Text(
+            data!.entries.isEmpty
+                ? 'Noch keine Partien erfasst.'
+                : 'Keine ${view.metric.field.label}-Werte für diese Auswahl.',
+          ),
+          if (data!.entries.isEmpty)
+            FilledButton(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => CapturePage(
+                    repository: widget.repository,
+                    profileId: widget.profileId,
+                    date: widget.clock(),
+                  ),
+                ),
+              ),
+              child: const Text('Partie erfassen'),
+            ),
+        ] else
+          ProgressChart(
+            entries: points,
+            metric: view.metric,
+            selected: points.contains(selected) ? selected : null,
+            onSelected: (entry) => setState(() => selected = entry),
+            formatDate: dateLabel,
+            formatNumber: exactNumberLabel,
+          ),
+      ],
+    );
+  }
 }
 
 class CapturePage extends StatefulWidget {

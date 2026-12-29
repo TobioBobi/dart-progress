@@ -42,21 +42,52 @@ class Metrics extends Table {
   Set<Column> get primaryKey => {resultId, definition};
 }
 
-@DriftDatabase(tables: [Profiles, Results, Metrics])
+class StatisticsPreferences extends Table {
+  IntColumn get slot => integer().withDefault(const Constant(1))();
+  TextColumn get selection => text()();
+  @override
+  Set<Column> get primaryKey => {slot};
+}
+
+@DriftDatabase(tables: [Profiles, Results, Metrics, StatisticsPreferences])
 class ProgressDatabase extends _$ProgressDatabase implements ResultRepository {
   ProgressDatabase([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'dart_progress'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.addColumn(results, results.machineType);
+      if (from < 3) await m.createTable(statisticsPreferences);
     },
     beforeOpen: (_) async => customStatement('PRAGMA foreign_keys = ON'),
   );
+
+  Future<void> _statisticsWrites = Future.value();
+
+  @override
+  Future<String?> statisticsSelection() async {
+    await _statisticsWrites;
+    return (await select(statisticsPreferences).getSingleOrNull())?.selection;
+  }
+
+  @override
+  Future<void> saveStatisticsSelection(String selection) {
+    final write = _statisticsWrites.then((_) async {
+      await into(statisticsPreferences).insertOnConflictUpdate(
+        StatisticsPreferencesCompanion.insert(
+          slot: const Value(1),
+          selection: selection,
+        ),
+      );
+    });
+    // A failed write must not prevent later selections from being saved.
+    _statisticsWrites = write.catchError((Object _) {});
+    return write;
+  }
 
   @override
   Future<String> personalProfile() => transaction(() async {
