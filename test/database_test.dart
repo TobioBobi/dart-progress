@@ -21,14 +21,53 @@ void main() {
       remaining: const Metric(0, MetricDefinition.remainingPoints),
     );
     await db.save(entry);
+    final cricket = ResultEntry(
+      id: 'e2',
+      profileId: profileId,
+      playedAt: DateTime(2026, 12, 30),
+      mode: GameMode.cricket,
+      cricketRoundLimit: 25,
+      rounds: 12,
+      playerCount: 3,
+      placement: 2,
+      machineType: 'HB10',
+      outcome: GameOutcome.lost,
+      mpr: const Metric(0, MetricDefinition.marksPerRound),
+    );
+    await db.save(cricket);
+    await db.save(cricket);
+    await db.save(
+      ResultEntry(
+        id: 'e3',
+        profileId: profileId,
+        playedAt: DateTime(2026, 12, 31),
+        mode: GameMode.cricket,
+        outcome: GameOutcome.won,
+      ),
+    );
     await db.close();
     db = ProgressDatabase(NativeDatabase(file));
     addTearDown(db.close);
     expect(await db.personalProfile(), profileId);
     final history = await db.history();
-    expect(history.single.id, 'e1');
-    expect(history.single.remaining!.value, 0);
-    expect(history.single.ppd, isNull);
+    expect(history.map((entry) => entry.id), ['e3', 'e2', 'e1']);
+    expect(history.first.mpr, isNull);
+    expect(history.first.cricketRoundLimit, isNull);
+    expect(history[1].mode, GameMode.cricket);
+    expect(history[1].cricketRoundLimit, 25);
+    expect(history[1].rounds, 12);
+    expect(history[1].playerCount, 3);
+    expect(history[1].placement, 2);
+    expect(history[1].machineType, 'HB10');
+    expect(history[1].outcome, GameOutcome.lost);
+    expect(history[1].mpr!.value, 0);
+    expect(history[1].mpr!.definition, MetricDefinition.marksPerRound);
+    expect(history[1].mpr!.origin, ValueOrigin.manual);
+    expect(history[1].startPoints, isNull);
+    expect(history[1].ppd, isNull);
+    expect(history.last.mode, GameMode.x01);
+    expect(history.last.remaining!.value, 0);
+    expect(history.last.ppd, isNull);
   });
 
   test('Wiederholte Speicheraktion und identische neue Partie bleiben unterscheidbar', () async {

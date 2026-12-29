@@ -80,6 +80,79 @@ Future<void> save(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets(
+    'Cricket-Modus prüft Mindestangaben und erhält den Entwurf bei Wechsel und Speicherfehler',
+    (tester) async {
+      final repository = MemoryRepository();
+      await start(tester, repository);
+      await openCapture(tester);
+      await enter(tester, EntryField.ppd, '12');
+      await reveal(tester, find.text('Cricket'), delta: -250);
+      await tester.tap(find.text('Cricket'));
+      await tester.pumpAndSettle();
+      await save(tester);
+      expect(repository.entries, isEmpty);
+      expect(find.textContaining('Mindestens eine Kennzahl'), findsWidgets);
+      await enter(tester, EntryField.mpr, '9,5', delta: -250);
+      await save(tester);
+      expect(find.textContaining('Maximal 9 Marks'), findsWidgets);
+      await enter(tester, EntryField.mpr, '2,5', delta: -250);
+      await tester.tap(find.byTooltip('Abbrechen'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Weiter erfassen'));
+      await tester.pumpAndSettle();
+      expect(find.text('2,5'), findsOneWidget);
+      repository.fail = true;
+      await save(tester);
+      expect(find.textContaining('Speichern fehlgeschlagen'), findsOneWidget);
+      repository.fail = false;
+      repository.pending = Completer<void>();
+      await tester.tap(find.text('Speichern'));
+      await tester.tap(find.text('Speichern'));
+      await tester.pumpAndSettle();
+      expect(repository.attempts, 2);
+      repository.pending!.complete();
+      await tester.pumpAndSettle();
+      expect(repository.entries.single.mpr!.value, 2.5);
+      expect(repository.entries.single.ppd, isNull);
+      expect(repository.entries.single.cricketRoundLimit, isNull);
+    },
+  );
+  testWidgets('Cricket erfassen und mit X01 in der Historie anzeigen', (
+    tester,
+  ) async {
+    final repository = MemoryRepository();
+    await start(tester, repository);
+    await openCapture(tester);
+    await enter(tester, EntryField.ppd, '12');
+    await save(tester);
+    await openCapture(tester);
+    await tester.tap(find.text('Cricket'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey(EntryField.startPoints)), findsNothing);
+    expect(find.byKey(const ValueKey('Double Out')), findsNothing);
+    await enter(tester, EntryField.cricketRoundLimit, '25');
+    await enter(tester, EntryField.rounds, '12');
+    await enter(tester, EntryField.mpr, '0');
+    expect(find.byKey(const ValueKey(EntryField.ppd)), findsNothing);
+    await save(tester);
+    final cricket = repository.entries.last;
+    expect(cricket.mode, GameMode.cricket);
+    expect(cricket.cricketRoundLimit, 25);
+    expect(cricket.rounds, 12);
+    expect(cricket.mpr!.value, 0);
+    expect(cricket.ppd, isNull);
+    await tester.tap(find.text('Spielhistorie'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('PPD: 12'), findsOneWidget);
+    expect(find.textContaining('MPR: 0'), findsOneWidget);
+    await tester.tap(find.textContaining('MPR: 0'));
+    await tester.pumpAndSettle();
+    expect(find.text('Rundenlimit'), findsOneWidget);
+    await reveal(tester, find.textContaining('Marks pro Runde'));
+    expect(find.textContaining('Manuell eingegeben'), findsOneWidget);
+    expect(find.text('Startpunktzahl'), findsNothing);
+  });
   testWidgets('Erststart und Navigation zu leeren Ansichten', (tester) async {
     final repository = MemoryRepository();
     await start(tester, repository);

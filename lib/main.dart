@@ -14,6 +14,8 @@ void main() {
 extension EntryFieldLabel on EntryField {
   String get label => switch (this) {
     EntryField.startPoints => 'Startpunktzahl',
+    EntryField.doubleIn => 'Double In',
+    EntryField.doubleOut => 'Double Out',
     EntryField.playerCount => 'Spieleranzahl',
     EntryField.placement => 'Platzierung',
     EntryField.rounds => 'Rundenzahl',
@@ -53,6 +55,7 @@ String variantLabel(ResultEntry entry) => [
   if (entry.doubleIn != null) 'Double In: ${entry.doubleIn! ? 'Ja' : 'Nein'}',
   if (entry.doubleOut != null)
     'Double Out: ${entry.doubleOut! ? 'Ja' : 'Nein'}',
+  if (entry.cricketRoundLimit != null) '${entry.cricketRoundLimit} Runden',
 ].join(' · ');
 
 class DartProgressApp extends StatelessWidget {
@@ -250,14 +253,17 @@ class _CapturePageState extends State<CapturePage> {
       EntryField.playerCount,
       EntryField.placement,
       EntryField.rounds,
+      EntryField.cricketRoundLimit,
       EntryField.ppd,
       EntryField.avg,
       EntryField.remaining,
+      EntryField.mpr,
       EntryField.machineType,
     ])
       field: TextEditingController(),
   };
   late DateTime date = widget.date;
+  GameMode mode = GameMode.x01;
   bool? doubleIn, doubleOut;
   GameOutcome outcome = GameOutcome.unknown;
   bool saving = false, dirty = false, allowPop = false;
@@ -354,17 +360,28 @@ class _CapturePageState extends State<CapturePage> {
       id: id,
       profileId: widget.profileId,
       playedAt: date,
-      startPoints: integer(EntryField.startPoints),
+      mode: mode,
+      startPoints: mode == GameMode.x01
+          ? integer(EntryField.startPoints)
+          : null,
       playerCount: integer(EntryField.playerCount),
       placement: integer(EntryField.placement),
       rounds: integer(EntryField.rounds),
-      doubleIn: doubleIn,
-      doubleOut: doubleOut,
+      doubleIn: mode == GameMode.x01 ? doubleIn : null,
+      doubleOut: mode == GameMode.x01 ? doubleOut : null,
+      cricketRoundLimit: mode == GameMode.cricket
+          ? integer(EntryField.cricketRoundLimit)
+          : null,
       outcome: outcome,
       machineType: machine.isEmpty ? null : machine,
-      ppd: metric(MetricDefinition.pointsPerDart),
-      avg: metric(MetricDefinition.average),
-      remaining: metric(MetricDefinition.remainingPoints, whole: true),
+      ppd: mode == GameMode.x01 ? metric(MetricDefinition.pointsPerDart) : null,
+      avg: mode == GameMode.x01 ? metric(MetricDefinition.average) : null,
+      remaining: mode == GameMode.x01
+          ? metric(MetricDefinition.remainingPoints, whole: true)
+          : null,
+      mpr: mode == GameMode.cricket
+          ? metric(MetricDefinition.marksPerRound)
+          : null,
     );
     setState(() {
       errors = {...entry.validate(), ...parseErrors};
@@ -475,8 +492,23 @@ class _CapturePageState extends State<CapturePage> {
         padding: const EdgeInsets.all(20),
         children: [
           Text(
-            'X01 · Manuelle Erfassung',
+            'Manuelle Erfassung',
             style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: 12),
+          SegmentedButton<GameMode>(
+            segments: const [
+              ButtonSegment(value: GameMode.x01, label: Text('X01')),
+              ButtonSegment(value: GameMode.cricket, label: Text('Cricket')),
+            ],
+            selected: {mode},
+            onSelectionChanged: saving
+                ? null
+                : (selection) => setState(() {
+                    mode = selection.single;
+                    errors = {};
+                    dirty = true;
+                  }),
           ),
           const SizedBox(height: 12),
           OutlinedButton.icon(
@@ -487,11 +519,14 @@ class _CapturePageState extends State<CapturePage> {
           const SizedBox(height: 16),
           Text('Partiedaten', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 10),
-          field(EntryField.startPoints),
-          pair(
-            rule('Double In', doubleIn, (value) => doubleIn = value),
-            rule('Double Out', doubleOut, (value) => doubleOut = value),
-          ),
+          if (mode == GameMode.x01) ...[
+            field(EntryField.startPoints),
+            pair(
+              rule('Double In', doubleIn, (value) => doubleIn = value),
+              rule('Double Out', doubleOut, (value) => doubleOut = value),
+            ),
+          ] else
+            field(EntryField.cricketRoundLimit),
           pair(field(EntryField.playerCount), field(EntryField.placement)),
           field(EntryField.rounds),
           field(EntryField.machineType, text: true),
@@ -525,11 +560,14 @@ class _CapturePageState extends State<CapturePage> {
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 10),
-          pair(
-            field(EntryField.ppd, decimal: true),
-            field(EntryField.avg, decimal: true),
-          ),
-          field(EntryField.remaining),
+          if (mode == GameMode.x01) ...[
+            pair(
+              field(EntryField.ppd, decimal: true),
+              field(EntryField.avg, decimal: true),
+            ),
+            field(EntryField.remaining),
+          ] else
+            field(EntryField.mpr, decimal: true),
           if (saveError != null)
             Text(
               saveError!,
@@ -661,9 +699,12 @@ class DetailPage extends StatelessWidget {
           'Zeitpunkt': dateLabel(entry.playedAt),
           'Spielmodus': entry.mode == GameMode.x01 ? 'X01' : 'Cricket',
           'Spielergebnis': outcomeLabel(entry.outcome),
-          'Startpunktzahl': optional(entry.startPoints),
-          'Double In': rule(entry.doubleIn),
-          'Double Out': rule(entry.doubleOut),
+          if (entry.mode == GameMode.x01) ...{
+            'Startpunktzahl': optional(entry.startPoints),
+            'Double In': rule(entry.doubleIn),
+            'Double Out': rule(entry.doubleOut),
+          } else
+            'Rundenlimit': optional(entry.cricketRoundLimit),
           'Spieleranzahl': optional(entry.playerCount),
           'Platzierung': optional(entry.placement),
           'Rundenzahl': optional(entry.rounds),
