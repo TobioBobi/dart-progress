@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dart Progress · Erfassungsprototyp</title>
+<!-- Throwaway prototype: three approaches to entry and review, switched by ?variant=A/B/C. -->
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8ede7;color:#172922;font:15px system-ui,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e1a941}
+.desk{max-width:430px;margin:26px auto 110px;background:#f8faf6;min-height:780px;border:1px solid #c8d2c8;border-radius:26px;overflow:hidden;box-shadow:0 12px 40px #1a302519}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:#122d25;color:white}
+.brand{font-weight:750;letter-spacing:-.03em}.brand small{color:#a7d4be;display:block;font-size:10px;letter-spacing:.15em;font-weight:600}
+main{padding:22px}h1{font-size:27px;line-height:1.15;letter-spacing:-.045em;margin:12px 0 20px}h2{font-size:17px;margin:23px 0 12px}p{line-height:1.5;color:#586b60}
+.primary,.secondary,.quiet{width:100%;border-radius:12px;padding:13px 15px;font-weight:650;margin-top:8px;min-height:46px}.primary{background:#176845;color:white;border:1px solid #176845}.primary:disabled{opacity:.42;cursor:default}.secondary{background:white;border:1px solid #b9c9bf;color:#254d39}.quiet{border:0;background:transparent;color:#38624b}
+.method{display:grid;grid-template-columns:52px 1fr;gap:12px;text-align:left;background:white;border:1px solid #cbd9ce;border-radius:15px;width:100%;padding:16px;margin:12px 0;color:inherit}.method strong{display:block;font-size:17px}.method small{color:#65776b}.icon{display:grid;place-items:center;background:#e3f1e7;border-radius:12px;font-size:23px}
+.photo{background:#1b2926;color:#edf6ec;border:6px solid #34463e;border-radius:12px;padding:12px;margin:12px 0;font:12px ui-monospace,monospace}.photo-title{color:#a9e3b2;text-align:center;margin-bottom:12px;font-weight:bold}.photo table{width:100%;border-collapse:collapse;text-align:right}.photo td,.photo th{border-bottom:1px solid #495a51;padding:6px 3px}.photo th:first-child,.photo td:first-child{text-align:left}.photo tr.chosen{background:#315c42}.photo small{color:#afc2b5;display:block;text-align:center;margin-top:10px}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:8px}.player{border:1px solid #c1d0c4;background:white;border-radius:10px;padding:12px;text-align:left;color:inherit}.player.selected{border:2px solid #176845;background:#e8f5e9;padding:11px}.player small{display:block;color:#647669;margin-top:4px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px;min-width:0}.field.full{grid-column:1/-1}.field input,.field select{background:white;border:1px solid #c4d2c7;color:#193529;border-radius:9px;padding:10px;width:100%;min-height:43px}.field small{color:#54735e;font-weight:500;font-size:11px}
+.notice{background:#fff1d2;color:#684c1e;padding:12px 14px;border-radius:10px;font-size:13px;margin:14px 0}.notice.ok{background:#e4f2e7;color:#285d3c}
+.steps{display:flex;gap:5px;margin:6px 0 18px;font-size:11px;color:#687b70}.steps span{flex:1;border-top:4px solid #d6e0d6;padding-top:7px}.steps .active{border-color:#22734b;color:#176845;font-weight:700}
+.split{display:flex;gap:8px}.split>*{flex:1}.panel{background:white;border:1px solid #d5e0d6;border-radius:14px;padding:14px;margin:12px 0}.panel h2{margin-top:0}.metric-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px; margin:15px 0}.metric-cards .field{background:white;border:1px solid #d5e0d6;border-radius:14px;padding:12px}.metric-cards input{font-size:24px;padding:6px;border:0;border-bottom:1px solid #d5e0d6;border-radius:0;font-weight:700;color:#176845}
+.tools{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);width:min(410px,95vw);background:#152a24;color:white;border-radius:17px;padding:10px 12px;box-shadow:0 5px 25px #0004;z-index:3}.tools-row{display:flex;align-items:center;gap:10px;justify-content:space-between}.tools button{background:#344a41;color:white;border:0;border-radius:8px;padding:9px 14px}.tools select{width:100%;background:#344a41;color:white;border:0;border-radius:8px;padding:7px;margin-top:7px;font-size:12px}.tools strong{font-size:13px}
+.tag{font-size:12px;color:#acc6b8}.done{text-align:center;padding:80px 0}.done .check{font-size:40px;color:#176845}.back{background:none;border:0;color:white;font-size:20px}.muted{color:#65776b;font-size:12px}.missing{color:#946518!important}
+@media(max-width:480px){.desk{margin:0 0 105px;border:0;border-radius:0;min-height:calc(100vh - 105px)}}
+</style>
+<div class="desk">
+<header><div class="brand">◉ Dart Progress<small>DEIN SPIEL · DEIN FORTSCHRITT</small></div><button class="back" onclick="reset()" aria-label="Erfassung abbrechen">×</button></header>
+<main id="app"></main></div>
+<aside class="tools">
+  <div class="tools-row"><button onclick="cycle(-1)" aria-label="Vorige Variante">←</button><strong id="variantLabel"></strong><button onclick="cycle(1)" aria-label="Nächste Variante">→</button></div>
+  <select id="scenario" onchange="reset()" aria-label="Simuliertes OCR-Szenario"><option value="x01">Testfall · X01, zwei Spieler</option><option value="partial">Testfall · Cricket, teilweise erkannt</option><option value="single">Testfall · Ein Spieler, X01</option><option value="failed">Testfall · Foto nicht erkannt</option></select>
+</aside>
+<script>
+const cases = {
+  x01:{mode:'X01',rule:'501 Double Out',players:[{name:'Tobi',ppd:22.45,avg:67.35,rest:0,rounds:8,result:'Gewonnen'},{name:'Alex',ppd:19.2,avg:57.6,rest:117,rounds:8,result:'Verloren'}]},
+  partial:{mode:'Cricket',rule:'25 Runden',players:[{name:'Tobi',mpr:'',rounds:19,result:'Unbekannt'},{name:'Alex',mpr:2.41,rounds:'',result:'Unbekannt'}]},
+  single:{mode:'X01',rule:'301 Single Out',players:[{name:'Spieler 1',ppd:17.2,avg:51.6,rest:0,rounds:6,result:'Gewonnen'}]},
+  failed:{mode:'',rule:'',players:[]}
+};
+let variant=['A','B','C'].includes(new URLSearchParams(location.search).get('variant'))?new URLSearchParams(location.search).get('variant'):'A';
+let stage,source,selected,mode,values,origins,rule,result,date,saved;
+const el=id=>document.getElementById(id);
+const scene=()=>cases[el('scenario').value];
+function reset(){stage='entry';source='';selected=-1;mode='';values={};origins={};rule='';result='Unbekannt';date=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);saved=null;render()}
+function cycle(dir){variant=['A','B','C'][(['A','B','C'].indexOf(variant)+dir+3)%3];history.replaceState(null,'','?variant='+variant);reset()}
+function start(kind){source=kind;selected=-1;values={};origins={};rule='';result='Unbekannt';let s=scene();if(kind==='manual'){mode='X01';stage='review'}else{mode=s.mode;rule=s.rule;stage='select';if(s.players.length===1)pick(0);else if(!s.players.length){mode='X01';stage='failed'}}render()}
+function pick(i){selected=i;mode=scene().mode;rule=scene().rule;const p=scene().players[i];values={};origins={};for(const k of ['ppd','avg','rest','mpr','rounds'])if(p[k]!==undefined&&p[k]!==''){values[k]=p[k];origins[k]='Erkannt'}result=p.result;stage='review';render()}
+function changeMode(m){mode=m;rule='';values={};origins={};result='Unbekannt';render()}
+function put(k,v){values[k]=v;origins[k]=origins[k]==='Erkannt'||origins[k]==='Korrigiert'?'Korrigiert':'Manuell';el('origin-'+k).textContent=v===''?'Unbekannt':origins[k];validate()}
+function valid(){return !!date&&!!mode&&(result!=='Unbekannt'||keys().some(k=>values[k]!==undefined&&values[k]!==''&&Number(values[k])>=0))&&keys().every(k=>values[k]===undefined||values[k]===''||Number(values[k])>=0)}
+function validate(){if(el('save'))el('save').disabled=!valid()}
+function save(){if(!valid())return;saved={mode,rule,date,result,values:{...values}};stage='done';render()}
+const keys=()=>mode==='Cricket'?['mpr','rounds']:['ppd','avg','rest','rounds'];
+const labels={ppd:'PPD',avg:'AVG',rest:'Restpunkte',rounds:'Runden',mpr:'MPR'};
+function btn(text,fn,kind='primary'){return '<button class="'+kind+'" onclick="'+fn+'">'+text+'</button>'}
+function methods(){return '<button class="method" onclick="start(\'camera\')"><span class="icon">▣</span><span><strong>Foto aufnehmen</strong><small>Statistik am Automaten fotografieren</small></span></button><button class="method" onclick="start(\'gallery\')"><span class="icon">▧</span><span><strong>Aus Galerie wählen</strong><small>Vorhandenes Foto verwenden</small></span></button>'+btn('Manuell eingeben',"start('manual')",'secondary')}
+function photo(){let s=scene();return '<div class="photo"><div class="photo-title">'+(s.rule||'STATISTIK')+'</div><table><tr><th>Spieler</th>'+(s.mode==='Cricket'?'<th>MPR</th>':'<th>PPD</th><th>AVG</th><th>Rest</th>')+'<th>Rnd.</th></tr>'+s.players.map((p,i)=>'<tr class="'+(selected===i?'chosen':'')+'"><td>'+p.name+'</td>'+(s.mode==='Cricket'?'<td>'+(p.mpr||'–')+'</td>':'<td>'+p.ppd+'</td><td>'+p.avg+'</td><td>'+p.rest+'</td>')+'<td>'+(p.rounds||'–')+'</td></tr>').join('')+'</table><small>Simulierte HB10-Anzeige</small></div>'}
+function players(){return '<div class="players">'+scene().players.map((p,i)=>'<button class="player '+(selected===i?'selected':'')+'" onclick="pick('+i+')"><strong>'+p.name+'</strong><small>'+p.result+'</small></button>').join('')+'</div>'}
+function selectField(label,opts,current,action){return '<label class="field">'+label+'<select onchange="'+action+'">'+opts.map(o=>'<option '+(o===current?'selected':'')+'>'+o+'</option>').join('')+'</select></label>'}
+function basics(){return '<div class="fields">'+selectField('Spielmodus',['X01','Cricket'],mode,'changeMode(this.value)')+selectField('Ergebnis',['Unbekannt','Gewonnen','Verloren'],result,'result=this.value;validate()')+'<label class="field full">Spielvariante / Regeln<input placeholder="Unbekannt" value="'+rule+'" oninput="rule=this.value"></label><label class="field full">Datum und Uhrzeit<input type="datetime-local" value="'+date+'" oninput="date=this.value;validate()"></label></div>'}
+function metrics(card=false){return '<div class="'+(card?'metric-cards':'fields')+'">'+keys().map(k=>'<label class="field">'+labels[k]+'<input type="number" min="0" step="'+(['rounds','rest'].includes(k)?'1':'0.01')+'" placeholder="–" value="'+(values[k]??'')+'" oninput="put(\''+k+'\',this.value)"><small id="origin-'+k+'" class="'+(values[k]===undefined||values[k]===''?'missing':'')+'">'+(values[k]===undefined||values[k]===''?'Unbekannt':origins[k])+'</small></label>').join('')+'</div>'}
+function actions(){return '<button class="primary" id="save" onclick="save()">Partie speichern</button>'+btn('Abbrechen','reset()','quiet')}
+function retry(){return '<div class="split">'+btn('Neues Foto',"start('camera')",'secondary')+btn('Manuell',"start('manual')",'secondary')+'</div>'}
+function steps(){return '<div class="steps"><span class="'+(stage==='entry'?'active':'')+'">1 · Erfassen</span><span class="'+(stage==='select'?'active':'')+'">2 · Zuordnen</span><span class="'+(stage==='review'?'active':'')+'">3 · Prüfen</span></div>'}
+function entry(){return '<h1>Partie erfassen</h1>'+methods()}
+function failed(){return '<h1>Foto nicht erkannt</h1><div class="notice">Die Statistik konnte nicht zuverlässig erkannt werden.</div>'+retry()}
+function reviewNotice(){return source==='manual'?'':selected!==-1?'<div class="notice '+(el('scenario').value==='partial'?'':'ok')+'">'+(el('scenario').value==='partial'?'Einige Werte fehlen.':'Erkannte Werte bitte prüfen.')+'</div>':''}
+function VariantA(){if(stage==='entry')return steps()+entry();if(stage==='failed')return steps()+failed();if(stage==='select')return steps()+'<h1>Wer bist du?</h1>'+photo()+players()+retry();return steps()+'<h1>Statistik prüfen</h1>'+reviewNotice()+(selected!==-1?'<p>'+scene().players[selected].name+' · '+scene().rule+'</p>'+btn('Spieler wechseln',"stage='select';render()",'quiet'):'')+'<h2>Kennzahlen</h2>'+metrics()+'<h2>Partiedaten</h2>'+basics()+actions()}
+function VariantB(){if(stage==='entry')return '<h1>Neue Partie</h1><div class="panel">'+methods()+'</div><h2>Manuelle Eingabe sofort starten</h2>'+btn('X01 erfassen',"start('manual')",'secondary')+btn('Cricket erfassen',"start('manual');changeMode('Cricket')",'secondary');if(stage==='failed')return failed();return '<h1>Neue Partie</h1>'+(source!=='manual'?photo()+'<h2>Dein Spieler</h2>'+players():'')+(stage==='select'?'<div class="notice">Wähle deine Spielerstatistik.</div>'+retry():reviewNotice()+'<div class="panel"><h2>Partiedaten</h2>'+basics()+'</div><div class="panel"><h2>Kennzahlen</h2>'+metrics()+'</div>'+actions())}
+function VariantC(){if(stage==='entry')return '<h1>Wie lief deine letzte Partie?</h1><div class="panel"><h2>Statistik fotografieren</h2>'+btn('▣  Kamera öffnen',"start('camera')")+btn('Galerie öffnen',"start('gallery')",'quiet')+'</div>'+btn('Werte selbst eintragen',"start('manual')",'secondary');if(stage==='failed')return failed();if(stage==='select')return '<h1>Deine Statistik</h1>'+photo()+players()+retry();return '<h1>Deine Leistung</h1>'+(selected!==-1?'<p>'+scene().players[selected].name+' · '+scene().rule+'</p><details><summary>Foto und Spielerwahl</summary>'+photo()+players()+'</details>':'')+reviewNotice()+metrics(true)+'<div class="panel"><h2>Spielinformationen</h2>'+basics()+'</div>'+actions()}
+function render(){el('variantLabel').textContent=({A:'A · Geführte Schritte',B:'B · Kompakte Erfassung',C:'C · Kennzahlen im Fokus'})[variant];el('app').innerHTML=stage==='done'?'<div class="done"><div class="check">✓</div><h1>Partie gespeichert</h1><p>'+saved.mode+' · '+saved.result+'</p>'+btn('Weitere Partie','reset()')+'</div>':({A:VariantA,B:VariantB,C:VariantC})[variant]();validate()}
+document.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key==='ArrowLeft')cycle(-1);if(e.key==='ArrowRight')cycle(1)});
+reset();
+</script>
