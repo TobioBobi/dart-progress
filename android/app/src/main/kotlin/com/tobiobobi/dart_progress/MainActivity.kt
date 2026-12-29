@@ -19,9 +19,15 @@ class MainActivity : FlutterActivity() {
     private val photoDirectory get() = File(cacheDir, "capture")
     private data class PhotoRequest(val result: MethodChannel.Result, val file: File, val activityCode: Int)
     private var pending: PhotoRequest? = null
+    private var textRecognition: LocalTextRecognition? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        textRecognition?.close()
+        val recognition = LocalTextRecognition(applicationContext, photoDirectory)
+        textRecognition = recognition
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dart_progress/recognition")
+            .setMethodCallHandler(recognition::handle)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dart_progress/photos")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -43,6 +49,11 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    override fun onDestroy() {
+        textRecognition?.close()
+        super.onDestroy()
     }
 
     private fun launchGallery() {
