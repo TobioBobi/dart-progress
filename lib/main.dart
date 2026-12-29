@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -9,6 +11,7 @@ import 'domain.dart';
 import 'statistics.dart';
 import 'progress_chart.dart';
 import 'photo_capture.dart';
+import 'recognition.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -457,11 +460,17 @@ class _CapturePageState extends State<CapturePage> {
   bool? doubleIn, doubleOut;
   GameOutcome outcome = GameOutcome.unknown;
   bool saving = false, dirty = false, allowPop = false;
-  bool picking = false;
+  bool picking = false, recognizing = false, editedSinceRecognition = false;
+  int recognitionGeneration = 0, formGeneration = 0;
+  Recognition? recognized;
+  int? selectedPlayer;
+  Map<EntryField, double> recognizedMetrics = {};
+  bool get needsPlayer => recognized != null && selectedPlayer == null;
   CapturedPhoto? photo;
   String? photoError;
   PhotoCapture get photos => widget.photos ?? PhotoCapture.platform;
-  bool get busy => saving || picking;
+  bool get busy => saving || picking || recognizing;
+  bool get formDisabled => busy || needsPlayer;
   Map<EntryField, String> errors = {};
   String? saveError;
 
@@ -475,6 +484,7 @@ class _CapturePageState extends State<CapturePage> {
   }
 
   void clearPhoto() {
+    recognitionGeneration++;
     final selected = photo;
     if (selected == null) return;
     photo = null;
@@ -499,9 +509,12 @@ class _CapturePageState extends State<CapturePage> {
       }
       if (selected != null) {
         setState(() {
+          if (recognized != null) resetRecognizedForm();
           photo = selected;
           dirty = true;
+          picking = false;
         });
+        if (photos.recognition != null) unawaited(recognizePhoto(selected));
       }
     } catch (error) {
       if (mounted) {
@@ -515,6 +528,117 @@ class _CapturePageState extends State<CapturePage> {
     } finally {
       if (mounted) setState(() => picking = false);
     }
+  }
+
+  Future<void> recognizePhoto(CapturedPhoto selected) async {
+    final generation = ++recognitionGeneration;
+    bool cancelled() => !mounted || generation != recognitionGeneration;
+    setState(() => recognizing = true);
+    try {
+      final result = await photos.recognition!.recognize(
+        selected.file,
+        cancelled: cancelled,
+      );
+      if (cancelled()) return;
+      setState(() {
+        if (result == null || result.players.isEmpty) {
+          photoError = 'Keine Statistik erkannt. Bitte Foto ersetzen oder manuell erfassen.';
+          return;
+        }
+        recognized = result;
+        applyPlayer(
+          result.players.length == 1 ? result.players.keys.single : null,
+        );
+      });
+    } catch (_) {
+      if (!cancelled()) {
+        setState(
+          () => photoError = 'Foto konnte nicht ausgewertet werden. Bitte erneut versuchen oder manuell erfassen.',
+        );
+      }
+    } finally {
+      if (!cancelled()) setState(() => recognizing = false);
+    }
+  }
+
+  void cancelRecognition() {
+    setState(() {
+      recognitionGeneration++;
+      recognizing = false;
+      photoError = 'Erkennung abgebrochen. Du kannst manuell erfassen.';
+    });
+  }
+
+  void resetRecognizedForm() {
+    recognized = null;
+    selectedPlayer = null;
+    recognizedMetrics = {};
+    for (final controller in fields.values) {
+      controller.clear();
+    }
+    doubleIn = doubleOut = null;
+    outcome = GameOutcome.unknown;
+    errors = {};
+    formGeneration++;
+  }
+
+  void applyPlayer(int? player) {
+    final result = recognized!;
+    selectedPlayer = player;
+    for (final controller in fields.values) {
+      controller.clear();
+    }
+    mode = result.mode;
+    doubleIn = result.doubleIn;
+    doubleOut = result.doubleOut;
+    outcome = GameOutcome.unknown;
+    fields[EntryField.startPoints]!.text = result.startPoints?.toString() ?? '';
+    fields[EntryField.rounds]!.text = result.rounds?.toString() ?? '';
+    fields[EntryField.playerCount]!.text = result.playerCount?.toString() ?? '';
+    fields[EntryField.machineType]!.text = result.machineType;
+    recognizedMetrics = result.players[player] ?? {};
+    for (final metric in recognizedMetrics.entries) {
+      fields[metric.key]!.text = numberLabel(metric.value);
+    }
+    errors = {};
+    editedSinceRecognition = false;
+    formGeneration++;
+  }
+
+  Future<void> choosePlayer(int player) async {
+    if (busy || player == selectedPlayer) return;
+    FocusScope.of(context).unfocus();
+    if (editedSinceRecognition) {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Spieler wechseln?'),
+          content: const Text(
+            'Deine manuellen Eingaben und Korrekturen gehen verloren.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Weiter erfassen'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Verwerfen'),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || confirmed != true) return;
+      date = widget.date;
+    }
+    setState(() => applyPlayer(player));
+  }
+
+  void useManualEntry() {
+    setState(() {
+      resetRecognizedForm();
+      photoError = null;
+    });
   }
 
   ImageProvider preview(CapturedPhoto selected) {
@@ -608,11 +732,12 @@ class _CapturePageState extends State<CapturePage> {
         time.minute,
       );
       dirty = true;
+      editedSinceRecognition = true;
     });
   }
 
   Future<void> save() async {
-    if (busy) return;
+    if (formDisabled) return;
     final parseErrors = <EntryField, String>{};
     int? integer(EntryField field) {
       final text = fields[field]!.text.trim();
@@ -633,7 +758,16 @@ class _CapturePageState extends State<CapturePage> {
         parseErrors[field] = 'Gültige Zahl eingeben.';
         return null;
       }
-      return Metric(value, definition);
+      final original = recognizedMetrics[field];
+      return Metric(
+        value,
+        definition,
+        origin: original == null
+            ? ValueOrigin.manual
+            : original == value
+            ? ValueOrigin.recognized
+            : ValueOrigin.corrected,
+      );
     }
 
     final machine = fields[EntryField.machineType]!.text.trim();
@@ -694,7 +828,7 @@ class _CapturePageState extends State<CapturePage> {
         padding: const EdgeInsets.only(bottom: 12),
         child: TextField(
           key: ValueKey(field),
-          enabled: !saving,
+          enabled: !formDisabled,
           controller: fields[field],
           keyboardType: text
               ? TextInputType.text
@@ -709,6 +843,7 @@ class _CapturePageState extends State<CapturePage> {
           ),
           onChanged: (_) => setState(() {
             dirty = true;
+            editedSinceRecognition = true;
             errors.remove(field);
           }),
         ),
@@ -718,7 +853,9 @@ class _CapturePageState extends State<CapturePage> {
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: DropdownButtonFormField<RuleChoice>(
-          key: ValueKey(label),
+          key: formGeneration == 0
+              ? ValueKey(label)
+              : ValueKey((label, formGeneration)),
           initialValue: RuleChoice.values.singleWhere(
             (choice) => choice.value == value,
           ),
@@ -730,11 +867,12 @@ class _CapturePageState extends State<CapturePage> {
                     DropdownMenuItem(value: choice, child: Text(choice.label)),
               )
               .toList(),
-          onChanged: saving
+          onChanged: formDisabled
               ? null
               : (selected) => setState(() {
                   changed(selected?.value);
                   dirty = true;
+                  editedSinceRecognition = true;
                 }),
         ),
       );
@@ -814,19 +952,54 @@ class _CapturePageState extends State<CapturePage> {
               ),
               if (photo != null)
                 TextButton(
-                  onPressed: busy ? null : () => setState(clearPhoto),
+                  onPressed: busy
+                      ? null
+                      : () => setState(() {
+                          clearPhoto();
+                          if (recognized != null) resetRecognizedForm();
+                        }),
                   child: const Text('Foto entfernen'),
                 ),
             ],
           ),
-          if (picking) const LinearProgressIndicator(),
+          if (picking || recognizing) const LinearProgressIndicator(),
+          if (recognizing) ...[
+            const Text('Foto wird ausgewertet \u2026'),
+            TextButton(
+              onPressed: cancelRecognition,
+              child: const Text('Erkennung abbrechen'),
+            ),
+          ],
+          if (recognized != null) ...[
+            Text(
+              'Eigener Spieler',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final player in recognized!.players.keys)
+                  ChoiceChip(
+                    label: Text('Spieler $player'),
+                    selected: selectedPlayer == player,
+                    onSelected: busy ? null : (_) => choosePlayer(player),
+                  ),
+              ],
+            ),
+            TextButton(
+              onPressed: busy ? null : useManualEntry,
+              child: const Text('Manuell erfassen'),
+            ),
+          ],
           if (photoError != null)
             Text(
               photoError!,
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           Text(
-            'Manuelle Erfassung',
+            recognized == null
+                ? 'Manuelle Erfassung'
+                : 'Statistik kontrollieren',
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 12),
@@ -836,17 +1009,18 @@ class _CapturePageState extends State<CapturePage> {
               ButtonSegment(value: GameMode.cricket, label: Text('Cricket')),
             ],
             selected: {mode},
-            onSelectionChanged: saving
+            onSelectionChanged: formDisabled
                 ? null
                 : (selection) => setState(() {
                     mode = selection.single;
                     errors = {};
                     dirty = true;
+                    editedSinceRecognition = true;
                   }),
           ),
           const SizedBox(height: 12),
           OutlinedButton.icon(
-            onPressed: saving ? null : changeDate,
+            onPressed: formDisabled ? null : changeDate,
             icon: const Icon(Icons.calendar_today),
             label: Text(dateLabel(date)),
           ),
@@ -865,7 +1039,9 @@ class _CapturePageState extends State<CapturePage> {
           field(EntryField.rounds),
           field(EntryField.machineType, text: true),
           DropdownButtonFormField<GameOutcome>(
-            key: const ValueKey(EntryField.outcome),
+            key: formGeneration == 0
+                ? const ValueKey(EntryField.outcome)
+                : ValueKey((EntryField.outcome, formGeneration)),
             initialValue: outcome,
             decoration: InputDecoration(
               labelText: EntryField.outcome.label,
@@ -880,11 +1056,12 @@ class _CapturePageState extends State<CapturePage> {
                   ),
                 )
                 .toList(),
-            onChanged: saving
+            onChanged: formDisabled
                 ? null
                 : (value) => setState(() {
                     outcome = value!;
                     dirty = true;
+                    editedSinceRecognition = true;
                     errors.remove(EntryField.outcome);
                   }),
           ),
@@ -915,7 +1092,7 @@ class _CapturePageState extends State<CapturePage> {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           FilledButton(
-            onPressed: busy ? null : save,
+            onPressed: formDisabled ? null : save,
             child: Text(saving ? 'Speichern …' : 'Speichern'),
           ),
           TextButton(

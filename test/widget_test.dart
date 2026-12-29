@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:dart_progress/domain.dart';
 import 'package:dart_progress/main.dart';
 import 'package:dart_progress/photo_capture.dart';
+import 'package:dart_progress/recognition.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -96,7 +97,182 @@ Future<void> save(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+class PendingRecognition implements PhotoRecognition {
+  final pending = Completer<Recognition?>();
+  @override
+  Future<Recognition?> recognize(
+    File photo, {
+    required bool Function() cancelled,
+  }) => pending.future;
+}
+
 void main() {
+  for (final (label, result) in <(String, Recognition?)>[
+    (
+      'single player',
+      const Recognition(
+        players: {
+          4: {EntryField.remaining: 0},
+        },
+      ),
+    ),
+    ('failed recognition', null),
+  ]) {
+    testWidgets('$label can be saved with partial values', (tester) async {
+      final repository = MemoryRepository();
+      final root = Directory.systemTemp.createTempSync('ocr-single');
+      addTearDown(() => root.deleteSync(recursive: true));
+      final recognition = PendingRecognition();
+      final photos = PhotoCapture(
+        directory: () async => root,
+        recognition: recognition,
+        pick: (_, target) async {
+          target.writeAsBytesSync(
+            base64Decode(
+              'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=',
+            ),
+          );
+          return true;
+        },
+      );
+      await start(tester, repository, photos: photos);
+      await openCapture(tester);
+      await tester.tap(find.text('Foto ausw\u00e4hlen'));
+      await tester.pump();
+      await tester.pump();
+      recognition.pending.complete(result);
+      await tester.pumpAndSettle();
+      if (result == null) {
+        expect(find.textContaining('Keine Statistik erkannt'), findsOneWidget);
+      }
+      await enter(tester, EntryField.ppd, '12');
+      await save(tester);
+      final entry = repository.entries.single;
+      expect(entry.ppd!.origin, ValueOrigin.manual);
+      expect(entry.remaining?.value, result == null ? null : 0);
+      expect(
+        entry.remaining?.origin,
+        result == null ? null : ValueOrigin.recognized,
+      );
+      expect(root.listSync(), isEmpty);
+    });
+  }
+
+  testWidgets(
+    'cancelling recognition ignores a late result and permits a manual entry',
+    (tester) async {
+      final repository = MemoryRepository();
+      final root = Directory.systemTemp.createTempSync('ocr-cancel');
+      addTearDown(() => root.deleteSync(recursive: true));
+      final recognition = PendingRecognition();
+      final photos = PhotoCapture(
+        directory: () async => root,
+        recognition: recognition,
+        pick: (_, target) async {
+          target.writeAsBytesSync(
+            base64Decode(
+              'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=',
+            ),
+          );
+          return true;
+        },
+      );
+      await start(tester, repository, photos: photos);
+      await openCapture(tester);
+      await tester.tap(find.text('Foto ausw\u00e4hlen'));
+      await tester.pump();
+      await tester.pump();
+      await tester.tap(find.text('Erkennung abbrechen'));
+      await tester.pumpAndSettle();
+      recognition.pending.complete(
+        const Recognition(
+          players: {
+            4: {EntryField.ppd: 37.6},
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Spieler 4'), findsNothing);
+      await enter(tester, EntryField.ppd, '12');
+      await save(tester);
+      expect(repository.entries.single.ppd!.value, 12);
+      expect(repository.entries.single.ppd!.origin, ValueOrigin.manual);
+      expect(root.listSync(), isEmpty);
+    },
+  );
+
+  testWidgets(
+    'OCR waits for player selection, confirms switching and saves corrected and recognized metrics',
+    (tester) async {
+      final repository = MemoryRepository();
+      final root = Directory.systemTemp.createTempSync('ocr-widget');
+      addTearDown(() => root.deleteSync(recursive: true));
+      final recognition = PendingRecognition();
+      final photos = PhotoCapture(
+        directory: () async => root,
+        recognition: recognition,
+        pick: (_, target) async {
+          target.writeAsBytesSync(
+            base64Decode(
+              'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=',
+            ),
+          );
+          return true;
+        },
+      );
+      await start(tester, repository, photos: photos);
+      await openCapture(tester);
+      await tester.tap(find.text('Foto auswählen'));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Foto wird ausgewertet …'), findsOneWidget);
+      recognition.pending.complete(
+        const Recognition(
+          startPoints: 301,
+          doubleIn: true,
+          rounds: 3,
+          players: {
+            1: {EntryField.remaining: 100},
+            4: {
+              EntryField.remaining: 0,
+              EntryField.ppd: 37.6,
+              EntryField.avg: 100.3,
+            },
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Spieler 1'));
+      await tester.pumpAndSettle();
+      await enter(tester, EntryField.ppd, '15');
+      await reveal(tester, find.text('Spieler 4'), delta: -250);
+      await tester.tap(find.text('Spieler 4'));
+      await tester.pumpAndSettle();
+      expect(find.text('Spieler wechseln?'), findsOneWidget);
+      await tester.tap(find.text('Weiter erfassen'));
+      await tester.pumpAndSettle();
+      final ppdField = find.byKey(const ValueKey(EntryField.ppd));
+      await reveal(tester, ppdField);
+      expect(tester.widget<TextField>(ppdField).controller!.text, '15');
+      await reveal(tester, find.text('Spieler 4'), delta: -250);
+      await tester.tap(find.text('Spieler 4'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Verwerfen'));
+      await tester.pumpAndSettle();
+      await enter(tester, EntryField.ppd, '37,5');
+      await save(tester);
+      final entry = repository.entries.single;
+      expect(entry.ppd!.value, 37.5);
+      expect(entry.ppd!.origin, ValueOrigin.corrected);
+      expect(entry.avg!.value, 100.3);
+      expect(entry.avg!.origin, ValueOrigin.recognized);
+      expect(entry.remaining!.value, 0);
+      expect(entry.machineType, 'HB10');
+      expect(entry.startPoints, 301);
+      expect(root.listSync(), isEmpty);
+    },
+  );
+
   testWidgets(
     'Fotoauswahl, Ersatz, Ablehnung, Speicherfehler und Speicherung',
     (tester) async {

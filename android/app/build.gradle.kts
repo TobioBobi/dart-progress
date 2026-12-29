@@ -46,6 +46,7 @@ kotlin {
 
 dependencies {
     implementation("androidx.activity:activity:1.8.1")
+    implementation("com.google.mlkit:text-recognition:16.0.1")
 }
 
 flutter {

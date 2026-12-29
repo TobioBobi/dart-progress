@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:uuid/uuid.dart';
 
+import 'recognition.dart';
+
 enum PhotoSource { camera, gallery }
 
 /// A photo copied into an app-owned capture directory.
@@ -14,10 +16,15 @@ class CapturedPhoto {
 
 /// Each photo owns a directory for its temporary processing files.
 class PhotoCapture {
-  const PhotoCapture({required this.directory, required this.pick});
+  const PhotoCapture({
+    required this.directory,
+    required this.pick,
+    this.recognition,
+  });
 
   static const _channel = MethodChannel('dart_progress/photos');
   static final platform = PhotoCapture(
+    recognition: const LocalPhotoRecognition(),
     directory: () async =>
         Directory((await _channel.invokeMethod<String>('directory'))!),
     pick: (source, target) async =>
@@ -28,6 +35,7 @@ class PhotoCapture {
         false,
   );
 
+  final PhotoRecognition? recognition;
   final Future<Directory> Function() directory;
   final Future<bool> Function(PhotoSource source, File target) pick;
 

@@ -22,6 +22,9 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val recognition = LocalTextRecognition(applicationContext, photoDirectory)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dart_progress/recognition")
+            .setMethodCallHandler(recognition::handle)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dart_progress/photos")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
