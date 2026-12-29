@@ -55,7 +55,8 @@ String variantLabel(ResultEntry entry) => [
   if (entry.doubleIn != null) 'Double In: ${entry.doubleIn! ? 'Ja' : 'Nein'}',
   if (entry.doubleOut != null)
     'Double Out: ${entry.doubleOut! ? 'Ja' : 'Nein'}',
-  if (entry.cricketRoundLimit != null) '${entry.cricketRoundLimit} Runden',
+  if (entry.cricketRoundLimit != null)
+    'Rundenlimit: ${entry.cricketRoundLimit}',
 ].join(' · ');
 
 class DartProgressApp extends StatelessWidget {

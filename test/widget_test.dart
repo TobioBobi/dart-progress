@@ -80,6 +80,25 @@ Future<void> save(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('Cricket mit bekanntem Ergebnis und unbekannter MPR speichern', (
+    tester,
+  ) async {
+    final repository = MemoryRepository();
+    await start(tester, repository);
+    await openCapture(tester);
+    await tester.tap(find.text('Cricket'));
+    await tester.pumpAndSettle();
+    final outcome = find.byKey(const ValueKey(EntryField.outcome));
+    await reveal(tester, outcome);
+    await tester.tap(outcome);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Gewonnen').last);
+    await tester.pumpAndSettle();
+    await save(tester);
+    expect(repository.entries.single.mode, GameMode.cricket);
+    expect(repository.entries.single.outcome, GameOutcome.won);
+    expect(repository.entries.single.mpr, isNull);
+  });
   testWidgets(
     'Cricket-Modus prüft Mindestangaben und erhält den Entwurf bei Wechsel und Speicherfehler',
     (tester) async {
@@ -97,6 +116,15 @@ void main() {
       await save(tester);
       expect(find.textContaining('Maximal 9 Marks'), findsWidgets);
       await enter(tester, EntryField.mpr, '2,5', delta: -250);
+      await reveal(tester, find.text('X01'), delta: -250);
+      await tester.tap(find.text('X01'));
+      await tester.pumpAndSettle();
+      await reveal(tester, find.byKey(const ValueKey(EntryField.ppd)));
+      expect(find.text('12'), findsOneWidget);
+      await reveal(tester, find.text('Cricket'), delta: -250);
+      await tester.tap(find.text('Cricket'));
+      await tester.pumpAndSettle();
+      await reveal(tester, find.byKey(const ValueKey(EntryField.mpr)));
       await tester.tap(find.byTooltip('Abbrechen'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Weiter erfassen'));
