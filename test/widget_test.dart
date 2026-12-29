@@ -98,6 +98,12 @@ Future<void> save(WidgetTester tester) async {
 }
 
 class PendingRecognition implements PhotoRecognition {
+  bool wasCancelled = false;
+  @override
+  Future<void> cancel(File photo) async {
+    wasCancelled = true;
+  }
+
   final pending = Completer<Recognition?>();
   @override
   Future<Recognition?> recognize(
@@ -107,6 +113,37 @@ class PendingRecognition implements PhotoRecognition {
 }
 
 void main() {
+  testWidgets('existing manual values survive declining a photo replacement', (
+    tester,
+  ) async {
+    final repository = MemoryRepository();
+    final root = Directory.systemTemp.createTempSync('ocr-manual');
+    addTearDown(() => root.deleteSync(recursive: true));
+    var picks = 0;
+    final photos = PhotoCapture(
+      directory: () async => root,
+      recognition: PendingRecognition(),
+      pick: (_, _) async {
+        picks++;
+        return false;
+      },
+    );
+    await start(tester, repository, photos: photos);
+    await openCapture(tester);
+    await enter(tester, EntryField.ppd, '15');
+    final pick = find.text('Foto ausw\u00e4hlen');
+    await reveal(tester, pick, delta: -250);
+    await tester.tap(pick);
+    await tester.pumpAndSettle();
+    expect(find.text('Foto verwenden?'), findsOneWidget);
+    await tester.tap(find.text('Weiter erfassen'));
+    await tester.pumpAndSettle();
+    expect(picks, 0);
+    final ppd = find.byKey(const ValueKey(EntryField.ppd));
+    await reveal(tester, ppd);
+    expect(tester.widget<TextField>(ppd).controller!.text, '15');
+  });
+
   for (final (label, result) in <(String, Recognition?)>[
     (
       'single player',
@@ -184,6 +221,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Erkennung abbrechen'));
       await tester.pumpAndSettle();
+      expect(recognition.wasCancelled, isTrue);
       recognition.pending.complete(
         const Recognition(
           players: {

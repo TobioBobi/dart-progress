@@ -56,15 +56,17 @@ Gemessen auf Android 16 (API 36.1) x86_64 mit Flugmodus und ohne Standard-Netzwe
 | Rotation 90° | 7/8 | 7/8 (87,5 %) | 100 % | 1, 2, 3, 4 | 4 | X01 |
 | Rotation 180° | 7/8 | 7/8 (87,5 %) | 100 % | 1, 2, 3, 4 | 4 | X01 |
 | Rotation 270° | 8/8 | 8/8 (100 %) | 100 % | 1, 2, 3, 4 | 4 | X01 |
-| Hintergrund | 7/8 | 8/8 (100 %) | 100 % | 1, 2, 3, 4 | 4 | X01 |
+| JPEG mit EXIF-Drehung 90° | 8/8 | 8/8 (100 %) | 100 % | 1, 2, 3, 4 | 4 | X01 |
+| Hintergrund | 7/8 | 7/8 (87,5 %) | 100 % | 1, 2, 3, 4 | 4 | X01 |
 | Hintergrund / automatischer Ausschnitt (Experiment) | 8/8 | 8/8 (100 %) | 100 % | 1, 2, 3, 4 | 4 | X01 |
 | Abgeschnittener Bildschirm | 6/6 | 6/6 (100 %) | 100 % | 1, 2, 4 | 4 | X01 |
 | Fehlende Beschriftungen und AVG | 5/6 | 5/6 (83,3 %) | 100 % | 2, 3, 4 | unbekannt | X01 |
 | X01-Rangliste | 0 Übernahmen | 0 Übernahmen | undefiniert | – | – | unbekannt |
 | Cricket-Rangliste | 0 Übernahmen | 0 Übernahmen | undefiniert | – | – | unbekannt |
 | Cricket-Statistik (unbekanntes Format in #21) | 0 Übernahmen | 0 Übernahmen | undefiniert | – | – | unbekannt |
+| Fremdes Anzeigeformat mit X01-ähnlichem Layout (Count Up) | 0 Übernahmen | 0 Übernahmen | undefiniert | – | – | unbekannt |
 | Zwischenstand (synthetisch) | 0 Übernahmen | 0 Übernahmen | undefiniert | – | – | unbekannt |
 
-Die Rotationen werden von ML Kit beziehungsweise bei Bedarf durch den Drehversuch berücksichtigt. Die produktive automatische Entzerrung verbessert die Perspektivquote von 6/8 auf 7/8. Die automatische Bildschirm-Lokalisierung und der Ausschnitt verbessern die Hintergrundquote von 7/8 auf 8/8. Die zusätzliche Kontrastkorrektur verschlechterte die Quote bei Dunkelheit und Unschärfe, daher wird sie nicht produktiv eingesetzt. Alle angegebenen Spielerzuordnungen sind korrekt. Die Stichprobe besteht aus einem Herstelleroriginal und reproduzierbar veränderten Bildern; daraus lässt sich keine allgemeine Präzisionsgarantie für weitere Bilder ableiten.
+Die Rotationen werden von ML Kit beziehungsweise bei Bedarf durch den Drehversuch berücksichtigt. Die produktive automatische Entzerrung verbessert die Perspektivquote von 6/8 auf 7/8. Der automatisch gefundene Ausschnitt verbessert die Hintergrundquote im separaten Bildexperiment von 7/8 auf 8/8. Im produktiven Erkennungsweg bleibt AVG nach der konservativen Zusammenführung der beiden Lesungen unbekannt (7/8). Die zusätzliche Kontrastkorrektur verschlechterte die Quote bei Dunkelheit und Unschärfe, daher wird sie nicht produktiv eingesetzt. Alle angegebenen Spielerzuordnungen sind korrekt. Die Stichprobe besteht aus einem Herstelleroriginal und reproduzierbar veränderten Bildern; daraus lässt sich keine allgemeine Präzisionsgarantie für weitere Bilder ableiten.
 
-Der Ablauf-Integrationstest lädt das Herstelleroriginal über die Fotoeingabe, wählt Spieler 4, korrigiert PPD auf 37,5 und speichert. Nach erneutem Öffnen einer SQLite-Testdatenbank sind PPD mit korrigierter Wertherkunft, AVG 100,3 mit erkannter Wertherkunft, Restpunkte 0 und Automatentyp HB10 erhalten. Das temporäre Foto ist entfernt. Zusätzlich sind alle 39 Flutter-Unit- und Widget-Tests bestanden und die statische Analyse ist ohne Befund.
+Der Ablauf-Integrationstest lädt das Herstelleroriginal über die Fotoeingabe, wählt Spieler 4, korrigiert PPD auf 37,5 und speichert. Nach erneutem Öffnen einer SQLite-Testdatenbank sind PPD mit korrigierter Wertherkunft, AVG 100,3 mit erkannter Wertherkunft, Restpunkte 0 und Automatentyp HB10 erhalten. Das temporäre Foto ist entfernt. Zusätzlich sind alle 46 Flutter-Unit- und Widget-Tests bestanden und die statische Analyse ist ohne Befund.

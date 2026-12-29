@@ -94,6 +94,15 @@ def prepare():
     draw.rectangle((220, 100, 810, 137), fill=(0, 0, 0))
     draw.text((240, 100), 'ZWISCHENSTAND', font=ImageFont.load_default(size=30), fill='white')
     intermediate.save(PHOTOS / 'intermediate.png')
+    other = original.copy()
+    draw = ImageDraw.Draw(other)
+    draw.rectangle((0, 0, 300, 26), fill=(0, 0, 0))
+    draw.text((5, 2), 'COUNT UP', font=ImageFont.load_default(size=20), fill='white')
+    other.save(PHOTOS / 'unknown-x01-like.png')
+    orientation = Image.Exif()
+    orientation[274] = 6
+    original.rotate(90, expand=True).save(PHOTOS / 'exif-90.png', format='JPEG', quality=95, exif=orientation)
+
 
 
 

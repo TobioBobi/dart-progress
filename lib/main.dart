@@ -487,6 +487,7 @@ class _CapturePageState extends State<CapturePage> {
     recognitionGeneration++;
     final selected = photo;
     if (selected == null) return;
+    if (recognizing) unawaited(photos.recognition!.cancel(selected.file));
     photo = null;
     try {
       photos.remove(selected);
@@ -497,6 +498,11 @@ class _CapturePageState extends State<CapturePage> {
 
   Future<void> selectPhoto(PhotoSource source) async {
     if (busy) return;
+    if (editedSinceRecognition &&
+        !await confirmDiscardInputs('Foto verwenden?')) {
+      return;
+    }
+    if (!mounted) return;
     setState(() {
       picking = true;
       photoError = null;
@@ -562,6 +568,9 @@ class _CapturePageState extends State<CapturePage> {
   }
 
   void cancelRecognition() {
+    if (photo case final selected?) {
+      unawaited(photos.recognition!.cancel(selected.file));
+    }
     setState(() {
       recognitionGeneration++;
       recognizing = false;
@@ -573,6 +582,7 @@ class _CapturePageState extends State<CapturePage> {
     recognized = null;
     selectedPlayer = null;
     recognizedMetrics = {};
+    editedSinceRecognition = false;
     for (final controller in fields.values) {
       controller.clear();
     }
@@ -609,12 +619,19 @@ class _CapturePageState extends State<CapturePage> {
     if (busy || player == selectedPlayer) return;
     FocusScope.of(context).unfocus();
     if (editedSinceRecognition) {
-      final confirmed = await showDialog<bool>(
+      if (!await confirmDiscardInputs('Spieler wechseln?') || !mounted) return;
+      date = widget.date;
+    }
+    setState(() => applyPlayer(player));
+  }
+
+  Future<bool> confirmDiscardInputs(String title) async =>
+      await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Spieler wechseln?'),
+          title: Text(title),
           content: const Text(
-            'Deine manuellen Eingaben und Korrekturen gehen verloren.',
+            'Deine manuellen Eingaben und Korrekturen können verloren gehen.',
           ),
           actions: [
             TextButton(
@@ -627,17 +644,31 @@ class _CapturePageState extends State<CapturePage> {
             ),
           ],
         ),
-      );
-      if (!mounted || confirmed != true) return;
-      date = widget.date;
-    }
-    setState(() => applyPlayer(player));
-  }
+      ) ==
+      true;
 
-  void useManualEntry() {
+  Future<void> useManualEntry() async {
+    if (editedSinceRecognition &&
+        !await confirmDiscardInputs('Manuell erfassen?')) {
+      return;
+    }
+    if (!mounted) return;
     setState(() {
       resetRecognizedForm();
       photoError = null;
+    });
+  }
+
+  Future<void> removePhoto() async {
+    if (recognized != null &&
+        editedSinceRecognition &&
+        !await confirmDiscardInputs('Foto entfernen?')) {
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      clearPhoto();
+      if (recognized != null) resetRecognizedForm();
     });
   }
 
@@ -952,12 +983,7 @@ class _CapturePageState extends State<CapturePage> {
               ),
               if (photo != null)
                 TextButton(
-                  onPressed: busy
-                      ? null
-                      : () => setState(() {
-                          clearPhoto();
-                          if (recognized != null) resetRecognizedForm();
-                        }),
+                  onPressed: busy ? null : removePhoto,
                   child: const Text('Foto entfernen'),
                 ),
             ],

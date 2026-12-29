@@ -3,9 +3,11 @@ import 'dart:io';
 
 import 'package:dart_progress/domain.dart';
 import 'package:dart_progress/recognition.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   final fixtures = jsonDecode(
     File('test/fixtures/hb10-x01-lines.json').readAsStringSync(),
   ) as Map<String, dynamic>;
@@ -145,6 +147,86 @@ void main() {
       ),
       isTrue,
     );
+  });
+
+  test(
+    'other game headers are excluded even when the metric layout matches',
+    () {
+      final parser = Hb10X01Parser();
+      for (final title in ['COUNT UP', 'Training', 'FOO GAME']) {
+        final input = replace('301 Double In', title);
+        expect(parser.excludes(input), isTrue, reason: title);
+        expect(parser.parse(input), isNull, reason: title);
+      }
+    },
+  );
+
+  test('a second reading cannot restore a contradictory rest score or decimal-less PPD', () {
+    final parser = Hb10X01Parser();
+    final input = replace('PPD: 37.6', 'PPD: 376');
+    input.add(const TextLine('101', 24, 350, 78, 375));
+    final first = parser.parse(input)!;
+    final combined = first.combine(parse('x01-detail/original')!);
+    expect(combined.players[1], isEmpty);
+    expect(combined.players[4]!.containsKey(EntryField.ppd), isFalse);
+    expect(combined.players[4]![EntryField.avg], 100.3);
+  });
+
+  test('a points score exceeding every supported variant remains unknown', () {
+    final input = replace('100', '999');
+    input.removeWhere((line) => line.text == '301 Double In');
+    final result = Hb10X01Parser().parse(input)!;
+    expect(result.players[1], isEmpty);
+  });
+
+  test('an entirely positive rest grid is excluded before correction', () {
+    final input = snapshot('x01-detail/original')
+        .map(
+          (line) => line.text == '0' && line.top > 400
+              ? TextLine('10', line.left, line.top, line.right, line.bottom)
+              : line,
+        )
+        .toList();
+    final parser = Hb10X01Parser();
+    expect(parser.parse(input), isNull);
+    expect(parser.excludes(input), isTrue);
+  });
+
+  test('one remaining score cannot be assigned to two nearby labels', () {
+    final input = snapshot('x01-detail/original');
+    input.add(const TextLine('SPIELER 5', 15, 322, 74, 332));
+    final result = Hb10X01Parser().parse(input)!;
+    expect(result.players[1], isEmpty);
+    expect(result.players[5], isEmpty);
+  });
+
+  test('screen correction is tried after unsuccessful format recognition but never for an excluded layout', () async {
+    const channel = MethodChannel('dart_progress/recognition');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    var excluded = false;
+    var corrections = 0;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.arguments['correct'] == true) {
+        corrections++;
+        return fixtures['x01-detail/original'];
+      }
+      return excluded ? fixtures['x01-rank/original'] : [];
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    final service = LocalPhotoRecognition();
+    final result = await service.recognize(
+      File('fixture'),
+      cancelled: () => false,
+    );
+    expect(result!.players[4]![EntryField.ppd], 37.6);
+    expect(corrections, 1);
+    excluded = true;
+    expect(
+      await service.recognize(File('fixture'), cancelled: () => false),
+      isNull,
+    );
+    expect(corrections, 1);
   });
 
   test('rankings never offer values', () {

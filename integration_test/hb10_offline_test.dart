@@ -48,6 +48,38 @@ Future<void> copyFixture(String name, File target) async {
   }
 }
 
+void verifyMetadata(Recognition? result, String name, int visible) {
+  if (visible == 0) {
+    expect(result, isNull, reason: name);
+    return;
+  }
+  expect(result, isNotNull, reason: name);
+  expect(result!.mode, GameMode.x01, reason: name);
+  expect(result.machineType, 'HB10', reason: name);
+  expect(result.doubleOut, isNull, reason: name);
+  expect(result.playerCount, isNull, reason: name);
+  expect(
+    result.doubleIn,
+    result.startPoints == null ? isNull : isTrue,
+    reason: name,
+  );
+  final expectedPlayers = switch (name) {
+    'cropped' => [1, 2, 4],
+    'missing-labels' => [2, 3, 4],
+    _ => [1, 2, 3, 4],
+  };
+  expect(
+    result.players.keys.every(expectedPlayers.contains),
+    isTrue,
+    reason: name,
+  );
+  expect(
+    result.activePlayer,
+    name == 'missing-labels' ? isNull : 4,
+    reason: name,
+  );
+}
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   final capture = PhotoCapture.platform;
@@ -62,6 +94,7 @@ void main() {
     'rotation-90': 8,
     'rotation-180': 8,
     'rotation-270': 8,
+    'exif-90': 8,
     'background': 8,
     'background-auto': 8,
     'cropped': 6,
@@ -69,6 +102,7 @@ void main() {
     'x01-ranking': 0,
     'cricket-ranking': 0,
     'unknown': 0,
+    'unknown-x01-like': 0,
     'intermediate': 0,
   };
   testWidgets('bundled ML Kit recognizes benchmark photos without network', (
@@ -107,6 +141,7 @@ void main() {
               'HB10 raw $name: $baselineCorrect/${entry.value} correct, ${baselineValues.length} offered, players=${before?.players.keys.toList()}, active=${before?.activePlayer}',
             );
             expect(baselineCorrect, baselineValues.length, reason: 'raw $name');
+            verifyMetadata(before, name, entry.value);
           }
           final result = await recognition.recognize(
             photo.file,
@@ -120,17 +155,7 @@ void main() {
             'HB10 $name: $correct/${entry.value} correct, ${actual.length} offered, players=${result?.players.keys.toList()}, active=${result?.activePlayer}, format=${result?.mode.name}, values=$actual',
           );
           expect(correct, actual.length, reason: name);
-          if (entry.value == 0) {
-            expect(result, isNull, reason: name);
-          } else if (result != null) {
-            expect(result.mode, GameMode.x01);
-            expect(
-              result.players.keys.every((id) => [1, 2, 3, 4].contains(id)),
-              isTrue,
-            );
-            expect(result.activePlayer, anyOf(isNull, 4));
-            if (result.startPoints != null) expect(result.doubleIn, isTrue);
-          }
+          verifyMetadata(result, name, entry.value);
           if (name == 'original') {
             expect(actual, reference);
             expect(result!.players.keys, [1, 2, 3, 4]);
