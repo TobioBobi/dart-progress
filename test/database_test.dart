@@ -1,0 +1,101 @@
+import 'dart:io';
+
+import 'package:dart_progress/database.dart';
+import 'package:dart_progress/domain.dart';
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('Persönliches Profil und Ergebniseinträge überleben Neustart', () async {
+    final directory = await Directory.systemTemp.createTemp(
+      'dart-progress-test',
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    final file = File('${directory.path}/history.sqlite');
+    var db = ProgressDatabase(NativeDatabase(file));
+    final profileId = await db.personalProfile();
+    final entry = ResultEntry(
+      id: 'e1',
+      profileId: profileId,
+      playedAt: DateTime(2026, 12, 29),
+      remaining: const Metric(0, MetricDefinition.remainingPoints),
+    );
+    await db.save(entry);
+    await db.close();
+    db = ProgressDatabase(NativeDatabase(file));
+    addTearDown(db.close);
+    expect(await db.personalProfile(), profileId);
+    final history = await db.history();
+    expect(history.single.id, 'e1');
+    expect(history.single.remaining!.value, 0);
+    expect(history.single.ppd, isNull);
+  });
+
+  test('Wiederholte Speicheraktion und identische neue Partie bleiben unterscheidbar', () async {
+    final db = ProgressDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final profileId = await db.personalProfile();
+    ResultEntry entry(String id, int day) => ResultEntry(
+      id: id,
+      profileId: profileId,
+      playedAt: DateTime(2026, 12, day),
+      outcome: GameOutcome.won,
+    );
+    await Future.wait([
+      db.save(entry('older', 28)),
+      db.save(entry('older', 28)),
+    ]);
+    await db.save(entry('newer', 29));
+    await db.save(entry('repeat', 28));
+    final history = await db.history();
+    expect(history, hasLength(3));
+    expect(history.first.id, 'newer');
+    expect(
+      history.skip(1).map((entry) => entry.id),
+      unorderedEquals(['older', 'repeat']),
+    );
+  });
+
+  test(
+    'Migration von Schema 1 erhält Profil, Ursprungswerte und Herkunft',
+    () async {
+      final directory = await Directory.systemTemp.createTemp(
+        'dart-progress-migration',
+      );
+      addTearDown(() => directory.delete(recursive: true));
+      final file = File('${directory.path}/history.sqlite');
+      final old = ProgressDatabase(NativeDatabase(file));
+      final profileId = await old.personalProfile();
+      await old.save(
+        ResultEntry(
+          id: 'original',
+          profileId: profileId,
+          playedAt: DateTime(2026, 12, 29),
+          startPoints: 501,
+          doubleIn: false,
+          doubleOut: true,
+          playerCount: 2,
+          placement: 1,
+          rounds: 8,
+          outcome: GameOutcome.won,
+          avg: const Metric(51.5, MetricDefinition.average),
+        ),
+      );
+      await old.customStatement('ALTER TABLE results DROP COLUMN machine_type');
+      await old.customStatement('PRAGMA user_version = 1');
+      await old.close();
+      final migrated = ProgressDatabase(NativeDatabase(file));
+      addTearDown(migrated.close);
+      expect(await migrated.personalProfile(), profileId);
+      final entry = (await migrated.history()).single;
+      expect(entry.id, 'original');
+      expect(entry.startPoints, 501);
+      expect(entry.doubleOut, isTrue);
+      expect(entry.doubleIn, isFalse);
+      expect(entry.avg!.value, 51.5);
+      expect(entry.avg!.definition, MetricDefinition.average);
+      expect(entry.avg!.origin, ValueOrigin.manual);
+      expect(entry.machineType, isNull);
+    },
+  );
+}
