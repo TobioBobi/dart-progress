@@ -157,4 +157,49 @@ void main() {
     await tester.scrollUntilVisible(find.byKey(const ValueKey('cricket')), 200);
     expect(tester.takeException(), isNull);
   });
+  testWidgets('Nahe und deckungsgleiche Datenpunkte lassen sich auswählen', (
+    tester,
+  ) async {
+    final repository = MemoryRepository();
+    final date = DateTime(2026, 12, 28, 12);
+    for (final (id, playedAt, value) in [
+      ('old', DateTime(2026, 1, 1), 10.0),
+      ('first', date, 1.123456789),
+      ('later', date.add(const Duration(hours: 1)), 1.123456789),
+      ('duplicate', date.add(const Duration(hours: 1)), 1.123456789),
+    ]) {
+      repository.entries.add(
+        ResultEntry(
+          id: id,
+          profileId: 'profile',
+          playedAt: playedAt,
+          ppd: Metric(value, MetricDefinition.pointsPerDart),
+        ),
+      );
+    }
+    await start(tester, repository);
+    await tester.tap(find.text('Statistiken'));
+    await tester.pumpAndSettle();
+    expect(find.text('2'), findsNWidgets(2));
+    await tester.tapAt(tester.getCenter(find.byKey(const ValueKey('later'))));
+    await tester.pumpAndSettle();
+    expect(find.text('PPD: 1,123456789'), findsOneWidget);
+    expect(find.text('28.12.2026, 13:00'), findsNWidgets(2));
+    await tester.tapAt(tester.getCenter(find.byKey(const ValueKey('first'))));
+    await tester.pumpAndSettle();
+    expect(find.text('28.12.2026, 12:00'), findsOneWidget);
+  });
+
+  testWidgets('Leerer Statistikbestand führt direkt zur Erfassung', (
+    tester,
+  ) async {
+    final repository = MemoryRepository();
+    await start(tester, repository);
+    await tester.tap(find.text('Statistiken'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Partie erfassen'));
+    await tester.pumpAndSettle();
+    expect(find.text('Partie erfassen'), findsOneWidget);
+    expect(find.text('X01'), findsOneWidget);
+  });
 }

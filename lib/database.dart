@@ -66,18 +66,27 @@ class ProgressDatabase extends _$ProgressDatabase implements ResultRepository {
     beforeOpen: (_) async => customStatement('PRAGMA foreign_keys = ON'),
   );
 
-  @override
-  Future<String?> statisticsSelection() async =>
-      (await select(statisticsPreferences).getSingleOrNull())?.selection;
+  Future<void> _statisticsWrites = Future.value();
 
   @override
-  Future<void> saveStatisticsSelection(String selection) async {
-    await into(statisticsPreferences).insertOnConflictUpdate(
-      StatisticsPreferencesCompanion.insert(
-        slot: const Value(1),
-        selection: selection,
-      ),
-    );
+  Future<String?> statisticsSelection() async {
+    await _statisticsWrites;
+    return (await select(statisticsPreferences).getSingleOrNull())?.selection;
+  }
+
+  @override
+  Future<void> saveStatisticsSelection(String selection) {
+    final write = _statisticsWrites.then((_) async {
+      await into(statisticsPreferences).insertOnConflictUpdate(
+        StatisticsPreferencesCompanion.insert(
+          slot: const Value(1),
+          selection: selection,
+        ),
+      );
+    });
+    // A failed write must not prevent later selections from being saved.
+    _statisticsWrites = write.catchError((Object _) {});
+    return write;
   }
 
   @override

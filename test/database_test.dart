@@ -45,8 +45,10 @@ void main() {
         outcome: GameOutcome.won,
       ),
     );
-    await db.saveStatisticsSelection('first');
-    await db.saveStatisticsSelection('last');
+    final firstSelection = db.saveStatisticsSelection('first');
+    final lastSelection = db.saveStatisticsSelection('last');
+    expect(await db.statisticsSelection(), 'last');
+    await Future.wait([firstSelection, lastSelection]);
     await db.close();
     db = ProgressDatabase(NativeDatabase(file));
     addTearDown(db.close);

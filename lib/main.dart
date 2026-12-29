@@ -219,7 +219,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
   ResultEntry? selected;
   bool loadFailed = false;
   bool saveFailed = false;
-  Future<void> saving = Future.value();
+  int saveRevision = 0;
 
   @override
   void initState() {
@@ -235,48 +235,36 @@ class _StatisticsPageState extends State<StatisticsPage> {
       setState(() {
         final loaded = StatisticsData(entries);
         data = loaded;
-        selection = normalized(
+        selection = loaded.normalize(
           StatisticsSelection.decode(stored) ??
               StatisticsSelection(metric: loaded.initialMetric),
         );
         loadFailed = false;
       });
-      if (entries.isNotEmpty && stored == null) change(selection!);
+      if (entries.isNotEmpty && stored == null) persist(selection!);
     } catch (_) {
       if (mounted) setState(() => loadFailed = true);
     }
   }
 
-  StatisticsSelection normalized(StatisticsSelection next) {
-    final variants = data!.variants(next.metric);
-    final variant = variants.containsKey(next.variant) ? next.variant : null;
-    final groups = data!.averageGroups(variant);
-    return StatisticsSelection(
-      metric: next.metric,
-      period: next.period,
-      variant: variant,
-      averageGroup: next.metric != MetricDefinition.average
-          ? null
-          : groups.containsKey(next.averageGroup)
-          ? next.averageGroup
-          : groups.keys.firstOrNull,
-    );
-  }
-
   void change(StatisticsSelection next) {
     setState(() {
-      selection = normalized(next);
+      selection = data!.normalize(next);
       selected = null;
       saveFailed = false;
     });
-    final value = selection!.encode();
-    saving = saving.then((_) async {
-      try {
-        await widget.repository.saveStatisticsSelection(value);
-      } catch (_) {
-        if (mounted) setState(() => saveFailed = true);
+    persist(selection!);
+  }
+
+  Future<void> persist(StatisticsSelection view) async {
+    final revision = ++saveRevision;
+    try {
+      await widget.repository.saveStatisticsSelection(view.encode());
+    } catch (_) {
+      if (mounted && revision == saveRevision) {
+        setState(() => saveFailed = true);
       }
-    });
+    }
   }
 
   @override
@@ -309,15 +297,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
               ChoiceChip(
                 label: Text(metric.field.label),
                 selected: view.metric == metric,
-                onSelected: (_) => change(
-                  StatisticsSelection(
-                    metric: metric,
-                    period: view.period,
-                    variant: view.metric.mode == metric.mode
-                        ? view.variant
-                        : null,
-                  ),
-                ),
+                onSelected: (_) => change(view.withMetric(metric)),
               ),
           ],
         ),
@@ -329,26 +309,19 @@ class _StatisticsPageState extends State<StatisticsPage> {
               ChoiceChip(
                 label: Text(period.label),
                 selected: view.period == period,
-                onSelected: (_) => change(
-                  StatisticsSelection(
-                    metric: view.metric,
-                    period: period,
-                    variant: view.variant,
-                    averageGroup: view.averageGroup,
-                  ),
-                ),
+                onSelected: (_) => change(view.withPeriod(period)),
               ),
           ],
         ),
         const SizedBox(height: 12),
-        DropdownButtonFormField<String>(
+        DropdownButtonFormField<GameVariant?>(
           key: ValueKey((view.metric, view.variant)),
-          initialValue: view.variant ?? '',
+          initialValue: view.variant,
           isExpanded: true,
           decoration: const InputDecoration(labelText: 'Spielvariante'),
           items: [
             const DropdownMenuItem(
-              value: '',
+              value: null,
               child: Text('Alle Spielvarianten'),
             ),
             for (final variant in variants.entries)
@@ -360,18 +333,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 ),
               ),
           ],
-          onChanged: (value) => change(
-            StatisticsSelection(
-              metric: view.metric,
-              period: view.period,
-              variant: value == '' ? null : value,
-              averageGroup: view.averageGroup,
-            ),
-          ),
+          onChanged: (value) => change(view.withVariant(value)),
         ),
         if (view.metric == MetricDefinition.average && groups.isNotEmpty) ...[
           const SizedBox(height: 12),
-          DropdownButtonFormField<String>(
+          DropdownButtonFormField<AverageSource>(
             key: ValueKey(view.averageGroup),
             initialValue: view.averageGroup,
             isExpanded: true,
@@ -386,14 +352,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ),
                 ),
             ],
-            onChanged: (value) => change(
-              StatisticsSelection(
-                metric: view.metric,
-                period: view.period,
-                variant: view.variant,
-                averageGroup: value,
-              ),
-            ),
+            onChanged: (value) => change(view.withAverageGroup(value)),
           ),
           const SizedBox(height: 8),
           const Text(
@@ -429,10 +388,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
           ProgressChart(
             entries: points,
             metric: view.metric,
-            selected: selected,
+            selected: points.contains(selected) ? selected : null,
             onSelected: (entry) => setState(() => selected = entry),
             formatDate: dateLabel,
-            formatNumber: numberLabel,
+            formatNumber: exactNumberLabel,
           ),
       ],
     );

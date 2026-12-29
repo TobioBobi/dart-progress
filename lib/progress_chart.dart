@@ -4,6 +4,11 @@ import 'package:flutter/material.dart';
 
 import 'domain.dart';
 
+String exactNumberLabel(num value) =>
+    value.toString().replaceAll('.', ',').replaceFirst(RegExp(r',0$'), '');
+
+const _plotInset = 16.0;
+
 class ProgressChart extends StatelessWidget {
   const ProgressChart({
     super.key,
@@ -44,7 +49,7 @@ class ProgressChart extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               // Reserve room for hit targets on all chart edges.
-              const padding = 16.0;
+              const padding = _plotInset;
               final points = [
                 for (var index = 0; index < entries.length; index++)
                   Offset(
@@ -59,6 +64,10 @@ class ProgressChart extends StatelessWidget {
                             (constraints.maxHeight - 2 * padding),
                   ),
               ];
+              final counts = <Offset, int>{};
+              for (final point in points) {
+                counts.update(point, (count) => count + 1, ifAbsent: () => 1);
+              }
               return Stack(
                 children: [
                   Positioned.fill(
@@ -78,32 +87,55 @@ class ProgressChart extends StatelessWidget {
                       height: padding * 2,
                       child: Semantics(
                         button: true,
+                        onTap: () => onSelected(entries[index]),
                         label:
                             '${formatDate(entries[index].playedAt)}, ${formatNumber(values[index])}',
                         selected: selected?.id == entries[index].id,
                         child: GestureDetector(
                           key: ValueKey(entries[index].id),
                           behavior: HitTestBehavior.opaque,
-                          onTap: () {
-                            final nearby = [
+                          onTapUp: (details) {
+                            final touch =
+                                points[index] -
+                                const Offset(padding, padding) +
+                                details.localPosition;
+                            var closest = 0;
+                            for (
+                              var other = 1;
+                              other < points.length;
+                              other++
+                            ) {
+                              if ((points[other] - touch).distanceSquared <
+                                  (points[closest] - touch).distanceSquared) {
+                                closest = other;
+                              }
+                            }
+                            final coincident = [
                               for (
                                 var other = 0;
                                 other < points.length;
                                 other++
                               )
-                                if ((points[index] - points[other]).distance <
-                                    padding * 2)
+                                if (points[other] == points[closest])
                                   entries[other],
                             ];
-                            final current = nearby.indexWhere(
+                            final current = coincident.indexWhere(
                               (entry) => entry.id == selected?.id,
                             );
-                            onSelected(nearby[(current + 1) % nearby.length]);
+                            onSelected(
+                              coincident[(current + 1) % coincident.length],
+                            );
                           },
                           child: Center(
                             child: Container(
-                              width: selected?.id == entries[index].id ? 14 : 8,
-                              height: selected?.id == entries[index].id
+                              width: counts[points[index]]! > 1
+                                  ? 28
+                                  : selected?.id == entries[index].id
+                                  ? 14
+                                  : 8,
+                              height: counts[points[index]]! > 1
+                                  ? 28
+                                  : selected?.id == entries[index].id
                                   ? 14
                                   : 8,
                               decoration: BoxDecoration(
@@ -114,6 +146,18 @@ class ProgressChart extends StatelessWidget {
                                   width: 1,
                                 ),
                               ),
+                              alignment: Alignment.center,
+                              child: counts[points[index]]! > 1
+                                  ? FittedBox(
+                                      child: Text(
+                                        '${counts[points[index]]}',
+                                        style: TextStyle(
+                                          color: colors.onPrimary,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    )
+                                  : null,
                             ),
                           ),
                         ),
@@ -181,8 +225,12 @@ class _ChartPainter extends CustomPainter {
       ..color = gridColor
       ..strokeWidth = 1;
     for (final fraction in [0.0, 0.5, 1.0]) {
-      final y = 16 + fraction * (size.height - 32);
-      canvas.drawLine(Offset(16, y), Offset(size.width - 16, y), grid);
+      final y = _plotInset + fraction * (size.height - 2 * _plotInset);
+      canvas.drawLine(
+        Offset(_plotInset, y),
+        Offset(size.width - _plotInset, y),
+        grid,
+      );
     }
     final line = Paint()
       ..color = color
