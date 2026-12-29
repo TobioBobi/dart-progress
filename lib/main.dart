@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -460,9 +458,10 @@ class _CapturePageState extends State<CapturePage> {
   GameOutcome outcome = GameOutcome.unknown;
   bool saving = false, dirty = false, allowPop = false;
   bool picking = false;
-  File? photo;
+  CapturedPhoto? photo;
   String? photoError;
   PhotoCapture get photos => widget.photos ?? PhotoCapture.platform;
+  bool get busy => saving || picking;
   Map<EntryField, String> errors = {};
   String? saveError;
 
@@ -487,7 +486,7 @@ class _CapturePageState extends State<CapturePage> {
   }
 
   Future<void> selectPhoto(PhotoSource source) async {
-    if (picking || saving) return;
+    if (busy) return;
     setState(() {
       picking = true;
       photoError = null;
@@ -518,8 +517,49 @@ class _CapturePageState extends State<CapturePage> {
     }
   }
 
+  ImageProvider preview(CapturedPhoto selected) {
+    final pixelRatio = MediaQuery.devicePixelRatioOf(context);
+    return ResizeImage(
+      FileImage(selected.file),
+      width: (MediaQuery.sizeOf(context).width * pixelRatio).ceil(),
+      height: (200 * pixelRatio).ceil(),
+      policy: ResizeImagePolicy.fit,
+    );
+  }
+
+  Future<void> showPhoto(CapturedPhoto selected) => showDialog<void>(
+    context: context,
+    builder: (context) => Dialog.fullscreen(
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Foto'),
+          leading: IconButton(
+            tooltip: 'Foto schließen',
+            icon: const Icon(Icons.close),
+            onPressed: () => Navigator.pop(context),
+          ),
+        ),
+        body: Center(
+          child: InteractiveViewer(
+            maxScale: 6,
+            child: Image(
+              image: ResizeImage(
+                FileImage(selected.file),
+                width: 3072,
+                height: 3072,
+                policy: ResizeImagePolicy.fit,
+              ),
+              errorBuilder: (_, _, _) =>
+                  const Text('Foto kann nicht angezeigt werden.'),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
   Future<void> discard() async {
-    if (saving || picking || allowPop) return;
+    if (busy || allowPop) return;
     final confirmed =
         !dirty ||
         await showDialog<bool>(
@@ -572,7 +612,7 @@ class _CapturePageState extends State<CapturePage> {
   }
 
   Future<void> save() async {
-    if (saving || picking) return;
+    if (busy) return;
     final parseErrors = <EntryField, String>{};
     int? integer(EntryField field) {
       final text = fields[field]!.text.trim();
@@ -718,7 +758,7 @@ class _CapturePageState extends State<CapturePage> {
 
   @override
   Widget build(BuildContext context) => PopScope(
-    canPop: allowPop || (!dirty && !saving && !picking),
+    canPop: allowPop || (!dirty && !busy),
     onPopInvokedWithResult: (didPop, _) {
       if (!didPop) discard();
     },
@@ -726,7 +766,7 @@ class _CapturePageState extends State<CapturePage> {
       appBar: AppBar(
         title: const Text('Partie erfassen'),
         leading: IconButton(
-          onPressed: saving || picking ? null : discard,
+          onPressed: busy ? null : discard,
           icon: const Icon(Icons.close),
           tooltip: 'Abbrechen',
         ),
@@ -735,38 +775,46 @@ class _CapturePageState extends State<CapturePage> {
         padding: const EdgeInsets.all(20),
         children: [
           if (photo != null)
-            Image.file(
-              photo!,
-              key: const ValueKey('capture-photo'),
-              height: 200,
-              fit: BoxFit.contain,
-              errorBuilder: (_, _, _) => const Text(
-                'Foto kann nicht angezeigt werden. Bitte ersetze es.',
-              ),
+            Stack(
+              alignment: Alignment.bottomRight,
+              children: [
+                GestureDetector(
+                  onTap: busy ? null : () => showPhoto(photo!),
+                  child: Image(
+                    image: preview(photo!),
+                    key: const ValueKey('capture-photo'),
+                    height: 200,
+                    width: double.infinity,
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, _, _) => const Text(
+                      'Foto kann nicht angezeigt werden. Bitte ersetze es.',
+                    ),
+                  ),
+                ),
+                IconButton.filledTonal(
+                  tooltip: 'Foto vergrößern',
+                  onPressed: busy ? null : () => showPhoto(photo!),
+                  icon: const Icon(Icons.zoom_in),
+                ),
+              ],
             ),
           Wrap(
             spacing: 8,
             runSpacing: 4,
             children: [
               OutlinedButton.icon(
-                onPressed: picking || saving
-                    ? null
-                    : () => selectPhoto(PhotoSource.camera),
+                onPressed: busy ? null : () => selectPhoto(PhotoSource.camera),
                 icon: const Icon(Icons.photo_camera_outlined),
                 label: const Text('Foto aufnehmen'),
               ),
               OutlinedButton.icon(
-                onPressed: picking || saving
-                    ? null
-                    : () => selectPhoto(PhotoSource.gallery),
+                onPressed: busy ? null : () => selectPhoto(PhotoSource.gallery),
                 icon: const Icon(Icons.photo_library_outlined),
                 label: const Text('Foto auswählen'),
               ),
               if (photo != null)
                 TextButton(
-                  onPressed: picking || saving
-                      ? null
-                      : () => setState(clearPhoto),
+                  onPressed: busy ? null : () => setState(clearPhoto),
                   child: const Text('Foto entfernen'),
                 ),
             ],
@@ -867,11 +915,11 @@ class _CapturePageState extends State<CapturePage> {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           FilledButton(
-            onPressed: saving || picking ? null : save,
+            onPressed: busy ? null : save,
             child: Text(saving ? 'Speichern …' : 'Speichern'),
           ),
           TextButton(
-            onPressed: saving || picking ? null : discard,
+            onPressed: busy ? null : discard,
             child: const Text('Abbrechen'),
           ),
         ],

@@ -5,6 +5,13 @@ import 'package:uuid/uuid.dart';
 
 enum PhotoSource { camera, gallery }
 
+/// A photo copied into an app-owned capture directory.
+class CapturedPhoto {
+  const CapturedPhoto._(this.file);
+
+  final File file;
+}
+
 /// Each photo owns a directory for its temporary processing files.
 class PhotoCapture {
   const PhotoCapture({required this.directory, required this.pick});
@@ -30,17 +37,20 @@ class PhotoCapture {
     root.createSync(recursive: true);
   }
 
-  Future<File?> select(PhotoSource source, {File? previous}) async {
+  Future<CapturedPhoto?> select(
+    PhotoSource source, {
+    CapturedPhoto? previous,
+  }) async {
     final root = await directory();
     final folder = Directory('${root.path}/${const Uuid().v4()}')
       ..createSync(recursive: true);
-    final target = File('${folder.path}/photo.jpg');
+    final target = CapturedPhoto._(File('${folder.path}/photo.jpg'));
     try {
-      if (!await pick(source, target)) {
+      if (!await pick(source, target.file)) {
         remove(target);
         return null;
       }
-      if (!target.existsSync() || target.lengthSync() == 0) {
+      if (!target.file.existsSync() || target.file.lengthSync() == 0) {
         throw StateError('Empty photo');
       }
       if (previous != null) remove(previous);
@@ -51,8 +61,8 @@ class PhotoCapture {
     }
   }
 
-  void remove(File photo) {
-    final folder = photo.parent;
+  void remove(CapturedPhoto photo) {
+    final folder = photo.file.parent;
     if (folder.existsSync()) folder.deleteSync(recursive: true);
   }
 }

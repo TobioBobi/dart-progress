@@ -22,8 +22,8 @@ void main() {
     expect(cache.listSync(), isEmpty);
     final first = (await service.select(PhotoSource.gallery))!;
     final second = (await service.select(PhotoSource.camera, previous: first))!;
-    expect(first.existsSync(), isFalse);
-    expect(second.existsSync(), isTrue);
+    expect(first.file.existsSync(), isFalse);
+    expect(second.file.existsSync(), isTrue);
     service.remove(second);
     expect(cache.listSync(), isEmpty);
     expect(original.readAsStringSync(), 'original');
@@ -55,7 +55,7 @@ void main() {
       throwsStateError,
     );
     expect(root.listSync(), hasLength(1));
-    expect(original.existsSync(), isTrue);
+    expect(original.file.existsSync(), isTrue);
     service.remove(original);
     expect(root.listSync(), isEmpty);
   });

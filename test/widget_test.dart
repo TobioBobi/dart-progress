@@ -131,6 +131,11 @@ void main() {
       await tester.pumpAndSettle();
       final first = root.listSync().single.path;
       expect(find.byKey(const ValueKey('capture-photo')), findsOneWidget);
+      await tester.tap(find.byTooltip('Foto vergrößern'));
+      await tester.pumpAndSettle();
+      expect(find.byType(InteractiveViewer), findsOneWidget);
+      await tester.tap(find.byTooltip('Foto schließen'));
+      await tester.pumpAndSettle();
       cancelled = true;
       await tester.tap(find.text('Foto auswählen'));
       await tester.pumpAndSettle();
