@@ -1,8 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:dart_progress/domain.dart';
 import 'package:dart_progress/main.dart';
+import 'package:dart_progress/photo_capture.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class MemoryRepository implements ResultRepository {
@@ -36,10 +40,15 @@ class MemoryRepository implements ResultRepository {
   }
 }
 
-Future<void> start(WidgetTester tester, MemoryRepository repository) async {
+Future<void> start(
+  WidgetTester tester,
+  MemoryRepository repository, {
+  PhotoCapture? photos,
+}) async {
   await tester.pumpWidget(
     DartProgressApp(
       repository: repository,
+      photos: photos,
       clock: () => DateTime(2026, 12, 29, 18, 30),
     ),
   );
@@ -88,6 +97,85 @@ Future<void> save(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets(
+    'Fotoauswahl, Ersatz, Ablehnung, Speicherfehler und Speicherung',
+    (tester) async {
+      final repository = MemoryRepository()..fail = true;
+      final root = Directory.systemTemp.createTempSync('capture-widget');
+      addTearDown(() => root.deleteSync(recursive: true));
+      final sources = <PhotoSource>[];
+      var denied = true;
+      var cancelled = false;
+      final photos = PhotoCapture(
+        directory: () async => root,
+        pick: (source, target) async {
+          sources.add(source);
+          if (source == PhotoSource.camera && denied) {
+            throw PlatformException(code: 'denied');
+          }
+          if (cancelled) return false;
+          target.writeAsBytesSync(
+            base64Decode(
+              'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=',
+            ),
+          );
+          return true;
+        },
+      );
+      await start(tester, repository, photos: photos);
+      await openCapture(tester);
+      await tester.tap(find.text('Foto aufnehmen'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Kamerazugriff'), findsOneWidget);
+      await tester.tap(find.text('Foto auswählen'));
+      await tester.pumpAndSettle();
+      final first = root.listSync().single.path;
+      expect(find.byKey(const ValueKey('capture-photo')), findsOneWidget);
+      cancelled = true;
+      await tester.tap(find.text('Foto auswählen'));
+      await tester.pumpAndSettle();
+      expect(root.listSync().single.path, first);
+      cancelled = false;
+      denied = false;
+      await tester.tap(find.text('Foto aufnehmen'));
+      await tester.pumpAndSettle();
+      expect(root.listSync().single.path, isNot(first));
+      await enter(tester, EntryField.ppd, '12');
+      await save(tester);
+      expect(root.listSync(), hasLength(1));
+      repository.fail = false;
+      await save(tester);
+      expect(root.listSync(), isEmpty);
+      expect(repository.entries.single.captureMethod, CaptureMethod.photo);
+      expect(repository.entries.single.ppd!.origin, ValueOrigin.manual);
+      expect(sources, [
+        PhotoSource.camera,
+        PhotoSource.gallery,
+        PhotoSource.gallery,
+        PhotoSource.camera,
+      ]);
+      await openCapture(tester);
+      await tester.tap(find.text('Foto auswählen'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Abbrechen'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Weiter erfassen'));
+      await tester.pumpAndSettle();
+      expect(root.listSync(), hasLength(1));
+      await tester.tap(find.byTooltip('Abbrechen'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Verwerfen'));
+      await tester.pumpAndSettle();
+      expect(root.listSync(), isEmpty);
+      await openCapture(tester);
+      denied = true;
+      await tester.tap(find.text('Foto aufnehmen'));
+      await tester.pumpAndSettle();
+      await enter(tester, EntryField.ppd, '10');
+      await save(tester);
+      expect(repository.entries.last.captureMethod, CaptureMethod.manual);
+    },
+  );
   testWidgets('Cricket mit bekanntem Ergebnis und unbekannter MPR speichern', (
     tester,
   ) async {

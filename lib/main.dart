@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
@@ -7,9 +10,15 @@ import 'database.dart';
 import 'domain.dart';
 import 'statistics.dart';
 import 'progress_chart.dart';
+import 'photo_capture.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await PhotoCapture.platform.cleanStartup();
+  } catch (error) {
+    debugPrint('Photo cache cleanup failed: $error');
+  }
   runApp(DartProgressApp(repository: ProgressDatabase()));
 }
 
@@ -66,9 +75,11 @@ class DartProgressApp extends StatelessWidget {
     super.key,
     required this.repository,
     DateTime Function()? clock,
+    this.photos,
   }) : clock = clock ?? DateTime.now;
   final ResultRepository repository;
   final DateTime Function() clock;
+  final PhotoCapture? photos;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -83,14 +94,20 @@ class DartProgressApp extends StatelessWidget {
         border: OutlineInputBorder(),
       ),
     ),
-    home: HomePage(repository: repository, clock: clock),
+    home: HomePage(repository: repository, clock: clock, photos: photos),
   );
 }
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key, required this.repository, required this.clock});
+  const HomePage({
+    super.key,
+    required this.repository,
+    required this.clock,
+    this.photos,
+  });
   final ResultRepository repository;
   final DateTime Function() clock;
+  final PhotoCapture? photos;
   @override
   State<HomePage> createState() => _HomePageState();
 }
@@ -104,6 +121,7 @@ class _HomePageState extends State<HomePage> {
         repository: widget.repository,
         profileId: id,
         date: widget.clock(),
+        photos: widget.photos,
       ),
     ),
   );
@@ -159,6 +177,7 @@ class _HomePageState extends State<HomePage> {
                     repository: widget.repository,
                     profileId: id,
                     clock: widget.clock,
+                    photos: widget.photos,
                   ),
                 ),
               ),
@@ -173,6 +192,7 @@ class _HomePageState extends State<HomePage> {
                     repository: widget.repository,
                     profileId: id,
                     clock: widget.clock,
+                    photos: widget.photos,
                   ),
                 ),
               ),
@@ -204,10 +224,12 @@ class StatisticsPage extends StatefulWidget {
     required this.repository,
     required this.profileId,
     required this.clock,
+    this.photos,
   });
   final ResultRepository repository;
   final String profileId;
   final DateTime Function() clock;
+  final PhotoCapture? photos;
 
   @override
   State<StatisticsPage> createState() => _StatisticsPageState();
@@ -379,6 +401,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     repository: widget.repository,
                     profileId: widget.profileId,
                     date: widget.clock(),
+                    photos: widget.photos,
                   ),
                 ),
               ),
@@ -404,10 +427,12 @@ class CapturePage extends StatefulWidget {
     required this.repository,
     required this.profileId,
     required this.date,
+    this.photos,
   });
   final ResultRepository repository;
   final String profileId;
   final DateTime date;
+  final PhotoCapture? photos;
   @override
   State<CapturePage> createState() => _CapturePageState();
 }
@@ -434,19 +459,67 @@ class _CapturePageState extends State<CapturePage> {
   bool? doubleIn, doubleOut;
   GameOutcome outcome = GameOutcome.unknown;
   bool saving = false, dirty = false, allowPop = false;
+  bool picking = false;
+  File? photo;
+  String? photoError;
+  PhotoCapture get photos => widget.photos ?? PhotoCapture.platform;
   Map<EntryField, String> errors = {};
   String? saveError;
 
   @override
   void dispose() {
+    clearPhoto();
     for (final controller in fields.values) {
       controller.dispose();
     }
     super.dispose();
   }
 
+  void clearPhoto() {
+    final selected = photo;
+    if (selected == null) return;
+    photo = null;
+    try {
+      photos.remove(selected);
+    } catch (error) {
+      debugPrint('Photo cleanup failed: $error');
+    }
+  }
+
+  Future<void> selectPhoto(PhotoSource source) async {
+    if (picking || saving) return;
+    setState(() {
+      picking = true;
+      photoError = null;
+    });
+    try {
+      final selected = await photos.select(source, previous: photo);
+      if (!mounted) {
+        if (selected != null) photos.remove(selected);
+        return;
+      }
+      if (selected != null) {
+        setState(() {
+          photo = selected;
+          dirty = true;
+        });
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () =>
+              photoError = error is PlatformException && error.code == 'denied'
+              ? 'Kamerazugriff verweigert. Du kannst ein Foto auswählen oder manuell erfassen.'
+              : 'Foto konnte nicht verwendet werden. Bitte erneut versuchen oder manuell erfassen.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => picking = false);
+    }
+  }
+
   Future<void> discard() async {
-    if (saving || allowPop) return;
+    if (saving || picking || allowPop) return;
     final confirmed =
         !dirty ||
         await showDialog<bool>(
@@ -468,6 +541,7 @@ class _CapturePageState extends State<CapturePage> {
             ) ==
             true;
     if (!mounted || !confirmed) return;
+    clearPhoto();
     setState(() => allowPop = true);
     Navigator.of(context).pop();
   }
@@ -498,7 +572,7 @@ class _CapturePageState extends State<CapturePage> {
   }
 
   Future<void> save() async {
-    if (saving) return;
+    if (saving || picking) return;
     final parseErrors = <EntryField, String>{};
     int? integer(EntryField field) {
       final text = fields[field]!.text.trim();
@@ -528,6 +602,7 @@ class _CapturePageState extends State<CapturePage> {
       profileId: widget.profileId,
       playedAt: date,
       mode: mode,
+      captureMethod: photo == null ? CaptureMethod.manual : CaptureMethod.photo,
       startPoints: mode == GameMode.x01
           ? integer(EntryField.startPoints)
           : null,
@@ -559,6 +634,7 @@ class _CapturePageState extends State<CapturePage> {
     try {
       await widget.repository.save(entry);
       if (!mounted) return;
+      clearPhoto();
       setState(() => allowPop = true);
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('Partie gespeichert')));
@@ -642,7 +718,7 @@ class _CapturePageState extends State<CapturePage> {
 
   @override
   Widget build(BuildContext context) => PopScope(
-    canPop: allowPop || (!dirty && !saving),
+    canPop: allowPop || (!dirty && !saving && !picking),
     onPopInvokedWithResult: (didPop, _) {
       if (!didPop) discard();
     },
@@ -650,7 +726,7 @@ class _CapturePageState extends State<CapturePage> {
       appBar: AppBar(
         title: const Text('Partie erfassen'),
         leading: IconButton(
-          onPressed: saving ? null : discard,
+          onPressed: saving || picking ? null : discard,
           icon: const Icon(Icons.close),
           tooltip: 'Abbrechen',
         ),
@@ -658,6 +734,49 @@ class _CapturePageState extends State<CapturePage> {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
+          if (photo != null)
+            Image.file(
+              photo!,
+              key: const ValueKey('capture-photo'),
+              height: 200,
+              fit: BoxFit.contain,
+              errorBuilder: (_, _, _) => const Text(
+                'Foto kann nicht angezeigt werden. Bitte ersetze es.',
+              ),
+            ),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              OutlinedButton.icon(
+                onPressed: picking || saving
+                    ? null
+                    : () => selectPhoto(PhotoSource.camera),
+                icon: const Icon(Icons.photo_camera_outlined),
+                label: const Text('Foto aufnehmen'),
+              ),
+              OutlinedButton.icon(
+                onPressed: picking || saving
+                    ? null
+                    : () => selectPhoto(PhotoSource.gallery),
+                icon: const Icon(Icons.photo_library_outlined),
+                label: const Text('Foto auswählen'),
+              ),
+              if (photo != null)
+                TextButton(
+                  onPressed: picking || saving
+                      ? null
+                      : () => setState(clearPhoto),
+                  child: const Text('Foto entfernen'),
+                ),
+            ],
+          ),
+          if (picking) const LinearProgressIndicator(),
+          if (photoError != null)
+            Text(
+              photoError!,
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
           Text(
             'Manuelle Erfassung',
             style: Theme.of(context).textTheme.titleLarge,
@@ -748,11 +867,11 @@ class _CapturePageState extends State<CapturePage> {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           FilledButton(
-            onPressed: saving ? null : save,
+            onPressed: saving || picking ? null : save,
             child: Text(saving ? 'Speichern …' : 'Speichern'),
           ),
           TextButton(
-            onPressed: saving ? null : discard,
+            onPressed: saving || picking ? null : discard,
             child: const Text('Abbrechen'),
           ),
         ],
@@ -767,10 +886,12 @@ class HistoryPage extends StatefulWidget {
     required this.repository,
     required this.profileId,
     required this.clock,
+    this.photos,
   });
   final ResultRepository repository;
   final String profileId;
   final DateTime Function() clock;
+  final PhotoCapture? photos;
   @override
   State<HistoryPage> createState() => _HistoryPageState();
 }
@@ -809,6 +930,7 @@ class _HistoryPageState extends State<HistoryPage> {
                         repository: widget.repository,
                         profileId: widget.profileId,
                         date: widget.clock(),
+                        photos: widget.photos,
                       ),
                     ),
                   ),
