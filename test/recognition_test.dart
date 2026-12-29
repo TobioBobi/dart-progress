@@ -192,6 +192,23 @@ void main() {
     expect(parser.excludes(input), isTrue);
   });
 
+  test('unreadable remaining score is not affirmative completion evidence', () {
+    final input = snapshot('x01-detail/original')
+        .where((line) => !(line.text == '0'))
+        .toList();
+    final parser = Hb10X01Parser();
+    expect(parser.parse(input), isNull);
+    expect(parser.excludes(input), isFalse);
+    final finished = parser.parse(
+      snapshot('x01-detail/original')
+          .where((line) => !(line.text == '0' && line.top > 400))
+          .toList(),
+    )!;
+    expect(finished.centralZeroPlayer, 4);
+    expect(finished.players[4]!.containsKey(EntryField.remaining), isFalse);
+    expect(finished.players[4]![EntryField.ppd], 37.6);
+  });
+
   test('one remaining score cannot be assigned to two nearby labels', () {
     final input = snapshot('x01-detail/original');
     input.add(const TextLine('SPIELER 5', 15, 322, 74, 332));

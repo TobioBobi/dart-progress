@@ -43,6 +43,9 @@ class Recognition {
     this.blockedMetrics = const {},
     this.blockedFields = const {},
     this.activeConflict = false,
+    this.visibleRestPlayers = const {},
+    this.centralZeroPlayer,
+    this.completionConflict = false,
   });
 
   final Map<int, Map<EntryField, double>> players;
@@ -55,6 +58,9 @@ class Recognition {
   final Set<PlayerField> blockedMetrics;
   final Set<EntryField> blockedFields;
   final bool activeConflict;
+  final Set<int> visibleRestPlayers;
+  final int? centralZeroPlayer;
+  final bool completionConflict;
 
   Recognition combine(Recognition other) {
     if (mode != other.mode || machineType != other.machineType) return this;
@@ -77,6 +83,10 @@ class Recognition {
             other.activePlayer != null &&
             activePlayer != other.activePlayer);
     final active = conflict ? null : activePlayer ?? other.activePlayer;
+    final centralZero = conflict
+        ? null
+        : centralZeroPlayer ?? other.centralZeroPlayer;
+    var inconsistentCompletion = completionConflict || other.completionConflict;
     final combined = <int, Map<EntryField, double>>{};
     final ids = conflict
         ? players.keys.toSet().intersection(other.players.keys.toSet())
@@ -97,6 +107,13 @@ class Recognition {
           blocked.add(key);
         }
         final value = first[field] ?? second[field];
+        if (field == EntryField.remaining &&
+            player == centralZero &&
+            (first[field] != null && first[field]! > 0 ||
+                second[field] != null && second[field]! > 0)) {
+          blocked.add(key);
+          inconsistentCompletion = true;
+        }
         if (start != null &&
             value != null &&
             (field == EntryField.remaining || field == EntryField.avg) &&
@@ -124,6 +141,9 @@ class Recognition {
       blockedMetrics: blocked,
       blockedFields: fields,
       activeConflict: conflict,
+      visibleRestPlayers: {...visibleRestPlayers, ...other.visibleRestPlayers},
+      centralZeroPlayer: centralZero,
+      completionConflict: inconsistentCompletion,
     );
   }
 }
@@ -132,6 +152,7 @@ abstract interface class DisplayParser {
   Recognition? parse(List<TextLine> lines);
   bool excludes(List<TextLine> lines);
   bool isComplete(Recognition result);
+  bool canOffer(Recognition result);
 }
 
 abstract interface class PhotoRecognition {
@@ -211,9 +232,9 @@ class LocalPhotoRecognition implements PhotoRecognition {
       try {
         final corrected = await read(rotation, correct: true);
         if (cancelled() || corrected.excluded) return null;
-        return corrected.result == null
-            ? result
-            : result.combine(corrected.result!);
+        if (corrected.result == null) return result;
+        final combined = result.combine(corrected.result!);
+        return original.parser!.canOffer(combined) ? combined : null;
       } on PlatformException {
         return cancelled() ? null : result;
       }
@@ -281,23 +302,46 @@ class Hb10X01Parser implements DisplayParser {
         !header.any((line) => _gamePrefix.hasMatch(line.normalized));
   }
 
-  bool _looksRunning(Recognition result) =>
-      result.players.isNotEmpty &&
-      result.players.values.every(
-        (metrics) => (metrics[EntryField.remaining] ?? 0) > 0,
+  bool _confirmedEnd(Recognition result) =>
+      result.centralZeroPlayer != null ||
+      result.players.values.any(
+        (metrics) => metrics[EntryField.remaining] == 0,
       );
+
+  bool _looksRunning(Recognition result) =>
+      !_confirmedEnd(result) &&
+      result.players.isNotEmpty &&
+      result.players.values.every((metrics) {
+        final score = metrics[EntryField.remaining];
+        return score != null && score > 0;
+      });
+
+  bool _unresolvedEnd(Recognition result) =>
+      !_confirmedEnd(result) &&
+      result.visibleRestPlayers.isNotEmpty &&
+      (result.activePlayer == null ||
+          result.visibleRestPlayers.contains(result.activePlayer));
+
+  @override
+  bool canOffer(Recognition result) =>
+      !result.completionConflict &&
+      !_looksRunning(result) &&
+      !_unresolvedEnd(result);
 
   @override
   bool excludes(List<TextLine> lines) {
     if (_hasExcludedFormat(lines)) return true;
     final result = _parseLayout(lines);
-    return result != null && _looksRunning(result);
+    // Complete positive grids or contradictory finishing information are
+    // rejected. A grid with an unreadable score can be checked again.
+    return result != null &&
+        (result.completionConflict || _looksRunning(result));
   }
 
   @override
   Recognition? parse(List<TextLine> lines) {
     final result = _parseLayout(lines);
-    return result == null || _looksRunning(result) ? null : result;
+    return result != null && canOffer(result) ? result : null;
   }
 
   Recognition? _parseLayout(List<TextLine> lines) {
@@ -415,6 +459,22 @@ class Hb10X01Parser implements DisplayParser {
         }
       }
     }
+    // The large, central current score belongs to the player named in the
+    // detail header. A legible zero is independent evidence of game completion;
+    // a missing grid score is never converted to zero.
+    final centralZero =
+        active != null &&
+        lines.any(
+          (line) =>
+              line.normalized == '0' &&
+              line.top > anchor.bottom &&
+              line.top - anchor.bottom <= anchor.height * 3 &&
+              line.height >= anchor.height * 2.3 &&
+              line.centerX > anchor.left,
+        );
+    final activeRest = players[active]?[EntryField.remaining];
+    final inconsistentCompletion =
+        centralZero && activeRest != null && activeRest > 0;
     final rounds = lines
         .where((line) => line.bottom < anchor.top && line.left > anchor.left)
         .map((line) => _round.firstMatch(line.normalized))
@@ -438,6 +498,9 @@ class Hb10X01Parser implements DisplayParser {
       blockedMetrics: blocked,
       blockedFields: blockedFields,
       activeConflict: activeIds.length > 1,
+      visibleRestPlayers: bottom.map(id).toSet(),
+      centralZeroPlayer: centralZero ? active : null,
+      completionConflict: inconsistentCompletion,
     );
   }
 }
