@@ -8,6 +8,8 @@ enum ValueOrigin { manual, recognized, corrected }
 
 enum EntryField {
   startPoints,
+  doubleIn,
+  doubleOut,
   playerCount,
   placement,
   rounds,
@@ -108,6 +110,25 @@ class ResultEntry {
       errors[EntryField.placement] =
           'Platzierung liegt außerhalb der Spieleranzahl.';
     }
+    if (mode == GameMode.cricket) {
+      for (final field in {
+        EntryField.startPoints: startPoints,
+        EntryField.doubleIn: doubleIn,
+        EntryField.doubleOut: doubleOut,
+      }.entries) {
+        if (field.value != null) {
+          errors[field.key] = 'Spielregel passt nicht zum Spielmodus.';
+        }
+      }
+      if (rounds != null &&
+          cricketRoundLimit != null &&
+          rounds! > cricketRoundLimit!) {
+        errors[EntryField.rounds] = 'Rundenzahl überschreitet das Rundenlimit.';
+      }
+    } else if (cricketRoundLimit != null) {
+      errors[EntryField.cricketRoundLimit] =
+          'Spielregel passt nicht zum Spielmodus.';
+    }
     for (final field in metrics.entries) {
       final metric = field.value;
       if (metric == null) continue;
@@ -123,6 +144,9 @@ class ResultEntry {
     }
     if (ppd != null && ppd!.value > 60) {
       errors[EntryField.ppd] = 'Maximal 60 Punkte pro Dart möglich.';
+    }
+    if (mpr != null && mpr!.value > 9) {
+      errors[EntryField.mpr] = 'Maximal 9 Marks pro Runde möglich.';
     }
     if (remaining case final metric? when metric.value.isFinite) {
       if (metric.value.truncateToDouble() != metric.value ||
