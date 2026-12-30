@@ -161,6 +161,7 @@ class ResultEntry {
 abstract interface class ResultRepository {
   Future<String> personalProfile();
   Future<void> save(ResultEntry entry);
+  Future<void> replaceData(String profileId, List<ResultEntry> entries);
   Future<List<ResultEntry>> history();
   Future<String?> statisticsSelection();
   Future<void> saveStatisticsSelection(String selection);

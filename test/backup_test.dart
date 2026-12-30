@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:dart_progress/database.dart';
 import 'package:dart_progress/backup.dart';
@@ -7,6 +8,69 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('Leere Sicherung ersetzt Profil und bisherigen Datenbestand', () async {
+    final source = ProgressDatabase(NativeDatabase.memory());
+    final date = DateTime.utc(2026, 12, 30);
+    final sourceId = await source.personalProfile();
+    final backup = Backup.parse(await createBackup(source, date));
+    await source.close();
+    final db = ProgressDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final oldId = await db.personalProfile();
+    await db.save(
+      ResultEntry(
+        id: 'old',
+        profileId: oldId,
+        playedAt: DateTime.utc(2026),
+        outcome: GameOutcome.won,
+      ),
+    );
+    expect(backup.createdAt, date);
+    expect(backup.entries, isEmpty);
+    await db.replaceData(backup.profileId, backup.entries);
+    expect(await db.personalProfile(), sourceId);
+    expect(await db.history(), isEmpty);
+  });
+
+  test(
+    'Schreibfehler nach Löschung und erster neuer Partie setzt alles zurück',
+    () async {
+      final db = ProgressDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final oldId = await db.personalProfile();
+      final date = DateTime.utc(2026);
+      await db.save(
+        ResultEntry(
+          id: 'old',
+          profileId: oldId,
+          playedAt: date,
+          ppd: const Metric(10, MetricDefinition.pointsPerDart),
+        ),
+      );
+      final before = await createBackup(db, date);
+      await db.customStatement(
+        "CREATE TRIGGER reject_restore BEFORE INSERT ON results WHEN NEW.id = 'fail' BEGIN SELECT RAISE(ABORT, 'disk error'); END",
+      );
+      await expectLater(
+        db.replaceData('new', [
+          ResultEntry(
+            id: 'first',
+            profileId: 'new',
+            playedAt: date,
+            outcome: GameOutcome.won,
+          ),
+          ResultEntry(
+            id: 'fail',
+            profileId: 'new',
+            playedAt: date,
+            outcome: GameOutcome.won,
+          ),
+        ]),
+        throwsA(anything),
+      );
+      expect(await createBackup(db, date), before);
+    },
+  );
   test(
     'Leerer Bestand enthält Profil, Sicherungsdatum und Formatversion',
     () async {
@@ -114,5 +178,88 @@ void main() {
       'cricket-id',
       'x01-id',
     ]);
+    final backup = Backup.parse(
+      jsonEncode({...data, 'premium': true, 'consent': true}),
+    );
+    final directory = await Directory.systemTemp.createTemp('restore-test');
+    addTearDown(() => directory.delete(recursive: true));
+    final file = File('${directory.path}/history.sqlite');
+    await db.close();
+    var restored = ProgressDatabase(NativeDatabase(file));
+    final previous = await restored.personalProfile();
+    await restored.save(
+      ResultEntry(
+        id: 'old',
+        profileId: previous,
+        playedAt: date,
+        outcome: GameOutcome.lost,
+      ),
+    );
+    await restored.saveStatisticsSelection('local preference');
+    await restored.replaceData(backup.profileId, backup.entries);
+    expect(jsonDecode(await createBackup(restored, date)), data);
+    await restored.close();
+    restored = ProgressDatabase(NativeDatabase(file));
+    addTearDown(restored.close);
+    expect(jsonDecode(await createBackup(restored, date)), data);
+    expect(await restored.statisticsSelection(), 'local preference');
+
+    final result = (data['results'] as List).last as Map<String, dynamic>;
+    final invalid = [
+      {...data, 'formatVersion': 2},
+      {...data, 'createdAt': '2026-02-31T12:00:00.000Z'},
+      {
+        ...data,
+        'profile': {'id': ''},
+      },
+      {
+        ...data,
+        'results': [result, result],
+      },
+      for (final fields in [
+        {'profileId': 'other'},
+        {'placement': 5},
+        {'startPoints': 0},
+        {'mode': 'unknown'},
+        {'captureMethod': 'unknown'},
+        {'rounds': '8'},
+        {
+          'metrics': {
+            'pointsPerDart': {'value': 61, 'origin': 'manual'},
+            'average': null,
+            'remainingPoints': null,
+          },
+        },
+        {
+          'metrics': {
+            'pointsPerDart': null,
+            'average': null,
+            'marksPerRound': null,
+          },
+        },
+        {
+          'metrics': {
+            'pointsPerDart': {'value': 5, 'origin': 'unknown'},
+            'average': null,
+            'remainingPoints': null,
+          },
+        },
+      ])
+        {
+          ...data,
+          'results': [
+            {...result, ...fields},
+          ],
+        },
+    ];
+    for (final value in invalid) {
+      expect(
+        () => Backup.parse(jsonEncode(value)),
+        throwsFormatException,
+        reason: '$value',
+      );
+      expect(jsonDecode(await createBackup(restored, date)), data);
+    }
+    expect(() => Backup.parse('{'), throwsFormatException);
   });
 }

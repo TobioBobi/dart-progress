@@ -139,6 +139,30 @@ class ProgressDatabase extends _$ProgressDatabase implements ResultRepository {
   }
 
   @override
+  Future<void> replaceData(String profileId, List<ResultEntry> entries) async {
+    final ids = <String>{};
+    if (profileId.trim().isEmpty ||
+        entries.any(
+          (entry) =>
+              entry.profileId != profileId ||
+              entry.id.trim().isEmpty ||
+              !ids.add(entry.id) ||
+              entry.validate().isNotEmpty,
+        )) {
+      throw ArgumentError('Invalid backup data');
+    }
+    await transaction(() async {
+      await delete(metrics).go();
+      await delete(results).go();
+      await delete(profiles).go();
+      await into(profiles).insert(ProfilesCompanion.insert(id: profileId));
+      for (final entry in entries) {
+        await save(entry);
+      }
+    });
+  }
+
+  @override
   Future<List<ResultEntry>> history() async => transaction(() async {
     final rows = await (select(
       results,

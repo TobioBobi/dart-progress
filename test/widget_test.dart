@@ -17,6 +17,17 @@ class MemoryRepository implements ResultRepository {
   int attempts = 0;
   int profiles = 0;
   String? selection;
+  String profileId = 'profile';
+  @override
+  Future<void> replaceData(String profileId, List<ResultEntry> entries) async {
+    if (fail) throw StateError('unavailable');
+    await pending?.future;
+    this.profileId = profileId;
+    this.entries
+      ..clear()
+      ..addAll(entries);
+  }
+
   @override
   Future<String?> statisticsSelection() async => selection;
   @override
@@ -27,7 +38,7 @@ class MemoryRepository implements ResultRepository {
   @override
   Future<String> personalProfile() async {
     profiles++;
-    return 'profile';
+    return profileId;
   }
 
   @override
@@ -611,6 +622,126 @@ void main() {
     response.complete(true);
     await tester.pumpAndSettle();
     expect(find.text('Datensicherung exportiert.'), findsOneWidget);
+    expect(repository.entries, isEmpty);
+  });
+
+  testWidgets(
+    'Wiederherstellung verlangt Bestätigung und aktualisiert das Profil',
+    (tester) async {
+      final repository = MemoryRepository();
+      const channel = MethodChannel('dart_progress/backup');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final content = jsonEncode({
+        'formatVersion': 1,
+        'createdAt': '2026-12-30T12:00:00.000Z',
+        'profile': {'id': 'restored'},
+        'results': [],
+      });
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        expect(call.method, 'import');
+        return Uint8List.fromList(utf8.encode(content));
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      await start(tester, repository);
+      await tester.tap(find.byTooltip('Einstellungen'));
+      await tester.pumpAndSettle();
+      final restore = find.text('Datensicherung wiederherstellen');
+      await tester.tap(restore);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('30.12.2026'), findsOneWidget);
+      expect(find.textContaining('0 Ergebniseinträge'), findsOneWidget);
+      expect(repository.profileId, 'profile');
+      await tester.tap(find.text('Abbrechen'));
+      await tester.pumpAndSettle();
+      expect(repository.profileId, 'profile');
+      await tester.tap(restore);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Bestand ersetzen'));
+      await tester.pumpAndSettle();
+      expect(find.text('Datensicherung wiederhergestellt.'), findsOneWidget);
+      await tester.tap(find.byTooltip('Zurück'));
+      await tester.pumpAndSettle();
+      await openCapture(tester);
+      await enter(tester, EntryField.ppd, '12');
+      await save(tester);
+      expect(repository.entries.single.profileId, 'restored');
+    },
+  );
+
+  testWidgets('Wiederherstellung behandelt Abbruch, Datei- und Schreibfehler', (
+    tester,
+  ) async {
+    final repository = MemoryRepository();
+    final original = ResultEntry(
+      id: 'old',
+      profileId: 'profile',
+      playedAt: DateTime.utc(2026),
+      outcome: GameOutcome.won,
+    );
+    repository.entries.add(original);
+    const channel = MethodChannel('dart_progress/backup');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    Object? response;
+    messenger.setMockMethodCallHandler(channel, (_) async {
+      if (response is PlatformException) throw response;
+      return response;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    await start(tester, repository);
+    await tester.tap(find.byTooltip('Einstellungen'));
+    await tester.pumpAndSettle();
+    final restore = find.text('Datensicherung wiederherstellen');
+    for (final (value, message) in <(Object?, String?)>[
+      (null, null),
+      (
+        Uint8List.fromList([0xff]),
+        'Die Datensicherung ist ungültig oder beschädigt.',
+      ),
+      (
+        Uint8List.fromList(utf8.encode('{"formatVersion": 2}')),
+        'Diese Sicherungsversion wird nicht unterstützt.',
+      ),
+      (
+        PlatformException(code: 'read_failed'),
+        'Die Sicherungsdatei konnte nicht gelesen werden.',
+      ),
+    ]) {
+      response = value;
+      await tester.tap(restore);
+      await tester.pumpAndSettle();
+      expect(find.text('Bestand ersetzen'), findsNothing);
+      if (message != null) expect(find.text(message), findsOneWidget);
+      expect(repository.entries, [original]);
+    }
+    response = Uint8List.fromList(
+      utf8.encode(
+        '{"formatVersion":1,"createdAt":"2026-12-30T12:00:00.000Z","profile":{"id":"new"},"results":[]}',
+      ),
+    );
+    repository.fail = true;
+    await tester.tap(restore);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bestand ersetzen'));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('konnte nicht wiederhergestellt werden'),
+      findsOneWidget,
+    );
+    expect(repository.entries, [original]);
+    expect(repository.profileId, 'profile');
+    repository.fail = false;
+    repository.pending = Completer<void>();
+    await tester.tap(restore);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bestand ersetzen'));
+    await tester.pumpAndSettle();
+    expect(find.text('Datensicherung wiederhergestellt.'), findsNothing);
+    expect(repository.entries, [original]);
+    repository.pending!.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Datensicherung wiederhergestellt.'), findsOneWidget);
     expect(repository.entries, isEmpty);
   });
 

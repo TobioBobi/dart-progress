@@ -19,7 +19,7 @@ class MainActivity : FlutterActivity() {
     private val photoDirectory get() = File(cacheDir, "capture")
     private data class PhotoRequest(val result: MethodChannel.Result, val file: File, val activityCode: Int)
     private var pending: PhotoRequest? = null
-    private data class BackupRequest(val result: MethodChannel.Result, val content: String)
+    private data class BackupRequest(val result: MethodChannel.Result, val content: String?)
     private var pendingBackup: BackupRequest? = null
     private var textRecognition: LocalTextRecognition? = null
 
@@ -32,7 +32,21 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler(recognition::handle)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dart_progress/backup")
             .setMethodCallHandler { call, result ->
-                if (call.method != "export") {
+                if (call.method == "import") {
+                    if (pendingBackup != null) {
+                        result.error("unavailable", "Backup import unavailable", null)
+                    } else {
+                        pendingBackup = BackupRequest(result, null)
+                        try {
+                            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+                                .addCategory(Intent.CATEGORY_OPENABLE)
+                                .setType("*/*")
+                            startActivityForResult(intent, BACKUP_IMPORT)
+                        } catch (_: Exception) {
+                            finishBackup(error = "unavailable")
+                        }
+                    }
+                } else if (call.method != "export") {
                     result.notImplemented()
                 } else {
                     val filename = call.argument<String>("filename")
@@ -122,6 +136,24 @@ class MainActivity : FlutterActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == BACKUP_IMPORT) {
+            if (pendingBackup == null) return
+            if (resultCode != Activity.RESULT_OK) {
+                finishBackup(success = null)
+                return
+            }
+            Thread {
+                try {
+                    val uri = data?.data ?: error("Missing backup")
+                    val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                        ?: error("Unreadable backup")
+                    runOnUiThread { finishBackup(success = bytes) }
+                } catch (_: Exception) {
+                    runOnUiThread { finishBackup(error = "read_failed") }
+                }
+            }.start()
+            return
+        }
         if (requestCode == BACKUP) {
             val request = pendingBackup ?: return
             if (resultCode != Activity.RESULT_OK) {
@@ -136,7 +168,7 @@ class MainActivity : FlutterActivity() {
             Thread {
                 try {
                     contentResolver.openOutputStream(uri, "wt")?.use { output ->
-                        output.write(request.content.toByteArray(Charsets.UTF_8))
+                        output.write(requireNotNull(request.content).toByteArray(Charsets.UTF_8))
                         output.flush()
                     } ?: error("Unwritable backup")
                     runOnUiThread { finishBackup(success = true) }
@@ -189,11 +221,11 @@ class MainActivity : FlutterActivity() {
         else result?.error(error, "Photo selection failed", null)
     }
 
-    private fun finishBackup(error: String? = null, success: Boolean = false) {
+    private fun finishBackup(error: String? = null, success: Any? = false) {
         val result = pendingBackup?.result
         pendingBackup = null
         if (error == null) result?.success(success)
-        else result?.error(error, "Backup export failed", null)
+        else result?.error(error, "Backup operation failed", null)
     }
 
     companion object {
@@ -201,5 +233,6 @@ class MainActivity : FlutterActivity() {
         private const val GALLERY = 5102
         private const val PERMISSION = 5103
         private const val BACKUP = 5104
+        private const val BACKUP_IMPORT = 5105
     }
 }
