@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
 
 import 'database.dart';
+import 'backup.dart';
 import 'domain.dart';
 import 'statistics.dart';
 import 'progress_chart.dart';
@@ -135,9 +136,14 @@ class _HomePageState extends State<HomePage> {
         IconButton(
           tooltip: 'Einstellungen',
           icon: const Icon(Icons.settings_outlined),
-          onPressed: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute<void>(builder: (_) => const SettingsPage())),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => SettingsPage(
+                repository: widget.repository,
+                clock: widget.clock,
+              ),
+            ),
+          ),
         ),
       ],
     ),
@@ -207,14 +213,64 @@ class _HomePageState extends State<HomePage> {
   );
 }
 
-class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key});
+class SettingsPage extends StatefulWidget {
+  const SettingsPage({
+    super.key,
+    required this.repository,
+    required this.clock,
+  });
+  final ResultRepository repository;
+  final DateTime Function() clock;
+
+  @override
+  State<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<SettingsPage> {
+  bool exporting = false;
+
+  Future<void> export() async {
+    if (exporting) return;
+    ScaffoldMessenger.of(context).removeCurrentSnackBar();
+    setState(() => exporting = true);
+    try {
+      final saved = await exportBackup(widget.repository, widget.clock());
+      if (mounted && saved) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Datensicherung exportiert.')),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Datensicherung konnte nicht gespeichert werden. Bitte versuche es erneut.',
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => exporting = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Einstellungen')),
-    body: const ListTile(
-      leading: Icon(Icons.person_outline),
-      title: Text('Persönliches Spielerprofil'),
+    body: ListView(
+      children: [
+        const ListTile(
+          leading: Icon(Icons.person_outline),
+          title: Text('Persönliches Spielerprofil'),
+        ),
+        ListTile(
+          leading: const Icon(Icons.save_alt),
+          title: const Text('Datensicherung exportieren'),
+          enabled: !exporting,
+          onTap: exporting ? null : export,
+        ),
+      ],
     ),
   );
 }

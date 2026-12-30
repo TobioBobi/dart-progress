@@ -19,6 +19,8 @@ class MainActivity : FlutterActivity() {
     private val photoDirectory get() = File(cacheDir, "capture")
     private data class PhotoRequest(val result: MethodChannel.Result, val file: File, val activityCode: Int)
     private var pending: PhotoRequest? = null
+    private data class BackupRequest(val result: MethodChannel.Result, val content: String)
+    private var pendingBackup: BackupRequest? = null
     private var textRecognition: LocalTextRecognition? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -28,6 +30,29 @@ class MainActivity : FlutterActivity() {
         textRecognition = recognition
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dart_progress/recognition")
             .setMethodCallHandler(recognition::handle)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dart_progress/backup")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "export") {
+                    result.notImplemented()
+                } else {
+                    val filename = call.argument<String>("filename")
+                    val content = call.argument<String>("content")
+                    if (pendingBackup != null || filename == null || content == null) {
+                        result.error("unavailable", "Backup export unavailable", null)
+                    } else {
+                        pendingBackup = BackupRequest(result, content)
+                        try {
+                            val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
+                                .addCategory(Intent.CATEGORY_OPENABLE)
+                                .setType("application/json")
+                                .putExtra(Intent.EXTRA_TITLE, filename)
+                            startActivityForResult(intent, BACKUP)
+                        } catch (_: Exception) {
+                            finishBackup(error = "unavailable")
+                        }
+                    }
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dart_progress/photos")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -97,6 +122,30 @@ class MainActivity : FlutterActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == BACKUP) {
+            val request = pendingBackup ?: return
+            if (resultCode != Activity.RESULT_OK) {
+                finishBackup()
+                return
+            }
+            val uri = data?.data
+            if (uri == null) {
+                finishBackup(error = "unavailable")
+                return
+            }
+            Thread {
+                try {
+                    contentResolver.openOutputStream(uri, "wt")?.use { output ->
+                        output.write(request.content.toByteArray(Charsets.UTF_8))
+                        output.flush()
+                    } ?: error("Unwritable backup")
+                    runOnUiThread { finishBackup(success = true) }
+                } catch (_: Exception) {
+                    runOnUiThread { finishBackup(error = "write_failed") }
+                }
+            }.start()
+            return
+        }
         val request = pending ?: return
         if (requestCode != request.activityCode) return
         val file = request.file
@@ -140,9 +189,17 @@ class MainActivity : FlutterActivity() {
         else result?.error(error, "Photo selection failed", null)
     }
 
+    private fun finishBackup(error: String? = null, success: Boolean = false) {
+        val result = pendingBackup?.result
+        pendingBackup = null
+        if (error == null) result?.success(success)
+        else result?.error(error, "Backup export failed", null)
+    }
+
     companion object {
         private const val CAMERA = 5101
         private const val GALLERY = 5102
         private const val PERMISSION = 5103
+        private const val BACKUP = 5104
     }
 }

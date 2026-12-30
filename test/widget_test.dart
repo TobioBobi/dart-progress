@@ -561,6 +561,59 @@ void main() {
     expect(find.textContaining('Manuell eingegeben'), findsOneWidget);
     expect(find.text('Startpunktzahl'), findsNothing);
   });
+  testWidgets('Sicherung wartet auf Abschluss und ermöglicht erneuten Export', (
+    tester,
+  ) async {
+    final repository = MemoryRepository();
+    final calls = <MethodCall>[];
+    var response = Completer<bool>();
+    const channel = MethodChannel('dart_progress/backup');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (call) {
+      calls.add(call);
+      return response.future;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    await start(tester, repository);
+    expect(calls, isEmpty);
+    await tester.tap(find.byTooltip('Einstellungen'));
+    await tester.pumpAndSettle();
+    final export = find.text('Datensicherung exportieren');
+    await tester.tap(export);
+    await tester.pump();
+    expect(calls.single.method, 'export');
+    expect(calls.single.arguments['filename'], 'dart-progress-2026-12-29.json');
+    expect(jsonDecode(calls.single.arguments['content'] as String)['profile'], {
+      'id': 'profile',
+    });
+    expect(find.text('Datensicherung exportiert.'), findsNothing);
+    await tester.tap(export);
+    await tester.pump();
+    expect(calls, hasLength(1));
+    response.complete(false);
+    await tester.pumpAndSettle();
+    expect(find.text('Datensicherung exportiert.'), findsNothing);
+    response = Completer<bool>();
+    await tester.tap(export);
+    await tester.pump();
+    response.completeError(PlatformException(code: 'write_failed'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'Datensicherung konnte nicht gespeichert werden. Bitte versuche es erneut.',
+      ),
+      findsOneWidget,
+    );
+    response = Completer<bool>();
+    await tester.tap(export);
+    await tester.pump();
+    response.complete(true);
+    await tester.pumpAndSettle();
+    expect(find.text('Datensicherung exportiert.'), findsOneWidget);
+    expect(repository.entries, isEmpty);
+  });
+
   testWidgets('Erststart und Navigation zu leeren Ansichten', (tester) async {
     final repository = MemoryRepository();
     await start(tester, repository);
