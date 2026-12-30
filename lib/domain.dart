@@ -161,7 +161,21 @@ class ResultEntry {
 abstract interface class ResultRepository {
   Future<String> personalProfile();
   Future<void> save(ResultEntry entry);
+  Future<void> replaceData(String profileId, List<ResultEntry> entries);
   Future<List<ResultEntry>> history();
   Future<String?> statisticsSelection();
   Future<void> saveStatisticsSelection(String selection);
+}
+
+/// A personal history contains distinct, valid entries belonging to its profile.
+bool isValidProfileData(String profileId, Iterable<ResultEntry> entries) {
+  if (profileId.trim().isEmpty) return false;
+  final ids = <String>{};
+  return entries.every(
+    (entry) =>
+        entry.profileId == profileId &&
+        entry.id.trim().isNotEmpty &&
+        ids.add(entry.id) &&
+        entry.validate().isEmpty,
+  );
 }

@@ -141,6 +141,9 @@ class _HomePageState extends State<HomePage> {
               builder: (_) => SettingsPage(
                 repository: widget.repository,
                 clock: widget.clock,
+                onRestored: () => setState(() {
+                  profile = widget.repository.personalProfile();
+                }),
               ),
             ),
           ),
@@ -159,7 +162,8 @@ class _HomePageState extends State<HomePage> {
             ),
           );
         }
-        if (!snapshot.hasData) {
+        if (snapshot.connectionState != ConnectionState.done ||
+            !snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
         }
         final id = snapshot.data!;
@@ -218,9 +222,11 @@ class SettingsPage extends StatefulWidget {
     super.key,
     required this.repository,
     required this.clock,
+    required this.onRestored,
   });
   final ResultRepository repository;
   final DateTime Function() clock;
+  final VoidCallback onRestored;
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -228,9 +234,79 @@ class SettingsPage extends StatefulWidget {
 
 class _SettingsPageState extends State<SettingsPage> {
   bool exporting = false;
+  bool restoring = false;
+  bool get busy => exporting || restoring;
+
+  Future<void> restore() async {
+    if (busy) return;
+    ScaffoldMessenger.of(context).removeCurrentSnackBar();
+    setState(() => restoring = true);
+    try {
+      final backup = await selectBackup();
+      if (!mounted || backup == null) return;
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Datensicherung wiederherstellen?'),
+          scrollable: true,
+          content: Text(
+            'Sicherung vom ${dateLabel(backup.createdAt)}\n'
+            '${backup.entries.length} ${backup.entries.length == 1 ? 'Ergebniseintrag' : 'Ergebniseinträge'}\n\n'
+            'Dein bisheriges Spielerprofil und alle Ergebniseinträge werden vollständig ersetzt.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Abbrechen'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Bestand ersetzen'),
+            ),
+          ],
+        ),
+      );
+      if (!mounted || confirmed != true) return;
+      await widget.repository.replaceData(backup.profileId, backup.entries);
+      if (!mounted) return;
+      widget.onRestored();
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Datensicherung wiederhergestellt.')),
+      );
+    } on FormatException catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(error.message)));
+      }
+    } on PlatformException catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              error.code == 'too_large'
+                  ? 'Die Sicherungsdatei ist zu groß für den verfügbaren Gerätespeicher.'
+                  : 'Die Sicherungsdatei konnte nicht gelesen werden.',
+            ),
+          ),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Datensicherung konnte nicht wiederhergestellt werden. Bitte versuche es erneut.',
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => restoring = false);
+    }
+  }
 
   Future<void> export() async {
-    if (exporting) return;
+    if (busy) return;
     ScaffoldMessenger.of(context).removeCurrentSnackBar();
     setState(() => exporting = true);
     try {
@@ -256,21 +332,30 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Einstellungen')),
-    body: ListView(
-      children: [
-        const ListTile(
-          leading: Icon(Icons.person_outline),
-          title: Text('Persönliches Spielerprofil'),
-        ),
-        ListTile(
-          leading: const Icon(Icons.save_alt),
-          title: const Text('Datensicherung exportieren'),
-          enabled: !exporting,
-          onTap: exporting ? null : export,
-        ),
-      ],
+  Widget build(BuildContext context) => PopScope(
+    canPop: !restoring,
+    child: Scaffold(
+      appBar: AppBar(title: const Text('Einstellungen')),
+      body: ListView(
+        children: [
+          const ListTile(
+            leading: Icon(Icons.person_outline),
+            title: Text('Persönliches Spielerprofil'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.save_alt),
+            title: const Text('Datensicherung exportieren'),
+            enabled: !busy,
+            onTap: busy ? null : export,
+          ),
+          ListTile(
+            leading: const Icon(Icons.restore),
+            title: const Text('Datensicherung wiederherstellen'),
+            enabled: !busy,
+            onTap: busy ? null : restore,
+          ),
+        ],
+      ),
     ),
   );
 }
