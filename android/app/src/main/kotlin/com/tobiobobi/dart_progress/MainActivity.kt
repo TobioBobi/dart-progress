@@ -29,9 +29,15 @@ class MainActivity : FlutterActivity() {
     private class BackupTooLarge : Exception()
     private var pendingBackup: BackupRequest? = null
     private var textRecognition: LocalTextRecognition? = null
+    private var premium: PlayPremium? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        premium?.close()
+        val billing = PlayPremium(this)
+        premium = billing
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dart_progress/premium")
+            .setMethodCallHandler(billing::handle)
         textRecognition?.close()
         val recognition = LocalTextRecognition(applicationContext, photoDirectory)
         textRecognition = recognition
@@ -98,6 +104,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        premium?.close()
         textRecognition?.close()
         super.onDestroy()
     }
