@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dart_progress/premium.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dart_progress/main.dart';
@@ -6,6 +8,9 @@ import 'package:flutter/material.dart';
 import 'widget_test.dart' show MemoryRepository;
 
 class FakeStore implements PremiumStore {
+  final events = StreamController<void>.broadcast();
+  @override
+  Stream<void> get updates => events.stream;
   bool cached = false;
   StoreEntitlement entitlement = StoreEntitlement.none;
   PurchaseOutcome outcome = PurchaseOutcome.completed;
@@ -39,6 +44,23 @@ class FakeStore implements PremiumStore {
 }
 
 void main() {
+  test(
+    "a pending purchase update reconciles entitlement without user action",
+    () async {
+      final store = FakeStore()..entitlement = StoreEntitlement.pending;
+      final premium = PremiumStatus(store);
+      await premium.initialize();
+      expect(premium.pending, isTrue);
+      expect(premium.isPremium, isFalse);
+      store.entitlement = StoreEntitlement.confirmed;
+      store.events.add(null);
+      await Future<void>.delayed(Duration.zero);
+      expect(premium.isPremium, isTrue);
+      expect(store.cached, isTrue);
+      premium.dispose();
+      await store.events.close();
+    },
+  );
   test(
     'pending, cancellation and unavailable product never grant Premium',
     () async {

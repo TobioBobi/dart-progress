@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
@@ -6,6 +8,7 @@ enum StoreEntitlement { none, pending, confirmed }
 enum PurchaseOutcome { completed, pending, cancelled, unavailable }
 
 abstract interface class PremiumStore {
+  Stream<void> get updates;
   Future<bool> readCache();
   Future<void> writeCache(bool confirmed);
   Future<StoreEntitlement> query();
@@ -14,7 +17,16 @@ abstract interface class PremiumStore {
 }
 
 class PlayPremiumStore implements PremiumStore {
+  PlayPremiumStore() {
+    _channel.setMethodCallHandler((call) async {
+      if (call.method == "purchaseUpdated") _events.add(null);
+    });
+  }
   static const _channel = MethodChannel('dart_progress/premium');
+  static final _events = StreamController<void>.broadcast();
+
+  @override
+  Stream<void> get updates => _events.stream;
   static const product = String.fromEnvironment(
     'PREMIUM_PRODUCT_ID',
     defaultValue: 'premium_no_ads',
@@ -53,6 +65,8 @@ class PremiumStatus extends ChangeNotifier {
   String? _price;
   String? get price => _price;
   bool _disposed = false;
+  StreamSubscription<void>? _updates;
+  bool _refreshRequested = false;
 
   void _changed() {
     if (!_disposed) notifyListeners();
@@ -60,6 +74,13 @@ class PremiumStatus extends ChangeNotifier {
 
   Future<void> initialize() async {
     if (_initialized || _busy) return;
+    _updates ??= _store.updates.listen((_) {
+      if (_busy) {
+        _refreshRequested = true;
+      } else {
+        unawaited(refresh());
+      }
+    }, onError: (Object _) {});
     await _run(() async {
       try {
         _isPremium = await _store.readCache();
@@ -100,6 +121,10 @@ class PremiumStatus extends ChangeNotifier {
     } finally {
       _busy = false;
       _changed();
+      if (_refreshRequested && !_disposed) {
+        _refreshRequested = false;
+        unawaited(refresh());
+      }
     }
   }
 
@@ -142,6 +167,7 @@ class PremiumStatus extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    unawaited(_updates?.cancel());
     super.dispose();
   }
 }

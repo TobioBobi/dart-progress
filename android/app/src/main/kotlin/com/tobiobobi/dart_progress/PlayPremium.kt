@@ -3,19 +3,35 @@ package com.tobiobobi.dart_progress
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.os.Handler
+import android.os.Looper
 import com.android.billingclient.api.*
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
 /** Owns the Google Play billing session for the activity. No game data crosses this boundary. */
-class PlayPremium(private val activity: MainActivity) : PurchasesUpdatedListener {
+class PlayPremium(private val activity: MainActivity, private val channel: MethodChannel) : PurchasesUpdatedListener {
     private val cache = activity.getSharedPreferences("premium", Context.MODE_PRIVATE)
     private val client = BillingClient.newBuilder(activity.applicationContext)
         .setListener(this)
         .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
         .enableAutoServiceReconnection()
         .build()
-    private var purchase: Pair<String, MethodChannel.Result>? = null
+    private data class PurchaseRequest(val product: String, val result: MethodChannel.Result)
+    private var purchase: PurchaseRequest? = null
+    private val handler = Handler(Looper.getMainLooper())
+
+    fun onResume() {
+        val request = purchase ?: return
+        // The Play activity has returned. Normally its callback arrives immediately;
+        // if it does not, unblock the UI and reconcile ownership with the store.
+        handler.postDelayed({
+            if (purchase === request) {
+                purchase = null
+                request.result.success("completed")
+            }
+        }, 2000)
+    }
 
     private fun online(): Boolean {
         val manager = activity.getSystemService(ConnectivityManager::class.java)
@@ -58,11 +74,19 @@ class PlayPremium(private val activity: MainActivity) : PurchasesUpdatedListener
             action()
         } else {
             client.startConnection(object : BillingClientStateListener {
+                private var setupFinished = false
                 override fun onBillingSetupFinished(response: BillingResult) = activity.runOnUiThread {
+                    if (setupFinished) return@runOnUiThread
+                    setupFinished = true
                     if (response.responseCode == BillingClient.BillingResponseCode.OK && online()) action()
                     else fail(result)
                 }
-                override fun onBillingServiceDisconnected() = Unit
+                override fun onBillingServiceDisconnected() = activity.runOnUiThread {
+                    if (!setupFinished) {
+                        setupFinished = true
+                        fail(result)
+                    }
+                }
             })
         }
     }
@@ -134,7 +158,7 @@ class PlayPremium(private val activity: MainActivity) : PurchasesUpdatedListener
                 .apply { offer.offerToken?.let { setOfferToken(it) } }
                 .build()
             val params = BillingFlowParams.newBuilder().setProductDetailsParamsList(listOf(item)).build()
-            purchase = product to result
+            purchase = PurchaseRequest(product, result)
             val response = client.launchBillingFlow(activity, params)
             if (response.responseCode != BillingClient.BillingResponseCode.OK) finishPurchase(response, null)
         }
@@ -145,7 +169,12 @@ class PlayPremium(private val activity: MainActivity) : PurchasesUpdatedListener
     }
 
     private fun finishPurchase(response: BillingResult, purchases: List<Purchase>?) {
-        val (product, result) = purchase ?: return
+        val request = purchase
+        if (request == null) {
+            if (response.responseCode == BillingClient.BillingResponseCode.OK) channel.invokeMethod("purchaseUpdated", null)
+            return
+        }
+        val (product, result) = request
         purchase = null
         when (response.responseCode) {
             BillingClient.BillingResponseCode.OK -> {
@@ -164,7 +193,8 @@ class PlayPremium(private val activity: MainActivity) : PurchasesUpdatedListener
     }
 
     fun close() {
-        purchase?.second?.let(::fail)
+        handler.removeCallbacksAndMessages(null)
+        purchase?.result?.let(::fail)
         purchase = null
         client.endConnection()
     }

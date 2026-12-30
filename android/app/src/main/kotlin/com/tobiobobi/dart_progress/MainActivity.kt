@@ -34,10 +34,10 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         premium?.close()
-        val billing = PlayPremium(this)
+        val premiumChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dart_progress/premium")
+        val billing = PlayPremium(this, premiumChannel)
         premium = billing
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dart_progress/premium")
-            .setMethodCallHandler(billing::handle)
+        premiumChannel.setMethodCallHandler(billing::handle)
         textRecognition?.close()
         val recognition = LocalTextRecognition(applicationContext, photoDirectory)
         textRecognition = recognition
@@ -101,6 +101,11 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        premium?.onResume()
     }
 
     override fun onDestroy() {
