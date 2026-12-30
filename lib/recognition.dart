@@ -100,7 +100,9 @@ class Recognition {
         : centralZeroPlayer ?? other.centralZeroPlayer;
     var inconsistentCompletion = completionConflict || other.completionConflict;
     final combined = <int, Map<EntryField, double>>{};
-    final ids = conflict
+    // Cricket metrics belong to distinct rows. A player identifier seen in
+    // only one pass could instead be a misread identifier of the same row.
+    final ids = conflict || mode == GameMode.cricket
         ? players.keys.toSet().intersection(other.players.keys.toSet())
         : {...players.keys, ...other.players.keys};
     for (final player in ids.toList()..sort()) {
@@ -281,7 +283,7 @@ class Hb10X01Parser implements DisplayParser {
   static final _avg = RegExp(r'^AVG\s*:?\s*(\d{1,3}[.,]\d{1,2})$');
   static final _number = RegExp(r'^\d+$');
   static final _excluded = RegExp(
-    r'RANGLISTE|ZWISCHENSTAND|SPIEL L\u00c4UFT|^\d+[.]\s*SPIELER|ELIMINATION|COUNT\s*UP|TRAINING|HIGH\s*SCORE|SHANGHAI',
+    r'ELIMINATION|COUNT\s*UP|TRAINING|HIGH\s*SCORE|SHANGHAI',
   );
 
   @override
@@ -306,7 +308,13 @@ class Hb10X01Parser implements DisplayParser {
       .toList();
 
   bool _hasExcludedFormat(List<TextLine> lines) {
-    if (lines.any((line) => _excluded.hasMatch(line.normalized))) return true;
+    if (lines.any(
+      (line) =>
+          _excludedDisplay.hasMatch(line.normalized) ||
+          _excluded.hasMatch(line.normalized),
+    )) {
+      return true;
+    }
     final anchor =
         lines.where((line) => line.normalized.startsWith('PPD')).firstOrNull ??
         lines.where((line) => line.normalized.startsWith('AVG')).firstOrNull;
@@ -520,23 +528,26 @@ class Hb10X01Parser implements DisplayParser {
   }
 }
 
+final _excludedDisplay = RegExp(
+  r'RANGLISTE|ZWISCHENSTAND|SPIEL L[ÄA]UFT|^\d+[.]\s*SPIELER',
+);
+
 class Hb10CricketParser implements DisplayParser {
   const Hb10CricketParser();
 
   static final _header = RegExp(
-    r'^(?:(?:MASTER|CUT[ -]THROAT|CHANCE IT|YOU PICK IT)\s+)*CRICKET(?:\s*\(([1-9]\d*)\s+RUNDEN?\))?\s*:?$',
+    r'^(?:CRICKET(?:\s+(?:MASTER|CUT[ -]THROAT|CHANCE IT|YOU PICK IT))?|'
+    r'(?:(?:CHANCE IT|YOU PICK IT)\s*(?:/\s*|\s+))?(?:MASTER CRICKET|CUT[ -]THROAT(?:\s+CRICKET)?)|'
+    r'(?:CHANCE IT|YOU PICK IT)(?:\s+CRICKET)?)(?:\s*\(([1-9]\d*)\s+RUNDEN?\))?\s*:?$',
   );
   static final _round = RegExp(r'^RUNDE\s*:?\s*([1-9]\d*)\s*/\s*([1-9]\d*)$');
   static final _player = RegExp(r'^(I)?SPIELER\s*([1-8])$');
   static final _mpr = RegExp(r'(?:^|\s)(\d[.,]\d{1,2})\s*M\.?P\.?R\.?$');
   static final _mprLabel = RegExp(r'M\.?P\.?R\.?$');
-  static final _excluded = RegExp(
-    r'RANGLISTE|ZWISCHENSTAND|SPIEL L[ÄA]UFT|^\d+[.]\s*SPIELER',
-  );
 
   @override
   bool excludes(List<TextLine> lines) =>
-      lines.any((line) => _excluded.hasMatch(line.normalized));
+      lines.any((line) => _excludedDisplay.hasMatch(line.normalized));
 
   @override
   bool canOffer(Recognition result) =>

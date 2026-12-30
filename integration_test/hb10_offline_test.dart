@@ -233,25 +233,20 @@ void main() {
           expect(correct, actual.length, reason: name);
           if (item.value == 0) {
             expect(result, isNull, reason: name);
-          } else if (result != null) {
-            expect(result.mode, GameMode.cricket, reason: name);
+          } else {
+            expect(result, isNotNull, reason: name);
+            expect(result!.mode, GameMode.cricket, reason: name);
             final ids = switch (name) {
               'cropped' => [1, 2, 3],
               'missing-labels' => [1, 3, 4],
               _ => [1, 2, 3, 4],
             };
-            expect(
-              result.players.keys.every(ids.contains),
-              isTrue,
-              reason: name,
-            );
+            expect(result.players.keys, ids, reason: name);
             expect(result.activePlayer, isNull);
             if (name == 'original') {
               expect(actual, expected);
-              expect(result.players.keys, [1, 2, 3, 4]);
             }
           }
-          if (name == 'original') expect(result, isNotNull);
         } finally {
           service.remove(photo);
         }
@@ -310,11 +305,11 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('Spieler 4'));
         await tester.pumpAndSettle();
-        final ppd = find.byKey(
+        final metricField = find.byKey(
           ValueKey(cricket ? EntryField.mpr : EntryField.ppd),
         );
         await tester.scrollUntilVisible(
-          ppd,
+          metricField,
           350,
           scrollable: find
               .descendant(
@@ -323,7 +318,12 @@ void main() {
               )
               .first,
         );
-        await tester.enterText(ppd, cricket ? '6,9' : '37,5');
+        expect(
+          tester.widget<TextField>(metricField).controller!.text,
+          cricket ? '7' : '37,6',
+        );
+        await tester.enterText(metricField, cricket ? '6,9' : '37,5');
+        FocusManager.instance.primaryFocus?.unfocus();
         await tester.pumpAndSettle();
         await tester.scrollUntilVisible(
           find.text('Speichern'),
@@ -335,6 +335,9 @@ void main() {
               )
               .first,
         );
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Speichern'));
+        await tester.pumpAndSettle();
         await tester.tap(find.text('Speichern'));
         await tester.pumpAndSettle();
         expect(find.text('Dart Progress'), findsOneWidget);

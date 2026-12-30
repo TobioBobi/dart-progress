@@ -98,4 +98,54 @@ void main() {
     input.add(const TextLine('ZWISCHENSTAND', 250, 50, 500, 70));
     expect(parser.parse(input), isNull);
   });
+
+  test('known Cricket variants with the same layout are recognized', () {
+    for (final variant in [
+      'Cut Throat',
+      'Cricket Cut Throat',
+      'Chance It',
+      'You Pick It / Master Cricket',
+      'Chance It / Cut Throat',
+    ]) {
+      final input = snapshot('cricket-detail/original')
+          .map(
+            (line) => line.normalized.startsWith('CRICKET')
+                ? TextLine(
+                    '$variant (25 Runden)',
+                    line.left,
+                    line.top,
+                    line.right,
+                    line.bottom,
+                  )
+                : line,
+          )
+          .toList();
+      final result = parser.parse(input)!;
+      expect(result.cricketRoundLimit, 25, reason: variant);
+      expect(result.players[4], {EntryField.mpr: 7}, reason: variant);
+    }
+  });
+
+  test(
+    'correction cannot assign a disputed player row to two different players',
+    () {
+      final first = parser.parse(snapshot('cricket-detail/original'))!;
+      final changed = snapshot('cricket-detail/original')
+          .map(
+            (line) => line.text == 'SPIELER2'
+                ? TextLine(
+                    'SPIELER5',
+                    line.left,
+                    line.top,
+                    line.right,
+                    line.bottom,
+                  )
+                : line,
+          )
+          .toList();
+      final combined = first.combine(parser.parse(changed)!);
+      expect(combined.players.keys, [1, 3, 4]);
+      expect(combined.players[3], {EntryField.mpr: 4.33});
+    },
+  );
 }
