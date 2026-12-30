@@ -50,6 +50,19 @@ def corrected(image, perspective):
     return Image.fromarray(cv2.warpPerspective(np.asarray(image), warp, (width, height)))
 
 
+def common_cases(original):
+    dim = ImageEnhance.Brightness(original.resize((530, 299), Image.Resampling.BILINEAR)).enhance(0.5).filter(ImageFilter.GaussianBlur(0.8))
+    yield 'dim-blur', dim.resize(original.size, Image.Resampling.BILINEAR)
+    source = np.float32([[0, 0], [817, 0], [817, 460], [0, 460]])
+    target = np.float32([[27, 16], [796, 4], [811, 446], [8, 427]])
+    yield 'perspective', Image.fromarray(cv2.warpPerspective(np.asarray(original), cv2.getPerspectiveTransform(source, target), original.size))
+    for rotation in (90, 180, 270):
+        yield f'rotation-{rotation}', original.rotate(rotation, expand=True)
+    background = Image.new('RGB', (1100, 750), (60, 53, 49))
+    background.paste(original, (123, 151))
+    yield 'background', background
+
+
 def prepare():
     pdf = ROOT / 'hb10.pdf'
     assert hashlib.sha256(pdf.read_bytes()).hexdigest().upper() == '6BCF32B8E34246A34151968933107D90EE9E27C9AF9D653CB134A7D4BD585CF9'
@@ -61,24 +74,18 @@ def prepare():
     original.save(PHOTOS / 'original.png')
     x01.crop((335, 616, 1153, 1077)).save(PHOTOS / 'x01-ranking.png')
     cricket.crop((335, 319, 1153, 780)).save(PHOTOS / 'cricket-ranking.png')
-    cricket.crop((335, 854, 1153, 1315)).save(PHOTOS / 'unknown.png')
-    dim = ImageEnhance.Brightness(original.resize((530, 299), Image.Resampling.BILINEAR)).enhance(0.5).filter(ImageFilter.GaussianBlur(0.8))
-    dim = dim.resize(original.size, Image.Resampling.BILINEAR)
-    dim.save(PHOTOS / 'dim-blur.png')
-    ImageOps.autocontrast(dim).save(PHOTOS / 'dim-contrast.png')
-    source = np.float32([[0, 0], [817, 0], [817, 460], [0, 460]])
-    target = np.float32([[27, 16], [796, 4], [811, 446], [8, 427]])
-    skewed = cv2.warpPerspective(np.asarray(original), cv2.getPerspectiveTransform(source, target), original.size)
-    skewed = Image.fromarray(skewed)
-    skewed.save(PHOTOS / 'perspective.png')
+    cricket_detail = cricket.crop((335, 854, 1153, 1315))
+    cricket_detail.save(PHOTOS / 'cricket-original.png')
+    cricket_cases(cricket_detail)
+    cases = dict(common_cases(original))
+    for name, image in cases.items():
+        image.save(PHOTOS / f'{name}.png')
+    ImageOps.autocontrast(cases['dim-blur']).save(PHOTOS / 'dim-contrast.png')
+    skewed = cases['perspective']
     rectified = corrected(skewed, perspective=True)
     if rectified is not None:
         rectified.save(PHOTOS / 'perspective-auto.png')
-    for rotation in (90, 180, 270):
-        original.rotate(rotation, expand=True).save(PHOTOS / f'rotation-{rotation}.png')
-    background = Image.new('RGB', (1100, 750), (60, 53, 49))
-    background.paste(original, (123, 151))
-    background.save(PHOTOS / 'background.png')
+    background = cases['background']
     cropped_background = corrected(background, perspective=False)
     if cropped_background is not None:
         cropped_background.save(PHOTOS / 'background-auto.png')
@@ -110,6 +117,27 @@ def prepare():
     original.rotate(90, expand=True).save(PHOTOS / 'exif-90.png', format='JPEG', quality=95, exif=orientation)
 
 
+
+
+def cricket_cases(original):
+    def save(name, image):
+        image.save(PHOTOS / f'cricket-{name}.png')
+    for name, image in common_cases(original):
+        save(name, image)
+    save('cropped', original.crop((0, 0, 818, 281)))
+    missing = original.copy()
+    draw = ImageDraw.Draw(missing)
+    draw.rectangle((0, 145, 150, 178), fill='black')
+    draw.rectangle((700, 243, 817, 277), fill='black')
+    save('missing-labels', missing)
+    intermediate = original.copy()
+    ImageDraw.Draw(intermediate).text((240, 40), 'ZWISCHENSTAND', font=ImageFont.load_default(size=30), fill='white')
+    save('intermediate', intermediate)
+    unknown = original.copy()
+    draw = ImageDraw.Draw(unknown)
+    draw.rectangle((0, 0, 300, 26), fill='black')
+    draw.text((5, 2), 'COUNT UP', font=ImageFont.load_default(size=20), fill='white')
+    save('unknown', unknown)
 
 
 if __name__ == '__main__':

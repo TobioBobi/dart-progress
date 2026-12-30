@@ -24,6 +24,7 @@ const reference = <String, Object>{
 Map<String, Object> values(Recognition? result) => {
   'game': ?result?.startPoints,
   'round': ?result?.rounds,
+  'limit': ?result?.cricketRoundLimit,
   for (final player
       in (result?.players.entries ??
           const <MapEntry<int, Map<EntryField, double>>>[]))
@@ -106,7 +107,7 @@ void main() {
     'missing-labels': 6,
     'x01-ranking': 0,
     'cricket-ranking': 0,
-    'unknown': 0,
+    'cricket-unknown': 0,
     'unknown-x01-like': 0,
     'intermediate': 0,
     'intermediate-missing': 0,
@@ -180,85 +181,188 @@ void main() {
     });
   });
 
-  testWidgets('real photo recognition goes through player choice and saving', (
+  testWidgets('bundled ML Kit recognizes Cricket benchmark photos offline', (
     tester,
   ) async {
-    final directory = await capture.directory();
-    final databaseDirectory = await Directory.systemTemp.createTemp(
-      'hb10-offline',
-    );
-    final databaseFile = File('${databaseDirectory.path}/history.sqlite');
-    var repository = ProgressDatabase(NativeDatabase(databaseFile));
-    addTearDown(() async {
-      await repository.close();
-      await databaseDirectory.delete(recursive: true);
+    const expected = <String, Object>{
+      'limit': 25,
+      'round': 3,
+      '1:mpr': 3.0,
+      '2:mpr': 5.33,
+      '3:mpr': 4.33,
+      '4:mpr': 7.0,
+    };
+    final cases = {
+      'original': 6,
+      'dim-blur': 6,
+      'perspective': 6,
+      'rotation-90': 6,
+      'rotation-180': 6,
+      'rotation-270': 6,
+      'background': 6,
+      'cropped': 5,
+      'missing-labels': 5,
+      'ranking': 0,
+      'unknown': 0,
+      'intermediate': 0,
+    };
+    await tester.runAsync(() async {
+      final directory = await capture.directory();
+      for (final item in cases.entries) {
+        final name = item.key;
+        final service = PhotoCapture(
+          directory: capture.directory,
+          pick: (_, target) async {
+            await copyFixture('cricket-$name', target);
+            return true;
+          },
+        );
+        final photo = (await service.select(PhotoSource.gallery))!;
+        try {
+          final result = await recognition.recognize(
+            photo.file,
+            cancelled: () => false,
+          );
+          final actual = values(result);
+          final correct = actual.entries
+              .where((value) => expected[value.key] == value.value)
+              .length;
+          debugPrint(
+            'Cricket $name: $correct/${item.value} correct, ${actual.length} offered, players=${result?.players.keys.toList()}, format=${result?.mode.name}, values=$actual',
+          );
+          expect(correct, actual.length, reason: name);
+          if (item.value == 0) {
+            expect(result, isNull, reason: name);
+          } else {
+            expect(result, isNotNull, reason: name);
+            expect(result!.mode, GameMode.cricket, reason: name);
+            final ids = switch (name) {
+              'cropped' => [1, 2, 3],
+              'missing-labels' => [1, 3, 4],
+              _ => [1, 2, 3, 4],
+            };
+            expect(result.players.keys, ids, reason: name);
+            expect(result.activePlayer, isNull);
+            if (name == 'original') {
+              expect(actual, expected);
+            }
+          }
+        } finally {
+          service.remove(photo);
+        }
+      }
+      expect(directory.listSync(), isEmpty);
     });
-    final photos = PhotoCapture(
-      directory: capture.directory,
-      recognition: recognition,
-      pick: (_, target) async {
-        await copyFixture('original', target);
-        return true;
+  });
+
+  for (final cricket in [false, true]) {
+    testWidgets(
+      'real ${cricket ? 'Cricket' : 'X01'} photo recognition goes through player choice and saving',
+      (tester) async {
+        final directory = await capture.directory();
+        final databaseDirectory = await Directory.systemTemp.createTemp(
+          'hb10-offline',
+        );
+        final databaseFile = File('${databaseDirectory.path}/history.sqlite');
+        var repository = ProgressDatabase(NativeDatabase(databaseFile));
+        addTearDown(() async {
+          await repository.close();
+          await databaseDirectory.delete(recursive: true);
+        });
+        final photos = PhotoCapture(
+          directory: capture.directory,
+          recognition: recognition,
+          pick: (_, target) async {
+            await copyFixture(
+              cricket ? 'cricket-original' : 'original',
+              target,
+            );
+            return true;
+          },
+        );
+        await tester.pumpWidget(
+          DartProgressApp(
+            repository: repository,
+            photos: photos,
+            clock: () => DateTime(2026, 12, 29),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Partie erfassen'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Foto auswählen'));
+        await tester.pump();
+        for (
+          var attempt = 0;
+          attempt < 120 && find.text('Spieler 4').evaluate().isEmpty;
+          attempt++
+        ) {
+          await Future<void>.delayed(const Duration(milliseconds: 100));
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        expect(find.text('Spieler 4'), findsOneWidget);
+        await tester.ensureVisible(find.text('Spieler 4'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Spieler 4'));
+        await tester.pumpAndSettle();
+        final metricField = find.byKey(
+          ValueKey(cricket ? EntryField.mpr : EntryField.ppd),
+        );
+        await tester.scrollUntilVisible(
+          metricField,
+          350,
+          scrollable: find
+              .descendant(
+                of: find.byType(ListView),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        expect(
+          tester.widget<TextField>(metricField).controller!.text,
+          cricket ? '7' : '37,6',
+        );
+        await tester.enterText(metricField, cricket ? '6,9' : '37,5');
+        FocusManager.instance.primaryFocus?.unfocus();
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.text('Speichern'),
+          350,
+          scrollable: find
+              .descendant(
+                of: find.byType(ListView),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Speichern'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Speichern'));
+        await tester.pumpAndSettle();
+        expect(find.text('Dart Progress'), findsOneWidget);
+        await repository.close();
+        repository = ProgressDatabase(NativeDatabase(databaseFile));
+        final entry = (await repository.history()).single;
+        if (cricket) {
+          expect(entry.mode, GameMode.cricket);
+          expect(entry.mpr!.value, 6.9);
+          expect(entry.mpr!.origin, ValueOrigin.corrected);
+          expect(entry.rounds, 3);
+          expect(entry.cricketRoundLimit, 25);
+          expect(entry.ppd, isNull);
+          expect(entry.avg, isNull);
+          expect(entry.remaining, isNull);
+        } else {
+          expect(entry.ppd!.value, 37.5);
+          expect(entry.ppd!.origin, ValueOrigin.corrected);
+          expect(entry.avg!.value, 100.3);
+          expect(entry.avg!.origin, ValueOrigin.recognized);
+          expect(entry.remaining!.value, 0);
+        }
+        expect(entry.machineType, 'HB10');
+        expect(directory.listSync(), isEmpty);
       },
     );
-    await tester.pumpWidget(
-      DartProgressApp(
-        repository: repository,
-        photos: photos,
-        clock: () => DateTime(2026, 12, 29),
-      ),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Partie erfassen'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Foto auswählen'));
-    await tester.pump();
-    for (
-      var attempt = 0;
-      attempt < 120 && find.text('Spieler 4').evaluate().isEmpty;
-      attempt++
-    ) {
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-      await tester.pump(const Duration(milliseconds: 100));
-    }
-    expect(find.text('Spieler 4'), findsOneWidget);
-    await tester.tap(find.text('Spieler 4'));
-    await tester.pumpAndSettle();
-    final ppd = find.byKey(const ValueKey(EntryField.ppd));
-    await tester.scrollUntilVisible(
-      ppd,
-      350,
-      scrollable: find
-          .descendant(
-            of: find.byType(ListView),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    await tester.enterText(ppd, '37,5');
-    await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.text('Speichern'),
-      350,
-      scrollable: find
-          .descendant(
-            of: find.byType(ListView),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    await tester.tap(find.text('Speichern'));
-    await tester.pumpAndSettle();
-    expect(find.text('Dart Progress'), findsOneWidget);
-    await repository.close();
-    repository = ProgressDatabase(NativeDatabase(databaseFile));
-    final entry = (await repository.history()).single;
-    expect(entry.ppd!.value, 37.5);
-    expect(entry.ppd!.origin, ValueOrigin.corrected);
-    expect(entry.avg!.value, 100.3);
-    expect(entry.avg!.origin, ValueOrigin.recognized);
-    expect(entry.remaining!.value, 0);
-    expect(entry.machineType, 'HB10');
-    expect(directory.listSync(), isEmpty);
-  });
+  }
 }
