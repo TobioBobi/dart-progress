@@ -13,6 +13,7 @@ import 'statistics.dart';
 import 'progress_chart.dart';
 import 'photo_capture.dart';
 import 'recognition.dart';
+import 'premium.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -78,10 +79,12 @@ class DartProgressApp extends StatelessWidget {
     required this.repository,
     DateTime Function()? clock,
     this.photos,
+    this.premiumStore,
   }) : clock = clock ?? DateTime.now;
   final ResultRepository repository;
   final DateTime Function() clock;
   final PhotoCapture? photos;
+  final PremiumStore? premiumStore;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -96,7 +99,12 @@ class DartProgressApp extends StatelessWidget {
         border: OutlineInputBorder(),
       ),
     ),
-    home: HomePage(repository: repository, clock: clock, photos: photos),
+    home: HomePage(
+      repository: repository,
+      clock: clock,
+      photos: photos,
+      premiumStore: premiumStore,
+    ),
   );
 }
 
@@ -106,16 +114,55 @@ class HomePage extends StatefulWidget {
     required this.repository,
     required this.clock,
     this.photos,
+    this.premiumStore,
   });
   final ResultRepository repository;
   final DateTime Function() clock;
   final PhotoCapture? photos;
+  final PremiumStore? premiumStore;
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   late Future<String> profile = widget.repository.personalProfile();
+  late final PremiumStatus premium;
+  Timer? premiumRefresh;
+
+  @override
+  void initState() {
+    super.initState();
+    premium = PremiumStatus(widget.premiumStore ?? PlayPremiumStore());
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(premium.initialize());
+    _schedulePremiumRefresh();
+  }
+
+  void _schedulePremiumRefresh() {
+    premiumRefresh?.cancel();
+    premiumRefresh = Timer.periodic(
+      const Duration(minutes: 1),
+      (_) => premium.refresh(),
+    );
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(premium.refresh());
+      _schedulePremiumRefresh();
+    } else {
+      premiumRefresh?.cancel();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    premiumRefresh?.cancel();
+    premium.dispose();
+    super.dispose();
+  }
 
   void openCapture(String id) => Navigator.of(context).push(
     MaterialPageRoute<void>(
@@ -139,6 +186,7 @@ class _HomePageState extends State<HomePage> {
           onPressed: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => SettingsPage(
+                premium: premium,
                 repository: widget.repository,
                 clock: widget.clock,
                 onRestored: () => setState(() {
@@ -223,10 +271,12 @@ class SettingsPage extends StatefulWidget {
     required this.repository,
     required this.clock,
     required this.onRestored,
+    required this.premium,
   });
   final ResultRepository repository;
   final DateTime Function() clock;
   final VoidCallback onRestored;
+  final PremiumStatus premium;
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -236,6 +286,14 @@ class _SettingsPageState extends State<SettingsPage> {
   bool exporting = false;
   bool restoring = false;
   bool get busy => exporting || restoring;
+
+  Future<void> premiumAction(Future<String?> Function() action) async {
+    final message = await action();
+    if (mounted && message != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+    }
+  }
 
   Future<void> restore() async {
     if (busy) return;
@@ -353,6 +411,57 @@ class _SettingsPageState extends State<SettingsPage> {
             title: const Text('Datensicherung wiederherstellen'),
             enabled: !busy,
             onTap: busy ? null : restore,
+          ),
+          const Divider(),
+          ListenableBuilder(
+            listenable: widget.premium,
+            builder: (context, _) {
+              final premium = widget.premium;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ListTile(
+                    leading: Icon(
+                      premium.isPremium
+                          ? Icons.verified
+                          : Icons.workspace_premium_outlined,
+                    ),
+                    title: const Text("Premium"),
+                    subtitle: Text(
+                      premium.isPremium
+                          ? "Aktiv · Werbefrei"
+                          : premium.pending
+                          ? "Kauf steht aus"
+                          : premium.initialized
+                          ? "Nicht aktiv"
+                          : "Status wird geladen",
+                    ),
+                  ),
+                  if (!premium.isPremium && !premium.pending)
+                    ListTile(
+                      leading: const Icon(Icons.shopping_bag_outlined),
+                      title: Text(
+                        premium.price == null
+                            ? "Premium kaufen"
+                            : "Premium kaufen · ${premium.price}",
+                      ),
+                      subtitle: const Text("Einmalig · Werbefrei"),
+                      enabled: !premium.busy,
+                      onTap: premium.busy
+                          ? null
+                          : () => premiumAction(premium.buy),
+                    ),
+                  ListTile(
+                    leading: const Icon(Icons.sync),
+                    title: const Text("Kauf wiederherstellen"),
+                    enabled: !premium.busy,
+                    onTap: premium.busy
+                        ? null
+                        : () => premiumAction(premium.restore),
+                  ),
+                ],
+              );
+            },
           ),
         ],
       ),
