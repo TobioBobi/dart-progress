@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('Leere Sicherung ersetzt Profil und bisherigen Datenbestand', () async {
     final source = ProgressDatabase(NativeDatabase.memory());
+    addTearDown(source.close);
     final date = DateTime.utc(2026, 12, 30);
     final sourceId = await source.personalProfile();
     final backup = Backup.parse(await createBackup(source, date));
@@ -185,7 +186,8 @@ void main() {
     addTearDown(() => directory.delete(recursive: true));
     final file = File('${directory.path}/history.sqlite');
     await db.close();
-    var restored = ProgressDatabase(NativeDatabase(file));
+    final restored = ProgressDatabase(NativeDatabase(file));
+    addTearDown(restored.close);
     final previous = await restored.personalProfile();
     await restored.save(
       ResultEntry(
@@ -199,10 +201,10 @@ void main() {
     await restored.replaceData(backup.profileId, backup.entries);
     expect(jsonDecode(await createBackup(restored, date)), data);
     await restored.close();
-    restored = ProgressDatabase(NativeDatabase(file));
-    addTearDown(restored.close);
-    expect(jsonDecode(await createBackup(restored, date)), data);
-    expect(await restored.statisticsSelection(), 'local preference');
+    final reopened = ProgressDatabase(NativeDatabase(file));
+    addTearDown(reopened.close);
+    expect(jsonDecode(await createBackup(reopened, date)), data);
+    expect(await reopened.statisticsSelection(), 'local preference');
 
     final result = (data['results'] as List).last as Map<String, dynamic>;
     final invalid = [
@@ -258,7 +260,7 @@ void main() {
         throwsFormatException,
         reason: '$value',
       );
-      expect(jsonDecode(await createBackup(restored, date)), data);
+      expect(jsonDecode(await createBackup(reopened, date)), data);
     }
     expect(() => Backup.parse('{'), throwsFormatException);
   });

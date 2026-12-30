@@ -251,7 +251,7 @@ class _SettingsPageState extends State<SettingsPage> {
           scrollable: true,
           content: Text(
             'Sicherung vom ${dateLabel(backup.createdAt)}\n'
-            '${backup.entries.length} Ergebniseinträge\n\n'
+            '${backup.entries.length} ${backup.entries.length == 1 ? 'Ergebniseintrag' : 'Ergebniseinträge'}\n\n'
             'Dein bisheriges Spielerprofil und alle Ergebniseinträge werden vollständig ersetzt.',
           ),
           actions: [
@@ -278,11 +278,15 @@ class _SettingsPageState extends State<SettingsPage> {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(error.message)));
       }
-    } on PlatformException {
+    } on PlatformException catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Die Sicherungsdatei konnte nicht gelesen werden.'),
+          SnackBar(
+            content: Text(
+              error.code == 'too_large'
+                  ? 'Die Sicherungsdatei ist zu groß für den verfügbaren Gerätespeicher.'
+                  : 'Die Sicherungsdatei konnte nicht gelesen werden.',
+            ),
           ),
         );
       }

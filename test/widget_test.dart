@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dart_progress/backup.dart';
 import 'package:dart_progress/domain.dart';
 import 'package:dart_progress/main.dart';
 import 'package:dart_progress/photo_capture.dart';
@@ -632,12 +633,19 @@ void main() {
       const channel = MethodChannel('dart_progress/backup');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-      final content = jsonEncode({
-        'formatVersion': 1,
-        'createdAt': '2026-12-30T12:00:00.000Z',
-        'profile': {'id': 'restored'},
-        'results': [],
-      });
+      final source = MemoryRepository()..profileId = 'restored';
+      source.entries.add(
+        ResultEntry(
+          id: 'restored-entry',
+          profileId: 'restored',
+          playedAt: DateTime.utc(2026, 12, 28),
+          ppd: const Metric(17.5, MetricDefinition.pointsPerDart),
+        ),
+      );
+      final content = await createBackup(
+        source,
+        DateTime.utc(2026, 12, 30, 12),
+      );
       messenger.setMockMethodCallHandler(channel, (call) async {
         expect(call.method, 'import');
         return Uint8List.fromList(utf8.encode(content));
@@ -650,7 +658,7 @@ void main() {
       await tester.tap(restore);
       await tester.pumpAndSettle();
       expect(find.textContaining('30.12.2026'), findsOneWidget);
-      expect(find.textContaining('0 Ergebniseinträge'), findsOneWidget);
+      expect(find.textContaining('1 Ergebniseintrag'), findsOneWidget);
       expect(repository.profileId, 'profile');
       await tester.tap(find.text('Abbrechen'));
       await tester.pumpAndSettle();
@@ -662,10 +670,23 @@ void main() {
       expect(find.text('Datensicherung wiederhergestellt.'), findsOneWidget);
       await tester.tap(find.byTooltip('Zurück'));
       await tester.pumpAndSettle();
+      await tester.tap(find.text('Spielhistorie'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('PPD: 17,5'), findsOneWidget);
+      await tester.tap(find.byTooltip('Zurück'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Statistiken'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('restored-entry')));
+      await tester.pumpAndSettle();
+      expect(find.text('PPD: 17,5'), findsOneWidget);
+      await tester.tap(find.byTooltip('Zurück'));
+      await tester.pumpAndSettle();
       await openCapture(tester);
       await enter(tester, EntryField.ppd, '12');
       await save(tester);
-      expect(repository.entries.single.profileId, 'restored');
+      expect(repository.entries, hasLength(2));
+      expect(repository.entries.last.profileId, 'restored');
     },
   );
 
@@ -706,6 +727,10 @@ void main() {
       (
         PlatformException(code: 'read_failed'),
         'Die Sicherungsdatei konnte nicht gelesen werden.',
+      ),
+      (
+        PlatformException(code: 'too_large'),
+        'Die Sicherungsdatei ist zu groß für den verfügbaren Gerätespeicher.',
       ),
     ]) {
       response = value;

@@ -13,13 +13,20 @@ import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.InputStream
 
 class MainActivity : FlutterActivity() {
     private val photoDirectory get() = File(cacheDir, "capture")
     private data class PhotoRequest(val result: MethodChannel.Result, val file: File, val activityCode: Int)
     private var pending: PhotoRequest? = null
-    private data class BackupRequest(val result: MethodChannel.Result, val content: String?)
+    private sealed interface BackupRequest {
+        val result: MethodChannel.Result
+        data class Export(override val result: MethodChannel.Result, val content: String) : BackupRequest
+        data class Import(override val result: MethodChannel.Result) : BackupRequest
+    }
+    private class BackupTooLarge : Exception()
     private var pendingBackup: BackupRequest? = null
     private var textRecognition: LocalTextRecognition? = null
 
@@ -36,7 +43,7 @@ class MainActivity : FlutterActivity() {
                     if (pendingBackup != null) {
                         result.error("unavailable", "Backup import unavailable", null)
                     } else {
-                        pendingBackup = BackupRequest(result, null)
+                        pendingBackup = BackupRequest.Import(result)
                         try {
                             val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
                                 .addCategory(Intent.CATEGORY_OPENABLE)
@@ -54,7 +61,7 @@ class MainActivity : FlutterActivity() {
                     if (pendingBackup != null || filename == null || content == null) {
                         result.error("unavailable", "Backup export unavailable", null)
                     } else {
-                        pendingBackup = BackupRequest(result, content)
+                        pendingBackup = BackupRequest.Export(result, content)
                         try {
                             val intent = Intent(Intent.ACTION_CREATE_DOCUMENT)
                                 .addCategory(Intent.CATEGORY_OPENABLE)
@@ -137,7 +144,7 @@ class MainActivity : FlutterActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == BACKUP_IMPORT) {
-            if (pendingBackup == null) return
+            if (pendingBackup !is BackupRequest.Import) return
             if (resultCode != Activity.RESULT_OK) {
                 finishBackup(success = null)
                 return
@@ -145,9 +152,11 @@ class MainActivity : FlutterActivity() {
             Thread {
                 try {
                     val uri = data?.data ?: error("Missing backup")
-                    val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                    val bytes = contentResolver.openInputStream(uri)?.use(::readBackup)
                         ?: error("Unreadable backup")
                     runOnUiThread { finishBackup(success = bytes) }
+                } catch (_: BackupTooLarge) {
+                    runOnUiThread { finishBackup(error = "too_large") }
                 } catch (_: Exception) {
                     runOnUiThread { finishBackup(error = "read_failed") }
                 }
@@ -155,7 +164,7 @@ class MainActivity : FlutterActivity() {
             return
         }
         if (requestCode == BACKUP) {
-            val request = pendingBackup ?: return
+            val request = pendingBackup as? BackupRequest.Export ?: return
             if (resultCode != Activity.RESULT_OK) {
                 finishBackup()
                 return
@@ -168,7 +177,7 @@ class MainActivity : FlutterActivity() {
             Thread {
                 try {
                     contentResolver.openOutputStream(uri, "wt")?.use { output ->
-                        output.write(requireNotNull(request.content).toByteArray(Charsets.UTF_8))
+                        output.write(request.content.toByteArray(Charsets.UTF_8))
                         output.flush()
                     } ?: error("Unwritable backup")
                     runOnUiThread { finishBackup(success = true) }
@@ -226,6 +235,19 @@ class MainActivity : FlutterActivity() {
         pendingBackup = null
         if (error == null) result?.success(success)
         else result?.error(error, "Backup operation failed", null)
+    }
+
+    private fun readBackup(input: InputStream): ByteArray {
+        // Reserve heap space for the byte-array copies made by the platform channel.
+        val limit = Runtime.getRuntime().maxMemory() / 8
+        val output = ByteArrayOutputStream()
+        val buffer = ByteArray(8192)
+        while (true) {
+            val count = input.read(buffer)
+            if (count < 0) return output.toByteArray()
+            if (output.size().toLong() + count > limit) throw BackupTooLarge()
+            output.write(buffer, 0, count)
+        }
     }
 
     companion object {

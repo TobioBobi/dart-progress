@@ -4,12 +4,14 @@ import 'package:flutter/services.dart';
 
 import 'domain.dart';
 
+const _formatVersion = 1;
+
 /// The JSON format is versioned independently of the local database.
 Future<String> createBackup(ResultRepository repository, DateTime date) async {
   final profileId = await repository.personalProfile();
   final results = await repository.history();
   return const JsonEncoder.withIndent('  ').convert({
-    'formatVersion': 1,
+    'formatVersion': _formatVersion,
     'createdAt': date.toUtc().toIso8601String(),
     'profile': {'id': profileId},
     'results': results.map(_resultJson).toList(),
@@ -79,22 +81,18 @@ class Backup {
       final json = jsonDecode(content) as Map<String, dynamic>;
       final version = json['formatVersion'];
       if (version is! int) throw const FormatException();
-      if (version != 1) {
+      if (version != _formatVersion) {
         throw const _UnsupportedVersion();
       }
       final date = _date(json['createdAt']);
       final profile = json['profile'] as Map<String, dynamic>;
       final profileId = _id(profile['id']);
-      final ids = <String>{};
-      final entries = <ResultEntry>[];
-      for (final item in json['results'] as List<dynamic>) {
-        final entry = _parseResult(item as Map<String, dynamic>);
-        if (entry.profileId != profileId ||
-            !ids.add(entry.id) ||
-            entry.validate().isNotEmpty) {
-          throw const FormatException();
-        }
-        entries.add(entry);
+      final entries = [
+        for (final item in json['results'] as List<dynamic>)
+          _parseResult(item as Map<String, dynamic>),
+      ];
+      if (!isValidProfileData(profileId, entries)) {
+        throw const FormatException();
       }
       return Backup._(date, profileId, entries);
     } on _UnsupportedVersion {
