@@ -36,6 +36,7 @@ class Recognition {
     this.doubleIn,
     this.doubleOut,
     this.rounds,
+    this.cricketRoundLimit,
     this.activePlayer,
     this.mode = GameMode.x01,
     this.machineType = 'HB10',
@@ -50,6 +51,7 @@ class Recognition {
 
   final Map<int, Map<EntryField, double>> players;
   final int? startPoints, rounds, activePlayer, playerCount;
+  final int? cricketRoundLimit;
   final bool? doubleIn, doubleOut;
   final GameMode mode;
   final String machineType;
@@ -76,6 +78,16 @@ class Recognition {
       startPoints,
       other.startPoints,
     );
+    final limit = common(
+      EntryField.cricketRoundLimit,
+      cricketRoundLimit,
+      other.cricketRoundLimit,
+    );
+    var round = common(EntryField.rounds, rounds, other.rounds);
+    if (limit != null && round != null && round > limit) {
+      fields.add(EntryField.rounds);
+      round = null;
+    }
     final conflict =
         activeConflict ||
         other.activeConflict ||
@@ -129,7 +141,8 @@ class Recognition {
       startPoints: start,
       doubleIn: common(EntryField.doubleIn, doubleIn, other.doubleIn),
       doubleOut: common(EntryField.doubleOut, doubleOut, other.doubleOut),
-      rounds: common(EntryField.rounds, rounds, other.rounds),
+      rounds: round,
+      cricketRoundLimit: limit,
       playerCount: common(
         EntryField.playerCount,
         playerCount,
@@ -165,7 +178,7 @@ abstract interface class PhotoRecognition {
 
 class LocalPhotoRecognition implements PhotoRecognition {
   const LocalPhotoRecognition({
-    this.parsers = const [Hb10X01Parser()],
+    this.parsers = const [Hb10X01Parser(), Hb10CricketParser()],
     this.correctScreen = true,
   });
   final List<DisplayParser> parsers;
@@ -233,6 +246,7 @@ class LocalPhotoRecognition implements PhotoRecognition {
         final corrected = await read(rotation, correct: true);
         if (cancelled() || corrected.excluded) return null;
         if (corrected.result == null) return result;
+        if (corrected.result!.mode != result.mode) return null;
         final combined = result.combine(corrected.result!);
         return original.parser!.canOffer(combined) ? combined : null;
       } on PlatformException {
@@ -267,7 +281,7 @@ class Hb10X01Parser implements DisplayParser {
   static final _avg = RegExp(r'^AVG\s*:?\s*(\d{1,3}[.,]\d{1,2})$');
   static final _number = RegExp(r'^\d+$');
   static final _excluded = RegExp(
-    r'RANGLISTE|ZWISCHENSTAND|SPIEL L\u00c4UFT|^\d+[.]\s*SPIELER|CRICKET|ELIMINATION|COUNT\s*UP|TRAINING|HIGH\s*SCORE|SHANGHAI',
+    r'RANGLISTE|ZWISCHENSTAND|SPIEL L\u00c4UFT|^\d+[.]\s*SPIELER|ELIMINATION|COUNT\s*UP|TRAINING|HIGH\s*SCORE|SHANGHAI',
   );
 
   @override
@@ -346,6 +360,7 @@ class Hb10X01Parser implements DisplayParser {
 
   Recognition? _parseLayout(List<TextLine> lines) {
     if (_hasExcludedFormat(lines)) return null;
+    if (lines.any((line) => line.normalized.contains('CRICKET'))) return null;
     final ppdLabels = lines
         .where((line) => line.normalized.startsWith('PPD'))
         .toList();
@@ -501,6 +516,147 @@ class Hb10X01Parser implements DisplayParser {
       visibleRestPlayers: bottom.map(id).toSet(),
       centralZeroPlayer: centralZero ? active : null,
       completionConflict: inconsistentCompletion,
+    );
+  }
+}
+
+class Hb10CricketParser implements DisplayParser {
+  const Hb10CricketParser();
+
+  static final _header = RegExp(
+    r'^(?:(?:MASTER|CUT[ -]THROAT|CHANCE IT|YOU PICK IT)\s+)*CRICKET(?:\s*\(([1-9]\d*)\s+RUNDEN?\))?\s*:?$',
+  );
+  static final _round = RegExp(r'^RUNDE\s*:?\s*([1-9]\d*)\s*/\s*([1-9]\d*)$');
+  static final _player = RegExp(r'^(I)?SPIELER\s*([1-8])$');
+  static final _mpr = RegExp(r'(?:^|\s)(\d[.,]\d{1,2})\s*M\.?P\.?R\.?$');
+  static final _mprLabel = RegExp(r'M\.?P\.?R\.?$');
+  static final _excluded = RegExp(
+    r'RANGLISTE|ZWISCHENSTAND|SPIEL L[ÄA]UFT|^\d+[.]\s*SPIELER',
+  );
+
+  @override
+  bool excludes(List<TextLine> lines) =>
+      lines.any((line) => _excluded.hasMatch(line.normalized));
+
+  @override
+  bool canOffer(Recognition result) =>
+      result.mode == GameMode.cricket && result.players.isNotEmpty;
+
+  @override
+  bool isComplete(Recognition result) =>
+      result.rounds != null &&
+      result.cricketRoundLimit != null &&
+      result.players.values.every(
+        (metrics) => metrics.containsKey(EntryField.mpr),
+      );
+
+  @override
+  Recognition? parse(List<TextLine> lines) {
+    if (excludes(lines)) return null;
+    final headers = lines
+        .where((line) => _header.hasMatch(line.normalized))
+        .toList();
+    if (headers.length != 1) return null;
+    final header = headers.single;
+    final labels = lines.where((line) {
+      final match = _player.firstMatch(line.normalized);
+      if (match == null ||
+          line.top < header.bottom + header.height * 2 ||
+          line.left > header.left + header.height * 4) {
+        return false;
+      }
+      if (match[1] == null) return true;
+      // A graphical marker is sometimes read as a leading I. It lies left
+      // of the player text column and never changes the following digit.
+      return line.left < header.left + header.height;
+    }).toList();
+    if (labels.isEmpty) return null;
+    final metrics = lines
+        .where((line) => _mprLabel.hasMatch(line.normalized))
+        .toList();
+    bool belongs(TextLine metric, TextLine label) =>
+        metric.right - label.right > header.height * 12 &&
+        metric.left > label.right &&
+        (metric.centerY - label.centerY).abs() <= label.height * .8;
+    if (!metrics.any(
+      (metric) => labels.any((label) => belongs(metric, label)),
+    )) {
+      return null;
+    }
+
+    final players = <int, Map<EntryField, double>>{};
+    final blocked = <PlayerField>{};
+    int id(TextLine label) =>
+        int.parse(_player.firstMatch(label.normalized)![2]!);
+    for (final label in labels) {
+      final player = id(label);
+      final candidates = metrics
+          .where((metric) => belongs(metric, label))
+          .toList();
+      final values = <double>{};
+      for (final metric in candidates) {
+        final match = _mpr.firstMatch(metric.normalized);
+        final value = double.tryParse((match?[1] ?? '').replaceAll(',', '.'));
+        if (value == null ||
+            value > 9 ||
+            labels.where((other) => belongs(metric, other)).length != 1) {
+          blocked.add((player: player, field: EntryField.mpr));
+        } else {
+          values.add(value);
+        }
+      }
+      if (values.length > 1 ||
+          labels.where((other) => id(other) == player).length > 1) {
+        blocked.add((player: player, field: EntryField.mpr));
+      }
+      players[player] = {
+        if (values.length == 1 &&
+            !blocked.contains((player: player, field: EntryField.mpr)))
+          EntryField.mpr: values.single,
+      };
+    }
+    final rounds = <int>{};
+    final limits = <int>{};
+    final blockedFields = <EntryField>{};
+    final headerLimit = int.tryParse(
+      _header.firstMatch(header.normalized)?[1] ?? '',
+    );
+    if (headerLimit != null) limits.add(headerLimit);
+    for (final line in lines.where(
+      (line) =>
+          line.left > header.right &&
+          (line.centerY - header.centerY).abs() <= header.height,
+    )) {
+      final match = _round.firstMatch(line.normalized);
+      if (match == null) continue;
+      final current = int.parse(match[1]!);
+      final limit = int.parse(match[2]!);
+      if (current > limit) {
+        blockedFields.add(EntryField.rounds);
+      } else {
+        rounds.add(current);
+      }
+      limits.add(limit);
+    }
+    if (limits.length > 1) {
+      blockedFields.addAll([EntryField.cricketRoundLimit, EntryField.rounds]);
+    }
+    if (rounds.length > 1) blockedFields.add(EntryField.rounds);
+    return Recognition(
+      mode: GameMode.cricket,
+      players: Map.fromEntries(
+        players.entries.toList()..sort((a, b) => a.key.compareTo(b.key)),
+      ),
+      rounds: rounds.length == 1 && !blockedFields.contains(EntryField.rounds)
+          ? rounds.single
+          : null,
+      cricketRoundLimit:
+          limits.length == 1 &&
+              !blockedFields.contains(EntryField.cricketRoundLimit)
+          ? limits.single
+          : null,
+      blockedFields: blockedFields,
+      blockedMetrics: blocked,
     );
   }
 }

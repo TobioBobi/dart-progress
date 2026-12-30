@@ -311,6 +311,71 @@ void main() {
     },
   );
 
+  for (final single in [false, true]) {
+    testWidgets(
+      'Cricket photo with ${single ? 'one player' : 'player switching'} saves only own MPR',
+      (tester) async {
+        final repository = MemoryRepository();
+        final root = Directory.systemTemp.createTempSync('ocr-cricket');
+        addTearDown(() => root.deleteSync(recursive: true));
+        final recognition = PendingRecognition();
+        final photos = PhotoCapture(
+          directory: () async => root,
+          recognition: recognition,
+          pick: (_, target) async {
+            target.writeAsBytesSync(
+              base64Decode(
+                'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZ1sAAAAASUVORK5CYII=',
+              ),
+            );
+            return true;
+          },
+        );
+        await start(tester, repository, photos: photos);
+        await openCapture(tester);
+        await tester.tap(find.text('Foto auswählen'));
+        await tester.pump();
+        await tester.pump();
+        recognition.pending.complete(
+          Recognition(
+            mode: GameMode.cricket,
+            rounds: 3,
+            cricketRoundLimit: 25,
+            players: {
+              if (!single) 1: {EntryField.mpr: 3},
+              4: {EntryField.mpr: 7},
+            },
+          ),
+        );
+        await tester.pumpAndSettle();
+        if (!single) {
+          await tester.tap(find.text('Spieler 1'));
+          await tester.pumpAndSettle();
+          await enter(tester, EntryField.mpr, '3,5');
+          await reveal(tester, find.text('Spieler 4'), delta: -250);
+          await tester.tap(find.text('Spieler 4'));
+          await tester.pumpAndSettle();
+          expect(find.text('Spieler wechseln?'), findsOneWidget);
+          await tester.tap(find.text('Verwerfen'));
+          await tester.pumpAndSettle();
+        }
+        final field = find.byKey(const ValueKey(EntryField.mpr));
+        await reveal(tester, field);
+        expect(tester.widget<TextField>(field).controller!.text, '7');
+        await save(tester);
+        final entry = repository.entries.single;
+        expect(entry.mode, GameMode.cricket);
+        expect(entry.mpr!.value, 7);
+        expect(entry.mpr!.origin, ValueOrigin.recognized);
+        expect(entry.rounds, 3);
+        expect(entry.cricketRoundLimit, 25);
+        expect(entry.ppd, isNull);
+        expect(entry.remaining, isNull);
+        expect(root.listSync(), isEmpty);
+      },
+    );
+  }
+
   testWidgets(
     'Fotoauswahl, Ersatz, Ablehnung, Speicherfehler und Speicherung',
     (tester) async {

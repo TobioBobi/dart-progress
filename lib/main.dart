@@ -604,6 +604,8 @@ class _CapturePageState extends State<CapturePage> {
     outcome = GameOutcome.unknown;
     fields[EntryField.startPoints]!.text = result.startPoints?.toString() ?? '';
     fields[EntryField.rounds]!.text = result.rounds?.toString() ?? '';
+    fields[EntryField.cricketRoundLimit]!.text =
+        result.cricketRoundLimit?.toString() ?? '';
     fields[EntryField.playerCount]!.text = result.playerCount?.toString() ?? '';
     fields[EntryField.machineType]!.text = result.machineType;
     recognizedMetrics = result.players[player] ?? {};
