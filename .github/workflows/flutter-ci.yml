@@ -52,7 +52,10 @@ jobs:
           ADMOB_APP_ID: ''
           ADMOB_INTERSTITIAL_ID: ''
           ADMOB_TEST_CONSENT: 'false'
-        run: flutter build apk --release --no-pub
+        run: |
+          # Regenerate native plugin registration for release after the debug build.
+          flutter build apk --release
+          git diff --exit-code -- pubspec.lock
 
       - name: Enable KVM for Android emulator
         run: |
