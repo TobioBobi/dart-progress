@@ -60,6 +60,11 @@ class ReleaseSmokeTest:
 
     def collect_diagnostics(self):
         self.diagnostics.mkdir(parents=True, exist_ok=True)
+        try:
+            self.adb('shell', 'rm', '-f', WINDOW)
+            self.adb('shell', 'uiautomator', 'dump', WINDOW, timeout=15)
+        except (OSError, subprocess.SubprocessError) as error:
+            print(f'Could not dump current UI: {error}', flush=True)
         commands = {
             'logcat.txt': ('logcat', '-d', '-v', 'threadtime'),
             'crashes.txt': ('logcat', '-b', 'crash', '-d'),
@@ -70,9 +75,9 @@ class ReleaseSmokeTest:
         for filename, args in commands.items():
             try:
                 result = subprocess.run(['adb', '-s', self.serial, *args],
-                                        capture_output=True, timeout=15, check=False)
-                (self.diagnostics / filename).write_bytes(result.stdout or result.stderr)
-            except (OSError, subprocess.TimeoutExpired) as error:
+                                        capture_output=True, timeout=15, check=True)
+                (self.diagnostics / filename).write_bytes(result.stdout)
+            except (OSError, subprocess.SubprocessError) as error:
                 print(f'Could not collect {filename}: {error}', flush=True)
 
     def run(self, apk):
@@ -83,6 +88,9 @@ class ReleaseSmokeTest:
             self.adb('shell', 'wm', 'dismiss-keyguard')
             self.adb('shell', 'svc', 'wifi', 'disable')
             self.adb('shell', 'svc', 'data', 'disable')
+            for setting in ('wifi_on', 'mobile_data'):
+                if self.adb('shell', 'settings', 'get', 'global', setting) != '0':
+                    raise RuntimeError(f'Could not disable {setting} on test emulator.')
             self.adb('logcat', '-c')
             print(f'Installing {apk}', flush=True)
             install = self.adb('install', str(apk), timeout=120)
