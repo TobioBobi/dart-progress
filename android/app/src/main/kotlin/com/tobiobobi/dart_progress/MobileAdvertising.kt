@@ -19,6 +19,11 @@ import io.flutter.plugin.common.MethodChannel
 
 /** Owns SDK state. No game, photo or backup data crosses the channel. */
 class MobileAdvertising(private val activity: Activity) {
+    private companion object {
+        const val DEVICE_STORAGE_PURPOSE = 1
+        const val GOOGLE_VENDOR_ID = 755
+        const val MAX_AD_AGE_MS = 50 * 60 * 1000L
+    }
     private val unitId = activity.getString(R.string.admob_interstitial_id)
     private val testConsent = activity.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0 &&
         activity.resources.getBoolean(R.bool.admob_test_consent)
@@ -51,7 +56,7 @@ class MobileAdvertising(private val activity: Activity) {
         if (consent.consentStatus != ConsentInformation.ConsentStatus.OBTAINED) return false
         val purposes = preferences.getString("IABTCF_PurposeConsents", "").orEmpty()
         val vendors = preferences.getString("IABTCF_VendorConsents", "").orEmpty()
-        return purposes.getOrNull(0) == '1' && vendors.getOrNull(754) == '1'
+        return purposes.getOrNull(DEVICE_STORAGE_PURPOSE - 1) == '1' && vendors.getOrNull(GOOGLE_VENDOR_ID - 1) == '1'
     }
 
     private fun hasConsent() = runCatching { technicalPermission() && affirmativeConsent() }.getOrDefault(false)
@@ -155,7 +160,7 @@ class MobileAdvertising(private val activity: Activity) {
                     val available = ad
                     ad = null
                     if (available != null && canAdvertise() && activity.hasWindowFocus() &&
-                        SystemClock.elapsedRealtime() - loadedAt < 50 * 60 * 1000L) {
+                        SystemClock.elapsedRealtime() - loadedAt < MAX_AD_AGE_MS) {
                         available.show(activity)
                         result.success(true)
                     } else {

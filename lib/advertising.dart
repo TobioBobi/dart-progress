@@ -64,17 +64,23 @@ class Advertising extends ChangeNotifier {
   bool get consentError => _consentError;
   bool get _eligible =>
       !_disposed && _premium.initialized && !_premium.isPremium;
+  static const _entriesBetweenAds = 3;
+  static const _minimumAdInterval = Duration(minutes: 5);
   int _revision = 0;
-  int _saved = 0;
+  int _savedEntries = 0;
+  bool _needsRefresh = false;
+  bool _wasPremium = false;
   DateTime? _lastShown;
 
   void _premiumChanged() {
     if (!_eligible) {
       _revision++;
       _allowed = false;
-      _saved = 0;
+      _savedEntries = 0;
       unawaited(_clear());
     }
+    if (_wasPremium && _eligible) _needsRefresh = true;
+    _wasPremium = _premium.isPremium;
   }
 
   Future<void> _clear() async {
@@ -98,6 +104,7 @@ class Advertising extends ChangeNotifier {
       return;
     }
     _busy = true;
+    _needsRefresh = false;
     _consentError = false;
     _allowed = false;
     final revision = ++_revision;
@@ -122,21 +129,25 @@ class Advertising extends ChangeNotifier {
     }
   }
 
-  Future<void> saved() async {
+  Future<void> entrySaved() async {
+    if (!_eligible || _busy) return;
+    if (_needsRefresh || _consentError) await refresh();
     if (!_eligible || !_allowed || _busy) return;
-    _saved++;
+    _savedEntries++;
     final revision = _revision;
     try {
-      if (_saved >= 3 &&
+      if (_savedEntries >= _entriesBetweenAds &&
           (_lastShown == null ||
-              _clock().difference(_lastShown!) >= const Duration(minutes: 5))) {
+              _clock().difference(_lastShown!) >= _minimumAdInterval)) {
         if (await _service.show()) {
-          _saved = 0;
+          _savedEntries = 0;
           _lastShown = _clock();
         }
       }
       if (_eligible && _allowed && revision == _revision) await _service.load();
     } catch (_) {
+      _allowed = false;
+      _needsRefresh = true;
       await _clear();
     }
   }

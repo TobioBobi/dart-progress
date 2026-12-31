@@ -23,6 +23,7 @@ class FakeAds implements AdvertisingService {
   bool loaded = false;
   Completer<AdConsent>? pendingConsent;
   bool loadFails = false;
+  bool sdkError = false;
 
   @override
   Future<AdConsent> refresh() async {
@@ -40,6 +41,7 @@ class FakeAds implements AdvertisingService {
 
   @override
   Future<void> load() async {
+    if (sdkError) throw StateError('SDK failure');
     loads++;
     loaded = !loadFails;
   }
@@ -61,6 +63,29 @@ class FakeAds implements AdvertisingService {
 
 void main() {
   test(
+    'technical denial blocks ads and SDK failure recovers after another save',
+    () async {
+      final premium = PremiumStatus(FakeStore());
+      final service = FakeAds()..technical = false;
+      final ads = Advertising(premium, service);
+      await premium.initialize();
+      await ads.refresh();
+      await ads.entrySaved();
+      expect(service.initialized, 0);
+      service.technical = true;
+      await ads.privacyOptions();
+      service.sdkError = true;
+      await ads.entrySaved();
+      expect(service.loaded, false);
+      service.sdkError = false;
+      await ads.entrySaved();
+      expect(service.loaded, true);
+      ads.dispose();
+      premium.dispose();
+    },
+  );
+
+  test(
     'late consent after confirmed purchase cannot initialize advertising',
     () async {
       final premium = PremiumStatus(FakeStore());
@@ -72,7 +97,7 @@ void main() {
       await premium.buy();
       service.pendingConsent!.complete(const AdConsent(true, true));
       await refresh;
-      await ads.saved();
+      await ads.entrySaved();
       expect(service.initialized, 0);
       expect(service.loads, 0);
       ads.dispose();
@@ -90,19 +115,19 @@ void main() {
       await premium.initialize();
       await ads.refresh();
       for (var i = 0; i < 3; i++) {
-        await ads.saved();
+        await ads.entrySaved();
       }
       expect(service.shows, 0);
       service.loadFails = false;
-      await ads.saved();
-      await ads.saved();
+      await ads.entrySaved();
+      await ads.entrySaved();
       expect(service.shows, 1);
       for (var i = 0; i < 3; i++) {
-        await ads.saved();
+        await ads.entrySaved();
       }
       expect(service.shows, 1);
       now = now.add(const Duration(minutes: 5));
-      await ads.saved();
+      await ads.entrySaved();
       expect(service.shows, 2);
       ads.dispose();
       premium.dispose();
@@ -149,24 +174,24 @@ void main() {
       final ads = Advertising(premium, service);
       await premium.initialize();
       await ads.refresh();
-      await ads.saved();
+      await ads.entrySaved();
       expect(service.initialized, 0);
       expect(service.loads, 0);
       service.permitted = true;
       await ads.privacyOptions();
-      await ads.saved();
+      await ads.entrySaved();
       expect(service.loaded, true);
       service.permitted = false;
       await ads.privacyOptions();
       expect(service.loaded, false);
       for (var i = 0; i < 4; i++) {
-        await ads.saved();
+        await ads.entrySaved();
       }
       expect(service.shows, 0);
       service.permitted = true;
       service.fail = true;
       await ads.refresh();
-      await ads.saved();
+      await ads.entrySaved();
       expect(service.loads, 1);
       ads.dispose();
       premium.dispose();
@@ -182,21 +207,19 @@ void main() {
     final ads = Advertising(premium, service);
     await premium.initialize();
     await ads.refresh();
-    await ads.saved();
+    await ads.entrySaved();
     expect(service.initialized, 0);
     store.offline = false;
     await premium.refresh();
-    await ads.refresh();
-    await ads.saved();
+    await ads.entrySaved();
     expect(service.loaded, true);
     await premium.buy();
     expect(service.loaded, false);
-    await ads.saved();
+    await ads.entrySaved();
     expect(service.shows, 0);
     store.entitlement = StoreEntitlement.none;
     await premium.refresh();
-    await ads.refresh();
-    await ads.saved();
+    await ads.entrySaved();
     store.entitlement = StoreEntitlement.confirmed;
     await premium.restore();
     expect(service.loaded, false);
@@ -214,10 +237,10 @@ void main() {
       await ads.refresh();
       expect(service.initialized, 1);
       expect(service.shows, 0);
-      await ads.saved();
-      await ads.saved();
+      await ads.entrySaved();
+      await ads.entrySaved();
       expect(service.shows, 0);
-      await ads.saved();
+      await ads.entrySaved();
       expect(service.shows, 1);
       ads.dispose();
       premium.dispose();
