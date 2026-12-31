@@ -6,7 +6,9 @@ import android.content.pm.ApplicationInfo
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.SystemClock
+import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.interstitial.InterstitialAd
@@ -161,8 +163,15 @@ class MobileAdvertising(private val activity: Activity) {
                     ad = null
                     if (available != null && canAdvertise() && activity.hasWindowFocus() &&
                         SystemClock.elapsedRealtime() - loadedAt < MAX_AD_AGE_MS) {
+                        available.fullScreenContentCallback = object : FullScreenContentCallback() {
+                            override fun onAdShowedFullScreenContent() {
+                                result.success(true)
+                            }
+                            override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                                result.success(false)
+                            }
+                        }
                         available.show(activity)
-                        result.success(true)
                     } else {
                         result.success(false)
                     }

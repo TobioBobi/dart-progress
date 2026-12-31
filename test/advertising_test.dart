@@ -24,6 +24,7 @@ class FakeAds implements AdvertisingService {
   Completer<AdConsent>? pendingConsent;
   bool loadFails = false;
   bool sdkError = false;
+  bool displayFails = false;
 
   @override
   Future<AdConsent> refresh() async {
@@ -50,6 +51,7 @@ class FakeAds implements AdvertisingService {
   Future<bool> show() async {
     if (!loaded || !permitted) return false;
     loaded = false;
+    if (displayFails) return false;
     shows++;
     return true;
   }
@@ -62,6 +64,23 @@ class FakeAds implements AdvertisingService {
 }
 
 void main() {
+  test('failed display does not start the five-minute interval', () async {
+    final premium = PremiumStatus(FakeStore());
+    final service = FakeAds()..displayFails = true;
+    final ads = Advertising(premium, service);
+    await premium.initialize();
+    await ads.refresh();
+    for (var i = 0; i < 3; i++) {
+      await ads.entrySaved();
+    }
+    expect(service.shows, 0);
+    service.displayFails = false;
+    await ads.entrySaved();
+    expect(service.shows, 1);
+    ads.dispose();
+    premium.dispose();
+  });
+
   test(
     'technical denial blocks ads and SDK failure recovers after another save',
     () async {
