@@ -49,6 +49,7 @@ android {
             resValue("bool", "admob_test_consent", (providers.environmentVariable("ADMOB_TEST_CONSENT").orNull == "true").toString())
         }
         release {
+            proguardFiles("proguard-rules.pro")
             manifestPlaceholders["admobAppId"] = if (productionConfigured) productionAppId else sampleAppId
             resValue("string", "admob_interstitial_id", if (productionConfigured) productionAdUnit else "")
             resValue("bool", "admob_test_consent", "false")
