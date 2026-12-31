@@ -9,11 +9,13 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class MobileAdvertisingTest {
+    private data class ChannelError(val code: String)
+
     private class Reply : MethodChannel.Result {
         val responses = mutableListOf<Any?>()
         override fun success(result: Any?) { responses.add(result) }
-        override fun error(code: String, message: String?, details: Any?) { responses.add(code) }
-        override fun notImplemented() { responses.add("notImplemented") }
+        override fun error(code: String, message: String?, details: Any?) { responses.add(ChannelError(code)) }
+        override fun notImplemented() { error("notImplemented", null, null) }
     }
 
     private class FakeAd : LoadedInterstitial {
@@ -36,11 +38,11 @@ class MobileAdvertisingTest {
         override var vendors = "0".repeat(754) + "1"
         override var hasWindowFocus = true
         override var elapsedRealtime = 1L
-        var updates = mutableListOf<(Boolean) -> Unit>()
-        var forms = mutableListOf<(Boolean) -> Unit>()
-        var privacyForms = mutableListOf<(Boolean) -> Unit>()
-        var initializations = mutableListOf<() -> Unit>()
-        var loads = mutableListOf<(LoadedInterstitial?) -> Unit>()
+        val updates = mutableListOf<(Boolean) -> Unit>()
+        val forms = mutableListOf<(Boolean) -> Unit>()
+        val privacyForms = mutableListOf<(Boolean) -> Unit>()
+        val initializations = mutableListOf<() -> Unit>()
+        val loads = mutableListOf<(LoadedInterstitial?) -> Unit>()
         override fun requestConsentUpdate(done: (Boolean) -> Unit) { updates.add(done) }
         override fun showConsentForm(done: (Boolean) -> Unit) { forms.add(done) }
         override fun showPrivacyOptions(done: (Boolean) -> Unit) { privacyForms.add(done) }
@@ -141,14 +143,14 @@ class MobileAdvertisingTest {
         val ad = loadAd()
         val update = call("refresh")
         sdk.updates.last()(false)
-        assertEquals(listOf("unavailable"), update.responses)
+        assertEquals(listOf(ChannelError("unavailable")), update.responses)
         assertEquals(listOf(false), call("show").responses)
         assertEquals(0, ad.shows)
         val form = call("refresh")
         sdk.updates.last()(true)
         sdk.forms.last()(false)
-        assertEquals(listOf("unavailable"), form.responses)
-        assertEquals(listOf("unavailable"), call("initialize").responses)
+        assertEquals(listOf(ChannelError("unavailable")), form.responses)
+        assertEquals(listOf(ChannelError("unavailable")), call("initialize").responses)
     }
 
     @Test fun `privacy options discard stored ad immediately and reject late load after withdrawal`() {
@@ -201,6 +203,17 @@ class MobileAdvertisingTest {
         assertEquals(listOf(true), shown.responses)
     }
 
+    @Test fun `late load while consent is denied is discarded even if permission returns`() {
+        prepare()
+        call("load")
+        sdk.purposes = "0"
+        val deniedAd = FakeAd()
+        sdk.loads.last()(deniedAd)
+        sdk.purposes = "1"
+        assertEquals(listOf(false), call("show").responses)
+        assertEquals(0, deniedAd.shows)
+    }
+
     @Test fun `load failure permits retry without showing anything`() {
         prepare()
         call("load")
@@ -217,11 +230,11 @@ class MobileAdvertisingTest {
 
     @Test fun `missing connection or unit ID prevents consent and advertising`() {
         sdk.online = false
-        assertEquals(listOf("unavailable"), call("refresh").responses)
+        assertEquals(listOf(ChannelError("unavailable")), call("refresh").responses)
         assertBlocked()
         sdk.online = true
         sdk.unitId = ""
-        assertEquals(listOf("unavailable"), call("refresh").responses)
+        assertEquals(listOf(ChannelError("unavailable")), call("refresh").responses)
         assertBlocked()
         assertTrue(sdk.updates.isEmpty())
     }
@@ -235,10 +248,10 @@ class MobileAdvertisingTest {
         assertEquals(listOf(false), call("show").responses)
         assertEquals(0, offlineAd.shows)
         val revokedAd = loadAd()
-        sdk.canRequestAds = false
+        sdk.purposes = "0"
         assertEquals(listOf(false), call("show").responses)
         assertEquals(0, revokedAd.shows)
-        sdk.canRequestAds = true
+        sdk.purposes = "1"
         assertEquals(listOf(false), call("show").responses)
     }
 
@@ -270,7 +283,7 @@ class MobileAdvertisingTest {
     }
 
     private fun assertBlocked() {
-        assertEquals(listOf("unavailable"), call("initialize").responses)
+        assertEquals(listOf(ChannelError("unavailable")), call("initialize").responses)
         call("load")
         assertEquals(listOf(false), call("show").responses)
         assertTrue(sdk.initializations.isEmpty())
