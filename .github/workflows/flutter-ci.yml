@@ -46,3 +46,7 @@ jobs:
 
       - name: Build debug APK
         run: flutter build apk --debug --no-pub
+
+      - name: Test native Android advertising
+        working-directory: android
+        run: ./gradlew :app:testDebugUnitTest

@@ -1,63 +1,40 @@
 package com.tobiobobi.dart_progress
 
 import android.app.Activity
-import android.content.Context
-import android.content.pm.ApplicationInfo
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
-import android.os.SystemClock
 import com.google.android.gms.ads.AdError
-import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.MobileAds
-import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.ump.ConsentInformation
-import com.google.android.ump.ConsentRequestParameters
-import com.google.android.ump.UserMessagingPlatform
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
 /** Owns SDK state. No game, photo or backup data crosses the channel. */
-class MobileAdvertising(private val activity: Activity) {
+class MobileAdvertising internal constructor(private val sdk: AdvertisingSdk) {
+    constructor(activity: Activity) : this(AndroidAdvertisingSdk(activity))
+
     private companion object {
         const val DEVICE_STORAGE_PURPOSE = 1
         const val GOOGLE_VENDOR_ID = 755
         const val MAX_AD_AGE_MS = 50 * 60 * 1000L
     }
-    private val unitId = activity.getString(R.string.admob_interstitial_id)
-    private val testConsent = activity.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0 &&
-        activity.resources.getBoolean(R.bool.admob_test_consent)
-    private val consent by lazy { UserMessagingPlatform.getConsentInformation(activity) }
-    private val preferences by lazy {
-        activity.getSharedPreferences("${activity.packageName}_preferences", Context.MODE_PRIVATE)
-    }
     private var allowed = false
     private var generation = 0
     private var initialized = false
     private var loading = false
-    private var ad: InterstitialAd? = null
+    private var ad: LoadedInterstitial? = null
     private var loadedAt = 0L
     private var closed = false
 
-    private fun online(): Boolean {
-        val manager = activity.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        val capabilities = manager.getNetworkCapabilities(manager.activeNetwork) ?: return false
-        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
-    }
-
-    private fun technicalPermission(): Boolean = unitId.isNotBlank() && !closed && online() &&
-        (testConsent || consent.canRequestAds())
+    private fun technicalPermission(): Boolean = sdk.unitId.isNotBlank() && !closed && sdk.online &&
+        (sdk.testConsent || sdk.canRequestAds)
 
     private fun affirmativeConsent(): Boolean {
-        if (testConsent) return true
-        if (consent.consentStatus == ConsentInformation.ConsentStatus.NOT_REQUIRED) return !optionsRequired()
+        if (sdk.testConsent) return true
+        if (sdk.consentStatus == ConsentInformation.ConsentStatus.NOT_REQUIRED) return !optionsRequired()
         // UMP can permit limited ads after a user rejects every optional purpose.
         // Require affirmative consent for device storage and Google as a vendor.
-        if (consent.consentStatus != ConsentInformation.ConsentStatus.OBTAINED) return false
-        val purposes = preferences.getString("IABTCF_PurposeConsents", "").orEmpty()
-        val vendors = preferences.getString("IABTCF_VendorConsents", "").orEmpty()
+        if (sdk.consentStatus != ConsentInformation.ConsentStatus.OBTAINED) return false
+        val purposes = sdk.purposes
+        val vendors = sdk.vendors
         return purposes.getOrNull(DEVICE_STORAGE_PURPOSE - 1) == '1' && vendors.getOrNull(GOOGLE_VENDOR_ID - 1) == '1'
     }
 
@@ -65,8 +42,8 @@ class MobileAdvertising(private val activity: Activity) {
 
     private fun canAdvertise() = allowed && hasConsent()
 
-    private fun optionsRequired() = unitId.isNotBlank() && !testConsent &&
-        consent.privacyOptionsRequirementStatus == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+    private fun optionsRequired() = sdk.unitId.isNotBlank() && !sdk.testConsent &&
+        sdk.privacyOptionsRequired
 
     private fun clear() {
         generation++
@@ -98,26 +75,24 @@ class MobileAdvertising(private val activity: Activity) {
     private fun refresh(result: MethodChannel.Result, privacy: Boolean) {
         clear()
         val token = generation
-        if (unitId.isBlank() || closed || !online() || testConsent) {
-            finishConsent(token, result, testConsent && online())
+        if (sdk.unitId.isBlank() || closed || !sdk.online || sdk.testConsent) {
+            finishConsent(token, result, sdk.testConsent && sdk.online)
             return
         }
         if (privacy && optionsRequired()) {
-            UserMessagingPlatform.showPrivacyOptionsForm(activity) { error ->
-                finishConsent(token, result, error == null)
+            sdk.showPrivacyOptions { success ->
+                finishConsent(token, result, success)
             }
         } else {
-            consent.requestConsentInfoUpdate(activity, ConsentRequestParameters.Builder().build(), {
-                if (token != generation || closed) {
+            sdk.requestConsentUpdate { success ->
+                if (!success || token != generation || closed) {
                     finishConsent(token, result, false)
                 } else {
-                    UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { error ->
-                        finishConsent(token, result, error == null)
+                    sdk.showConsentForm { success ->
+                        finishConsent(token, result, success)
                     }
                 }
-            }, {
-                finishConsent(token, result, false)
-            })
+            }
         }
     }
 
@@ -132,7 +107,7 @@ class MobileAdvertising(private val activity: Activity) {
                     } else if (initialized) {
                         result.success(null)
                     } else {
-                        MobileAds.initialize(activity) {
+                        sdk.initialize {
                             initialized = true
                             result.success(null)
                         }
@@ -142,36 +117,31 @@ class MobileAdvertising(private val activity: Activity) {
                     if (initialized && canAdvertise() && ad == null && !loading) {
                         val token = generation
                         loading = true
-                        InterstitialAd.load(activity, unitId, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
-                            override fun onAdLoaded(value: InterstitialAd) {
-                                if (token != generation) return
+                        sdk.load { value ->
+                            if (token == generation) {
                                 loading = false
-                                if (canAdvertise()) {
+                                if (value != null && canAdvertise()) {
                                     ad = value
-                                    loadedAt = SystemClock.elapsedRealtime()
+                                    loadedAt = sdk.elapsedRealtime
                                 }
                             }
-                            override fun onAdFailedToLoad(error: LoadAdError) {
-                                if (token == generation) loading = false
-                            }
-                        })
+                        }
                     }
                     result.success(null)
                 }
                 "show" -> {
                     val available = ad
                     ad = null
-                    if (available != null && canAdvertise() && activity.hasWindowFocus() &&
-                        SystemClock.elapsedRealtime() - loadedAt < MAX_AD_AGE_MS) {
-                        available.fullScreenContentCallback = object : FullScreenContentCallback() {
+                    if (available != null && canAdvertise() && sdk.hasWindowFocus &&
+                        sdk.elapsedRealtime - loadedAt < MAX_AD_AGE_MS) {
+                        available.show(object : FullScreenContentCallback() {
                             override fun onAdShowedFullScreenContent() {
                                 result.success(true)
                             }
                             override fun onAdFailedToShowFullScreenContent(error: AdError) {
                                 result.success(false)
                             }
-                        }
-                        available.show(activity)
+                        })
                     } else {
                         result.success(false)
                     }

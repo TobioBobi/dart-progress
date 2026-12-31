@@ -67,6 +67,7 @@ kotlin {
 }
 
 dependencies {
+    testImplementation("junit:junit:4.12")
     implementation("androidx.activity:activity:1.8.1")
     implementation("com.android.billingclient:billing:8.0.0")
     implementation("com.google.android.gms:play-services-ads:25.6.0")
