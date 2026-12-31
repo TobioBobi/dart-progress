@@ -30,9 +30,15 @@ class MainActivity : FlutterActivity() {
     private var pendingBackup: BackupRequest? = null
     private var textRecognition: LocalTextRecognition? = null
     private var premium: PlayPremium? = null
+    private var advertising: MobileAdvertising? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        advertising?.close()
+        val ads = MobileAdvertising(this)
+        advertising = ads
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dart_progress/advertising")
+            .setMethodCallHandler(ads::handle)
         premium?.close()
         val premiumChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dart_progress/premium")
         val billing = PlayPremium(this, premiumChannel)
@@ -109,6 +115,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        advertising?.close()
         premium?.close()
         textRecognition?.close()
         super.onDestroy()

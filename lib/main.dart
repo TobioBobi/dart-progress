@@ -14,6 +14,7 @@ import 'progress_chart.dart';
 import 'photo_capture.dart';
 import 'recognition.dart';
 import 'premium.dart';
+import 'advertising.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -80,11 +81,13 @@ class DartProgressApp extends StatelessWidget {
     DateTime Function()? clock,
     this.photos,
     this.premiumStore,
+    this.advertisingService,
   }) : clock = clock ?? DateTime.now;
   final ResultRepository repository;
   final DateTime Function() clock;
   final PhotoCapture? photos;
   final PremiumStore? premiumStore;
+  final AdvertisingService? advertisingService;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -104,6 +107,7 @@ class DartProgressApp extends StatelessWidget {
       clock: clock,
       photos: photos,
       premiumStore: premiumStore,
+      advertisingService: advertisingService,
     ),
   );
 }
@@ -115,11 +119,13 @@ class HomePage extends StatefulWidget {
     required this.clock,
     this.photos,
     this.premiumStore,
+    this.advertisingService,
   });
   final ResultRepository repository;
   final DateTime Function() clock;
   final PhotoCapture? photos;
   final PremiumStore? premiumStore;
+  final AdvertisingService? advertisingService;
   @override
   State<HomePage> createState() => _HomePageState();
 }
@@ -127,6 +133,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   late Future<String> profile = widget.repository.personalProfile();
   late final PremiumStatus premium;
+  late final Advertising advertising;
   Timer? premiumRefresh;
 
   @override
@@ -134,8 +141,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     super.initState();
     premium = PremiumStatus(widget.premiumStore ?? PlayPremiumStore());
     WidgetsBinding.instance.addObserver(this);
-    unawaited(premium.initialize());
+    advertising = Advertising(
+      premium,
+      widget.advertisingService ?? AndroidAdvertisingService(),
+    );
+    unawaited(_initializeMonetization());
     _schedulePremiumRefresh();
+  }
+
+  Future<void> _initializeMonetization() async {
+    await premium.initialize();
+    if (mounted) await advertising.refresh();
   }
 
   void _schedulePremiumRefresh() {
@@ -160,6 +176,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     premiumRefresh?.cancel();
+    advertising.dispose();
     premium.dispose();
     super.dispose();
   }
@@ -171,6 +188,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         profileId: id,
         date: widget.clock(),
         photos: widget.photos,
+        onSaved: advertising.entrySaved,
       ),
     ),
   );
@@ -187,6 +205,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             MaterialPageRoute<void>(
               builder: (_) => SettingsPage(
                 premium: premium,
+                advertising: advertising,
                 repository: widget.repository,
                 clock: widget.clock,
                 onRestored: () => setState(() {
@@ -237,6 +256,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     profileId: id,
                     clock: widget.clock,
                     photos: widget.photos,
+                    onSaved: advertising.entrySaved,
                   ),
                 ),
               ),
@@ -252,6 +272,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     profileId: id,
                     clock: widget.clock,
                     photos: widget.photos,
+                    onSaved: advertising.entrySaved,
                   ),
                 ),
               ),
@@ -272,11 +293,13 @@ class SettingsPage extends StatefulWidget {
     required this.clock,
     required this.onRestored,
     required this.premium,
+    required this.advertising,
   });
   final ResultRepository repository;
   final DateTime Function() clock;
   final VoidCallback onRestored;
   final PremiumStatus premium;
+  final Advertising advertising;
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -414,6 +437,34 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           const Divider(),
           ListenableBuilder(
+            listenable: Listenable.merge([widget.advertising, widget.premium]),
+            builder: (context, _) {
+              final enabled =
+                  !busy &&
+                  widget.premium.initialized &&
+                  !widget.advertising.busy;
+              return ListTile(
+                leading: const Icon(Icons.privacy_tip_outlined),
+                title: const Text('Datenschutzoptionen'),
+                enabled: enabled,
+                onTap: enabled
+                    ? () async {
+                        await widget.advertising.privacyOptions();
+                        if (mounted && widget.advertising.consentError) {
+                          ScaffoldMessenger.of(this.context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Datenschutzoptionen sind derzeit nicht verfügbar.',
+                              ),
+                            ),
+                          );
+                        }
+                      }
+                    : null,
+              );
+            },
+          ),
+          ListenableBuilder(
             listenable: widget.premium,
             builder: (context, _) {
               final premium = widget.premium;
@@ -476,11 +527,13 @@ class StatisticsPage extends StatefulWidget {
     required this.profileId,
     required this.clock,
     this.photos,
+    this.onSaved,
   });
   final ResultRepository repository;
   final String profileId;
   final DateTime Function() clock;
   final PhotoCapture? photos;
+  final Future<void> Function()? onSaved;
 
   @override
   State<StatisticsPage> createState() => _StatisticsPageState();
@@ -653,6 +706,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     profileId: widget.profileId,
                     date: widget.clock(),
                     photos: widget.photos,
+                    onSaved: widget.onSaved,
                   ),
                 ),
               ),
@@ -679,11 +733,13 @@ class CapturePage extends StatefulWidget {
     required this.profileId,
     required this.date,
     this.photos,
+    this.onSaved,
   });
   final ResultRepository repository;
   final String profileId;
   final DateTime date;
   final PhotoCapture? photos;
+  final Future<void> Function()? onSaved;
   @override
   State<CapturePage> createState() => _CapturePageState();
 }
@@ -1096,6 +1152,7 @@ class _CapturePageState extends State<CapturePage> {
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('Partie gespeichert')));
       Navigator.of(context).popUntil((route) => route.isFirst);
+      unawaited(widget.onSaved?.call());
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -1390,11 +1447,13 @@ class HistoryPage extends StatefulWidget {
     required this.profileId,
     required this.clock,
     this.photos,
+    this.onSaved,
   });
   final ResultRepository repository;
   final String profileId;
   final DateTime Function() clock;
   final PhotoCapture? photos;
+  final Future<void> Function()? onSaved;
   @override
   State<HistoryPage> createState() => _HistoryPageState();
 }
@@ -1434,6 +1493,7 @@ class _HistoryPageState extends State<HistoryPage> {
                         profileId: widget.profileId,
                         date: widget.clock(),
                         photos: widget.photos,
+                        onSaved: widget.onSaved,
                       ),
                     ),
                   ),
