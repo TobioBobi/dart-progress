@@ -4,6 +4,15 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val sampleAppId = "ca-app-pub-3940256099942544~3347511713"
+val sampleAdUnit = "ca-app-pub-3940256099942544/1033173712"
+val productionAppId = providers.environmentVariable("ADMOB_APP_ID").orNull.orEmpty()
+val productionAdUnit = providers.environmentVariable("ADMOB_INTERSTITIAL_ID").orNull.orEmpty()
+val productionConfigured = productionAppId.matches(Regex("ca-app-pub-[0-9]{16}~[0-9]{10}")) &&
+    productionAdUnit.matches(Regex("ca-app-pub-[0-9]{16}/[0-9]{10}")) &&
+    !productionAppId.startsWith("ca-app-pub-3940256099942544") &&
+    !productionAdUnit.startsWith("ca-app-pub-3940256099942544")
+
 android {
     namespace = "com.tobiobobi.dart_progress"
     compileSdk = flutter.compileSdkVersion
@@ -29,8 +38,20 @@ android {
         versionName = flutter.versionName
     }
 
+    buildFeatures {
+        resValues = true
+    }
+
     buildTypes {
+        debug {
+            manifestPlaceholders["admobAppId"] = sampleAppId
+            resValue("string", "admob_interstitial_id", sampleAdUnit)
+            resValue("bool", "admob_test_consent", (providers.environmentVariable("ADMOB_TEST_CONSENT").orNull == "true").toString())
+        }
         release {
+            manifestPlaceholders["admobAppId"] = if (productionConfigured) productionAppId else sampleAppId
+            resValue("string", "admob_interstitial_id", if (productionConfigured) productionAdUnit else "")
+            resValue("bool", "admob_test_consent", "false")
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
@@ -47,6 +68,8 @@ kotlin {
 dependencies {
     implementation("androidx.activity:activity:1.8.1")
     implementation("com.android.billingclient:billing:8.0.0")
+    implementation("com.google.android.gms:play-services-ads:25.6.0")
+    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
     implementation("com.google.mlkit:text-recognition:16.0.1")
 }
 

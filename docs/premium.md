@@ -9,7 +9,7 @@
 
 ## Ablauf
 
-`PremiumStatus` ist ein beobachtbarer Status für die Einstellungen und die spätere Werbeintegration (#26). `initialized` zeigt, dass der lokale Status geladen ist. `isPremium` liefert den zuletzt bestätigten Anspruch. `PremiumStore` ist die Schnittstelle für den Store und seinen lokalen Cache.
+`PremiumStatus` ist ein beobachtbarer Status für die Einstellungen und die Werbeintegration (#26). `initialized` zeigt, dass der lokale Status geladen ist. `isPremium` liefert den zuletzt bestätigten Anspruch. `PremiumStore` ist die Schnittstelle für den Store und seinen lokalen Cache.
 
 Die Android-Integration fragt ausschließlich In-App-Produkte des eigenen Pakets ab, filtert auf die konfigurierte Produkt-ID und bestätigt abgeschlossene Käufe per `acknowledgePurchase`. Ein ausstehender Kauf wird nicht bestätigt oder freigeschaltet. Das Produkt wird nicht konsumiert. Ein erfolgreicher Abgleich ohne Anspruch widerruft den lokalen Status; bei einem Verbindungs- oder Store-Fehler bleibt der letzte bestätigte Status erhalten. Der Abgleich erfolgt beim Start, bei Rückkehr in die App, bei Kaufaktualisierungen und im Vordergrund einmal pro Minute. Kehrt die App ohne Kaufcallback aus dem Play-Dialog zurück, wird der Anspruch erneut abgefragt. Fachliche Datensicherungen enthalten weiterhin ausschließlich Spielerprofil und Ergebniseinträge. Der Kaufstatus liegt in separaten, von Android-Backups ausgeschlossenen SharedPreferences.
 
