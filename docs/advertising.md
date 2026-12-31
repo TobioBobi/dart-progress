@@ -20,6 +20,8 @@ Eine Ganzseitenanzeige kann frühestens nach drei erfolgreich gespeicherten Part
 
 `flutter test test/advertising_test.dart`: simulierte Erstfreigabe, vollständige Ablehnung trotz technischer UMP-Freigabe, Widerruf, geladene Anzeigen, Fehler, fehlende Anzeigen, Speichervorgang, Frequenz, Kauf, Wiederherstellung, bestätigtes Premium offline und verspätete Einwilligungsantwort nach Kauf.
 
+Native Android-Tests nach `flutter pub get` und `flutter build apk --debug --no-pub` im Verzeichnis `android` mit `./gradlew :app:testDebugUnitTest` (Windows: `gradlew.bat :app:testDebugUnitTest`) starten. Die Tests verwenden kontrollierte SDK-Rückmeldungen und brauchen weder ein AdMob-Konto noch Netzwerkzugriff für Anzeigen. Sie laufen auch in der Flutter Android CI.
+
 Entwicklungsbuild mit Testeinwilligung starten, mindestens drei gültige Partien nacheinander speichern und zwischen den ersten Speichervorgängen auf die Testanzeigen-Anfrage warten. Die Anzeige darf nur zu einem erfolgreich abgeschlossenen Speichervorgang und maximal einmal innerhalb von fünf Minuten erscheinen. Der Debug-Build ist ohne AdMob-Konto verfügbar. Mit veröffentlichten app-spezifischen UMP-Meldungen und tatsächlichen Anbieter-Testgeräten wird die Integration in #39 verifiziert.
 
 Referenzen: [UMP für Android](https://developers.google.com/admob/android/privacy), [Anzeigemodi](https://developers.google.com/admob/android/privacy/ad-serving-modes), [Test-Interstitials](https://developers.google.com/admob/android/interstitial), [SDK-Konfiguration](https://developers.google.com/admob/android/quick-start).
