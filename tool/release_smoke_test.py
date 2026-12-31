@@ -19,10 +19,13 @@ class ReleaseSmokeTest:
         self.diagnostics = diagnostics
 
     def adb(self, *args, timeout=30):
-        return subprocess.check_output(
-            ['adb', '-s', self.serial, *args], timeout=timeout,
-            stderr=subprocess.STDOUT, encoding='utf-8', errors='replace',
-        ).strip()
+        try:
+            return subprocess.check_output(
+                ['adb', '-s', self.serial, *args], timeout=timeout,
+                stderr=subprocess.STDOUT, encoding='utf-8', errors='replace',
+            ).strip()
+        except subprocess.CalledProcessError as error:
+            raise RuntimeError(f'ADB {args!r} failed: {error.output.strip()}') from error
 
     def nodes(self):
         result = self.adb('shell', 'uiautomator', 'dump', WINDOW)
@@ -63,7 +66,7 @@ class ReleaseSmokeTest:
         try:
             self.adb('shell', 'rm', '-f', WINDOW)
             self.adb('shell', 'uiautomator', 'dump', WINDOW, timeout=15)
-        except (OSError, subprocess.SubprocessError) as error:
+        except (OSError, RuntimeError, subprocess.SubprocessError) as error:
             print(f'Could not dump current UI: {error}', flush=True)
         commands = {
             'logcat.txt': ('logcat', '-d', '-v', 'threadtime'),
@@ -86,11 +89,13 @@ class ReleaseSmokeTest:
         try:
             self.adb('shell', 'input', 'keyevent', 'KEYCODE_WAKEUP')
             self.adb('shell', 'wm', 'dismiss-keyguard')
+            self.adb('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable')
             self.adb('shell', 'svc', 'wifi', 'disable')
             self.adb('shell', 'svc', 'data', 'disable')
-            for setting in ('wifi_on', 'mobile_data'):
-                if self.adb('shell', 'settings', 'get', 'global', setting) != '0':
-                    raise RuntimeError(f'Could not disable {setting} on test emulator.')
+            if self.adb('shell', 'settings', 'get', 'global', 'airplane_mode_on') != '1':
+                raise RuntimeError('Could not enable airplane mode on test emulator.')
+            if self.adb('shell', 'settings', 'get', 'global', 'wifi_on') != '0':
+                raise RuntimeError('Could not disable Wi-Fi on test emulator.')
             self.adb('logcat', '-c')
             print(f'Installing {apk}', flush=True)
             install = self.adb('install', str(apk), timeout=120)
